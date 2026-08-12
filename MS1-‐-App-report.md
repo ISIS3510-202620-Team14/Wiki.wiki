@@ -13,5 +13,5 @@ Each subgroup selected an open-source mobile application to analyze as part of t
 
 | Subgroup | Application |
 |---|---|
-| **Flutter** | [DuckDuckGo](https://github.com/duckduckgo/Android) | 
-| **Kotlin** | [Cake Wallet](https://github.com/cake-tech/cake_wallet) |
+| **Flutter** | [Cake Wallet](https://github.com/cake-tech/cake_wallet) | 
+| **Kotlin** | [DuckDuckGo](https://github.com/duckduckgo/Android) |
