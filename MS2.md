@@ -1,51 +1,50 @@
 # 1. Selection of Problems
-
-* 1.1
-* 1.2
-* 1.3
-* 1.4
-
+ 
+* 1.1 **Student Brigade (Brigadistas)** — When an emergency happens on campus, wasting time on a phone call can be dangerous. We chose this because a dedicated app lets anyone report an incident instantly, helping brigadistas respond much faster when someone needs help.
+* 1.2 **Campus Interactive App** — Getting lost and not knowing where to eat or study is a huge pain for new students. Standard map apps don't show internal campus details, so a tailored interactive map saves freshies time and stress right from day one.
+* 1.3 **Bartering / Marketplace** — Course materials are overpriced and usually end up gathering dust in a drawer after just one semester. Social media groups for buying/selling are messy and unreliable, so students need a safe, organized space built specifically for their campus.
+* 1.4 **Wellness Made Fun** — Most mental health apps are boring and feel like reading a medical pamphlet, which is why people stop using them. We want to fix this by making daily self-care tools (like breathing exercises and gratitude) actually fun and effortless to use every day.
 # 2. Interview Structures
-
-## 2.1
-
+ 
+## 2.1 Student Brigade
+ 
 | # | Question Asked | Purpose |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
- 
-## 2.2
-
+| 1 | What program are you studying and how much time do you usually spend on campus each day? | **Warm-up / Context:** Build rapport and gauge how active they are on campus. |
+| 2 | Have you ever witnessed or experienced an emergency or safety incident on campus? What happened? | **Problem Understanding:** Get concrete accounts of real past events instead of hypothetical answers. |
+| 3 | If an emergency happened right now, who would you contact first and how? | **Clarify Current Behavior:** Identify their current mental model for reporting incidents. |
+| 4 | What was the biggest delay or confusion you experienced (or would expect) when trying to get help? | **Pains & Friction:** Uncover specific pain points with the current phone/protocol system. |
+| 5 | Is there anything else about feeling safe on campus that you think we should know? | **Wrap-Up:** Open-ended catch-all for unexpected insights. |
+ 
+## 2.2 Campus Interactive App
+ 
 | # | Question Asked | Purpose |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-
-## 2.3
-
+| 1 | How long have you been at the university, and how familiar do you feel with the campus layout? | **Warm-up / Context:** Identify user level (freshman vs. senior). |
+| 2 | Tell me about your first week trying to find your classrooms, places to eat, or study spots. | **Problem Understanding:** Re-live the initial orientation confusion and frustration. |
+| 3 | What tools or apps (Google Maps, asking people, PDF maps) did you use when you got lost? How well did they work? | **Evaluate Workarounds:** See why existing tools fail inside campus buildings. |
+| 4 | Walk me through how you decide where to go when you have a 1-hour gap between classes. | **Context & Decision Making:** Understand needs beyond just building locations (e.g., quiet study vs. food). |
+| 5 | What is the hardest spot or building on campus to navigate, and why? | **Clarify Details:** Pinpoint specific high-friction areas on campus. |
+ 
+## 2.3 Bartering / Marketplace
+ 
 | # | Question Asked | Purpose |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-
-## 2.4
-
+| 1 | What semester are you in, and what kind of physical materials (books, tools, equipment) do your courses usually require? | **Warm-up / Context:** Establish how much material burden their major has. |
+| 2 | Think back to the last time you had to buy materials for a class. How did you get them, and how much did it cost? | **Problem Understanding:** Ground the conversation in a specific past purchase experience. |
+| 3 | What did you do with those materials once the course ended? | **Validate Waste/Retention:** Verify if items are actually sitting unused or thrown away. |
+| 4 | Have you ever tried buying, selling, or trading second-hand course stuff using WhatsApp groups or social media? How was that experience? | **Uncover Pains in Current Alternatives:** Identify trust, search, and organization problems in existing informal groups. |
+| 5 | What makes you hesitate when buying second-hand items from another student? | **Clarify Trust Factors:** Understand what security or validation students need to trust a peer transaction. |
+ 
+## 2.4 Wellness Made Fun
+ 
 | # | Question Asked | Purpose |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | How do you usually handle stress or overload during busy weeks (e.g., midterms or finals)? | **Warm-up / Context:** Understand baseline coping mechanisms. |
+| 2 | Have you ever tried using wellness or mental health apps? What made you start or stop using them? | **Problem Understanding:** Identify why current apps fail to retain users long-term. |
+| 3 | Tell me about a small habit you actually manage to do daily. What makes that habit easy or fun to keep up? | **Behavioral Insight:** Learn what mechanics (gamification, simplicity, routine) drive daily habits. |
+| 4 | When you feel overwhelmed, what prevents you from taking 5 minutes for yourself or reaching out for help? | **Identify Friction/Barriers:** Pinpoint logistical or psychological blockers to self-care. |
+| 5 | If you needed professional support from the university, would you know where to go? Have you ever looked into it? | **Clarify Gateway Aspect:** Assess awareness and friction regarding official university mental health resources. |
 
 # 3.  Interviews
 
