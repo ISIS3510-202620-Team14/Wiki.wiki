@@ -127,62 +127,23 @@ Link: [TODO]
 
 ---
 
-# 4. What–How–Why
-
-## Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
+## 4. What–How–Why
 
 
+### Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
-| | |
-|---|---|
-| **What?** | He keeps a routine of habits such as going to the gym, eating well, spending time with friends, to deal with stress during heavy weeks. |
-| **How?** | He's consistent about it and even tracks her gym sessions with an app called Heavy, logging what days he trains and what exercises she does. |
-| **Why?** | He sees academic work and mental health as two separate things that both need attention, for hIM, stress management isn't optional, it's part of the routine. |
-| **Who?** | Systems Engineering student, financially supported by the university, gym-goer, comfortable using apps to track habits. |
+| S# | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| Situation 1: Stress management through daily habits | The student maintains a routine that includes going to the gym, eating well, and spending time with friends to manage stress during academically demanding weeks. | He stays consistent with these habits and uses an app called Heavy to track his gym sessions, including training days and exercises. | He considers academic work and mental health as two separate areas that both require attention. For him, managing stress is part of maintaining his routine rather than something optional. | A Systems Engineering student who is financially supported by the university, goes to the gym regularly, and is comfortable using apps to track his habits. |
+| Situation 2: Abandoning a journaling app | The student previously tried using a journaling app to support his mental health but eventually stopped using it. | He was not consistent with the app and dropped it after a short period of time. | Unlike his gym-tracking routine, journaling did not seem to provide a concrete outcome or a clear sense of progress, making it harder for the habit to stick. | The same student, who is already comfortable with digital habit tracking, suggesting that the issue was not a lack of interest in self-care but rather the lack of perceived value from the app. |
+| Situation 3: Daily self-tracking that feels useful | The student spends around ten minutes each day recording what he did, including whether he went to the gym, drank enough water, and completed his work. | The process is quick and consistent, and he does not skip it. | The activity is directly connected to goals he considers important, such as academic performance, health, and maintaining a balanced diet, so it feels useful rather than like an additional task. | The same student, who is motivated by seeing progress toward concrete and personally relevant goals. |
+| Situation 4: Difficulty asking for help despite recognizing its importance | The student believes that asking for help and having an external support network is important, but admits that he personally does not seek help very often. | He recognizes that people cannot handle everything alone, but does not fully apply this idea to himself. Although he already has access to university support through scheduled follow-ups, he still hesitates to rely on it more informally. | There is a gap between what he believes and what he actually does. Even with an existing support system, asking for additional help does not come naturally to him. | The same student, who is already part of a formal university support system but remains hesitant to use it more actively. |
 
-
-
-| | |
-|---|---|
-| **What?** | He once tried a journaling app to help with mental health. |
-| **How?** | He didn't keep it up for long because wasn't consistent with it and dropped it quickly. |
-| **Why?** | Unlike the gym app, journaling probably didn't feel like it was going anywhere concrete, no clear payoff, so it didn't stick to the other habits . |
-| **Who?** | Same student, someone who already tracks habits digitally, so the drop-off points to the app itself, not a lack of interest in self-care. |
-
-
-| | |
-|---|---|
-| **What?** | Every day he spends about ten minutes writing down what he did, if he went to the gym, drank enough water, got work done. |
-| **How?** | It's quick and he never skips it, unlike the journaling app he abandoned. |
-| **Why?** | It's tied directly to things he cares about like academic performance, health, a balanced diet, so it feels useful, not like a chore. |
-| **Who?** | Same student, someone who's motivated by seeing progress toward concrete goals. |
-
-
-
-| | |
-|---|---|
-| **What?** | He says asking for help is important, but admits he personally doesn't do it much. |
-| **How?** | He talks about needing an external support network "because we're human and can't handle everything alone," but doesn't apply that fully to himself. |
-| **Why?** | There's a gap between what he believes and what he actually does, even though he already has access to university support that he attends scheduled follow-ups through her financial aid), he still hesitates to lean on it. |
-| **Who?** | Same student, already inside a formal support system, but still holding back from using it more informally. |
-
----
-
-## Interview: [Nombre Compañero (Problema)](link-drive)
-
-> TODO: Replace the placeholder with the actual interviewee, problem, and link.
-
-
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
-
-
-
+**Insights:**
+- The student already has several effective stress-management habits, but their success appears to depend on how clearly they connect to concrete goals and visible progress.
+- Digital tracking is not inherently enough to maintain engagement. The abandoned journaling app suggests that students are more likely to sustain a habit when the activity provides a clear and tangible sense of purpose.
+- Short, low-effort tracking routines can become sustainable when they are directly connected to areas the student already considers important, such as academic performance and physical health.
+- There is a noticeable gap between recognizing the importance of asking for help and actually seeking it, suggesting that access to support does not necessarily translate into active use of support systems.
 
 
 ## Interview: [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
@@ -200,6 +161,21 @@ Link: [TODO]
 - Awareness of informal exchange dynamics (like campus "cambiatones") doesn't guarantee participation the perceived effort or emotional attachment to items outweighs the incentive.
 - Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
 - Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
+
+### Interview: [Interviewee Name (Organization)](Interview Link)
+
+| S# | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| Situation 1: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
+| Situation 2: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
+| Situation 3: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
+| Situation 4: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
+
+**Insights:**
+- Insight 1
+- Insight 2
+- Insight 3
+- Insight 4
 
 ---
 
