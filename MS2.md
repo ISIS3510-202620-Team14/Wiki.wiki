@@ -74,7 +74,7 @@ Link:
 
 - [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
 
-### Samuel Charry Tovar - Wellness Made Fun
+### Samuel Charry Tobar - Wellness Made Fun
 
 - [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
