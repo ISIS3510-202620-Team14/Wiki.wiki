@@ -40,7 +40,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 ##  Campus Interactive App
 | # | Interview question | Purpose |
-| -- | -- | -- |
+|---|---|---|
 | 1 | When you first arrived at the university, how easy was it to move around campus? | To understand the participant’s initial experience navigating the campus and identify whether orientation was a problem from the beginning. |
 | 2 | Can you remember a specific situation where you had trouble finding a place? | To obtain a concrete example of the problem and understand the circumstances in which navigation difficulties occur. |
 | 3 | What do you normally do when you don't know where something is? | To identify the participant’s current strategies, tools, and workarounds for finding places on campus. |
