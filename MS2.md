@@ -98,32 +98,16 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 **Podcast-style interview summary:**  
 [TODO: Add link]
 
-##  Complete Interview Recordings / Transcripts
+## Complete Interview Recordings / Transcripts
 
-
-### `[Interviewee / Problem]`
-
-Link: [TODO]
-
-### `[Interviewee / Problem]`
-
-Link: [TODO]
-
-###  Santiago Alberto Quiroz Pintor - Recyclable and reusable materials disposal
-
-- [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
-
-###  Samuel Charry Tobar - Wellness Made Fun
-
-- [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
-
-###  `[Additional Interview]`
-
-Link: [TODO]
-
-### `[Additional Interview]`
-
-Link: [TODO]
+| Interviewee / Problem | Complete Interview |
+|---|---|
+| `[Interviewee / Problem]` | [Full Interview](TODO) |
+| `[Interviewee / Problem]` | [Full Interview](TODO) |
+| **Santiago Alberto Quiroz Pintor** — Recyclable and reusable materials disposal | [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing) |
+| **Samuel Charry Tobar** — Wellness Made Fun | [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link) |
+| `[Additional Interview]` | [Full Interview](TODO) |
+| `[Additional Interview]` | [Full Interview](TODO) |
 
 ---
 
@@ -176,9 +160,6 @@ Link: [TODO]
 - Insight 2
 - Insight 3
 - Insight 4
-
----
-
 
 ---
 
