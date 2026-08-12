@@ -69,7 +69,7 @@ Link:
 
 # 4. What–How–Why
 
-## 4.1 Summary interview
+## 4.1 
 
 ## 4.2
 
