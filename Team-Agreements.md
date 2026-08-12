@@ -1,4 +1,4 @@
-> 🚧 **Placeholder page.** Team agreements go here.
+> TODO
 
 # Team Members
 | Name | Role | Platform |
