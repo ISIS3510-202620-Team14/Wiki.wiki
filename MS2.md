@@ -106,6 +106,13 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 ## 4. What–How–Why
 
+### Interview: [Juan Jose Cediel (Campus Interactive App)]()
+| Insight | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| **1. Building location is not enough** | The student tries to reach a classroom or specific place inside an unfamiliar building. | They use Google Maps or a campus map to reach the building, but may still need to ask another student or a security guard for directions inside. | Existing maps can help locate buildings, but they do not always provide enough information about entrances, classrooms, floors, or internal destinations. | New students and students visiting unfamiliar buildings. |
+| **2. Navigation uncertainty creates time buffers** | The student leaves earlier than necessary when going to an unfamiliar place on campus. | They intentionally allocate additional travel time before class because they are unsure how long it will take to find the correct building, entrance, or classroom. | Uncertainty about the exact location and route makes students compensate by adding extra time to their schedule. | Mainly new students or students navigating unfamiliar areas of campus. |
+| **3. Useful campus spaces are discovered informally** | The student gradually discovers study areas, food locations, microwave areas, and other useful campus services. | They learn about places such as the ML Library, Economics Library, Central Cafeteria, and microwave areas mainly through friends, walking around campus, and personal experience. | Information about useful campus spaces and the services available in each building is not centralized or immediately visible to newcomers. | Primarily new students, although experienced students may face the same problem when visiting unfamiliar parts of campus. |
+| **4. Finding a place is not the same as understanding it** | The student needs to find classrooms, study spaces, food options, entrances, and other campus services. | They combine digital maps, recommendations from friends, personal exploration, and questions to other people. | Knowing the location of a building does not indicate what is inside, where a specific service is located, or whether a space fits the student's current needs. | Students navigating unfamiliar areas or looking for specific campus services. |
 
 ### Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
