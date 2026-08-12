@@ -68,13 +68,43 @@ Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/f
 
 # 4. What–How–Why
 
-## 4.1 
+## Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
-## 4.2
+### 4.1
+# Interview Shaiel Jiménez (Wellness Made Fun)
+| | |
+|---|---|
+| **What?** | She keeps a routine of habits — going to the gym, eating well, spending time with friends — to deal with stress during heavy weeks. |
+| **How?** | She's consistent about it and even tracks her gym sessions with an app called Hevy, logging what days she trains and what exercises she does. |
+| **Why?** | She sees academic work and mental health as two separate things that both need attention — for her, stress management isn't optional, it's part of the routine. |
+| **Who?** | Systems Engineering student, financially supported by the university, gym-goer, comfortable using apps to track habits. |
 
-## 4.3
+### 4.2
+# Interview Shaiel Jiménez (Wellness Made Fun)
+| | |
+|---|---|
+| **What?** | She once tried a journaling app to help with her mental health. |
+| **How?** | She didn't keep it up for long — she wasn't consistent with it and dropped it fairly quickly. |
+| **Why?** | Unlike the gym app, journaling probably didn't feel like it was going anywhere concrete — no clear payoff, so it didn't stick the way her other habits did. |
+| **Who?** | Same student — someone who already tracks habits digitally, so the drop-off points to the app itself, not a lack of interest in self-care. |
 
-## 4.4
+### 4.3
+# Interview Shaiel Jiménez (Wellness Made Fun)
+| | |
+|---|---|
+| **What?** | Every day she spends about ten minutes writing down what she did — if she went to the gym, drank enough water, got work done. |
+| **How?** | It's quick and she never skips it, unlike the journaling app she abandoned. |
+| **Why?** | It's tied directly to things she cares about — academic performance, health, a balanced diet — so it feels useful, not like a chore. |
+| **Who?** | Same student, someone who's motivated by seeing progress toward concrete goals. |
+
+### 4.4
+# Interview Shaiel Jiménez (Wellness Made Fun)
+| | |
+|---|---|
+| **What?** | She says asking for help is important, but admits she personally doesn't do it much. |
+| **How?** | She talks about needing an external support network "because we're human and can't handle everything alone," but doesn't apply that fully to herself. |
+| **Why?** | There's a gap between what she believes and what she actually does — even though she already has access to university support (she attends scheduled follow-ups through her financial aid), she still hesitates to lean on it. |
+| **Who?** | Same student — already inside a formal support system, but still holding back from using it more informally. |
 
 # 5. Journey maps
 
