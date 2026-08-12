@@ -39,14 +39,17 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 5 | Is there anything else about feeling safe on campus that you think we should know? | **Wrap-Up:** Open-ended catch-all for unexpected insights. |
 
 ##  Campus Interactive App
-
-| # | Question Asked | Purpose |
-|---|---|---|
-| 1 | How long have you been at the university, and how familiar do you feel with the campus layout? | **Warm-up / Context:** Identify user level (freshman vs. senior). |
-| 2 | Tell me about your first week trying to find your classrooms, places to eat, or study spots. | **Problem Understanding:** Re-live the initial orientation confusion and frustration. |
-| 3 | What tools or apps (Google Maps, asking people, PDF maps) did you use when you got lost? How well did they work? | **Evaluate Workarounds:** See why existing tools fail inside campus buildings. |
-| 4 | Walk me through how you decide where to go when you have a 1-hour gap between classes. | **Context & Decision Making:** Understand needs beyond just building locations (e.g., quiet study vs. food). |
-| 5 | What is the hardest spot or building on campus to navigate, and why? | **Clarify Details:** Pinpoint specific high-friction areas on campus. |
+# | Interview question | Purpose
+-- | -- | --
+1 | When you first arrived at the university, how easy was it to move around campus? | To understand the participant’s initial experience navigating the campus and identify whether orientation was a problem from the beginning.
+2 | Can you remember a specific situation where you had trouble finding a place? | To obtain a concrete example of the problem and understand the circumstances in which navigation difficulties occur.
+3 | What do you normally do when you don't know where something is? | To identify the participant’s current strategies, tools, and workarounds for finding places on campus.
+4 | How does that affect you when you're going to class? | To understand the emotional and practical impact of navigation problems, such as stress, fear of being late, or leaving earlier than necessary.
+5 | Is finding buildings the only difficulty? | To explore whether the problem goes beyond locating buildings and includes finding rooms, entrances, bathrooms, printers, study areas, and other internal spaces.
+6 | What about places to study or eat? Was it easy to know what options were available? | To understand whether students also have difficulties discovering services and useful spaces, not only navigating to academic buildings.
+7 | How did you eventually discover those places? | To identify how students currently learn about campus resources and whether discovery depends on friends, exploration, or chance.
+8 | What tools or resources do you currently use to find places on campus, and what limitations do they have? | To evaluate the existing solutions and identify their limitations, helping reveal opportunities for an improved campus navigation tool.
+9 | What information would have been most useful during your first weeks? | To identify the participant’s needs and desired information, which can help define the main features and requirements of the proposed Campus Interactive App.
 
 ##  Recyclable and reusable materials disposal
 
