@@ -64,7 +64,7 @@ Link:
 
 ## 3.5
 
-Link:
+Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 # 4. What–How–Why
 
