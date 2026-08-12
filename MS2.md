@@ -1,14 +1,13 @@
-# MS2 
 
 ## Table of Contents
 
-1. [Selection of Problems](#1-selection-of-problems)
-2. [Interview Structures](#2-interview-structures)
-3. [Interviews](#3-interviews)
-4. [What–How–Why](#4-what–how–why)
-5. [Journey Maps](#5-journey-maps)
-6. [Brainstorming Process](#6-brainstorming-process)
-7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)
+_1. [Selection of Problems](#1-selection-of-problems)_
+_2. [Interview Structures](#2-interview-structures)_
+_3. [Interviews](#3-interviews)_
+_4. [What–How–Why](#4-what–how–why)_
+_5. [Journey Maps](#5-journey-maps)_
+_6. [Brainstorming Process](#6-brainstorming-process)_
+_7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 ---
 
