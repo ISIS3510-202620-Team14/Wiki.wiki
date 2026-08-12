@@ -26,15 +26,29 @@
 | 4 | Walk me through how you decide where to go when you have a 1-hour gap between classes. | **Context & Decision Making:** Understand needs beyond just building locations (e.g., quiet study vs. food). |
 | 5 | What is the hardest spot or building on campus to navigate, and why? | **Clarify Details:** Pinpoint specific high-friction areas on campus. |
  
-## 2.3 Bartering / Marketplace
+## 2.3 Recyclable and reusable materials disposal
  
+## Bartering / Marketplace — Interview Structure
+
 | # | Question Asked | Purpose |
 |---|---|---|
-| 1 | What semester are you in, and what kind of physical materials (books, tools, equipment) do your courses usually require? | **Warm-up / Context:** Establish how much material burden their major has. |
-| 2 | Think back to the last time you had to buy materials for a class. How did you get them, and how much did it cost? | **Problem Understanding:** Ground the conversation in a specific past purchase experience. |
-| 3 | What did you do with those materials once the course ended? | **Validate Waste/Retention:** Verify if items are actually sitting unused or thrown away. |
-| 4 | Have you ever tried buying, selling, or trading second-hand course stuff using WhatsApp groups or social media? How was that experience? | **Uncover Pains in Current Alternatives:** Identify trust, search, and organization problems in existing informal groups. |
-| 5 | What makes you hesitate when buying second-hand items from another student? | **Clarify Trust Factors:** Understand what security or validation students need to trust a peer transaction. |
+| 1 | Tell me about yourself. What are you studying, and what semester are you in? | Identify the participant and establish context on how much material burden their program typically has |
+| 2 | How would you describe your overall experience getting materials (books, guides, equipment) for your courses? | Understand the user's mindset toward acquiring materials — routine task vs. financial/logistical burden |
+| 3 | Think back to the last time you had to buy materials for a class. How did you get them, and how much did it cost? | Ground the conversation in a specific, recent purchase experience |
+| 4 | Where do you usually go to get your course materials? (bookstore, library, older students, online marketplaces) | Identify the current channels/sources used to acquire materials |
+| 5 | What do you usually do with those materials once the course ends? | Validate waste/retention — verify if items actually sit unused or get thrown away |
+| 6 | Have you ever tried buying, selling, or trading second-hand course materials using WhatsApp groups or social media? How was that experience? | Uncover pains in current informal alternatives (trust, search, organization) |
+| 6.1 | *If yes:* What was the most frustrating part of that process? | Dig deeper into specific friction points (communication, logistics, no-shows) |
+| 6.2 | *If yes:* Do you still use that channel? Why or why not? | Identify retention/churn in current informal solutions |
+| 7 | What makes you hesitate when buying second-hand items from another student? | Clarify the trust factors needed for a peer-to-peer transaction to feel safe |
+| 8 | Do you remember a time you bought (or almost bought) a used item that turned into a bad experience — a scam, a no-show, a damaged item? How did that make you feel? | Surface an emotionally charged pain point that reveals the real cost of a broken system |
+| 9 | What's the most tedious or annoying part of trying to sell your own used materials? | Identify seller-side friction and opportunities for automation/usability improvements |
+| 10 | If you wanted to sell something of yours right now, how would you go about it, step by step? | Understand the current seller journey/process in detail |
+| 11 | Do you currently use any app or platform to buy/sell things with other students? | Identify current digital alternatives and competitors |
+| 11.1 | *If yes:* Do you still use it? Why or why not? | Identify the pros and cons of the current digital alternative |
+| 11.1.1 | *If no longer used:* What was the main reason or obstacle that made you stop? | Identify friction points and reasons for churn in existing solutions |
+| 12 | If you could instantly fix one thing about buying or selling course materials, what would it be? | Identify the user's single most important pain point |
+| 13 | Do you think the biggest obstacle to a good student marketplace is more about trust/security, or more about convenience and habits? | Determine whether the solution should focus on trust-building or on UX/behavioral convenience |
  
 ## 2.4 Wellness Made Fun
  
