@@ -13,26 +13,3 @@
 | [Sprint 1 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-1) | [Sprint 2 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2) | [Sprint 3 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-3) | [Sprint 4 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-4) |
 | _September 5th_ | _September 28th_ | _October 31st_ | _November 28th_ |
 
-# Sprints 
-
-## Sprint 1 
-
-### Micro Sprint (MS1)
-
-_August 03 - August 07_
-
-### Micro Sprint (MS2)
-
-_TBD_
-
-## Sprint 2
-
-_TBD_
-
-## Sprint 3
-
-_TBD_
-
-## Sprint 4
-
-_TBD_
