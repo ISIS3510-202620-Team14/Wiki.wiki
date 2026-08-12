@@ -1,5 +1,4 @@
-> 🚧 **Placeholder page.** The Sprint 1 deliverable documentation goes here.
-
+> TODO
 # Introduction
 _TBD_
 
