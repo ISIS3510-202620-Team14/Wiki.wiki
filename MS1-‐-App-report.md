@@ -1,12 +1,17 @@
-### Subgroups
-The team was divided into two groups based on their respective technologies for the reports, so as to compare and evaluate mobile applications:
+# Subteams
 
-** Flutter Subgroup:** Isabella Mantilla, Samuen Charry Tovar, and Juanes Triviño **
+The team was divided into two subgroups based on the technologies assigned for the reports. Each subgroup was responsible for selecting and analyzing an open-source mobile application relevant to its respective technology.
 
-** Kotlin Subgroup: Mateo Cante Garzón, Santiago Quiroz Pintor, and Juan Sebastian Rodriguez Torres **
+| Technology | Members |
+|---|---|
+| **Flutter** | Isabella Mantilla, Samuel Charry Tobar, Juanes Triviño |
+| **Kotlin** | Mateo Cante Garzón, Santiago Quiroz Pintor, Juan Sebastian Rodriguez Torres |
 
-Each group was assigned a technology and had to find an open source mobile application that was relevant to the technology and analyze the application that they selected. 
+## Selected Applications
 
-### Apps for the app-report
+Each subgroup selected an open-source mobile application to analyze as part of the app report.
 
-App selected by Flutter Subgroup
+| Subgroup | Application |
+|---|---|
+| **Flutter** | [DuckDuckGo](https://github.com/duckduckgo/Android) | 
+| **Kotlin** | [Cake Wallet](https://github.com/cake-tech/cake_wallet) |
