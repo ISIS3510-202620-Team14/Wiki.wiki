@@ -1,4 +1,3 @@
-> TODO
 # Introduction
 _TBD_
 
