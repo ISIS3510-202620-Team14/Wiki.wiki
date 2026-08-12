@@ -19,16 +19,16 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 # 1. Selection of Problems
 
-* 1.1 **Student Brigade (Brigadistas)** — When an emergency happens on campus, wasting time on a phone call can be dangerous. We chose this because a dedicated app lets anyone report an incident instantly, helping brigadistas respond much faster when someone needs help.
-* 1.2 **Campus Interactive App** — Getting lost and not knowing where to eat or study is a huge pain for new students. Standard map apps don't show internal campus details, so a tailored interactive map saves freshies time and stress right from day one.
-* 1.3 **Bartering / Marketplace** — Course materials are overpriced and usually end up gathering dust in a drawer after just one semester. Social media groups for buying/selling are messy and unreliable, so students need a safe, organized space built specifically for their campus.
-* 1.4 **Wellness Made Fun** — Most mental health apps are boring and feel like reading a medical pamphlet, which is why people stop using them. We want to fix this by making daily self-care tools (like breathing exercises and gratitude) actually fun and effortless to use every day.
+* **Student Brigade (Brigadistas)** — When an emergency happens on campus, wasting time on a phone call can be dangerous. We chose this because a dedicated app lets anyone report an incident instantly, helping brigadistas respond much faster when someone needs help.
+*  **Campus Interactive App** — Getting lost and not knowing where to eat or study is a huge pain for new students. Standard map apps don't show internal campus details, so a tailored interactive map saves freshies time and stress right from day one.
+* **Bartering / Marketplace** — Course materials are overpriced and usually end up gathering dust in a drawer after just one semester. Social media groups for buying/selling are messy and unreliable, so students need a safe, organized space built specifically for their campus.
+* **Wellness Made Fun** — Most mental health apps are boring and feel like reading a medical pamphlet, which is why people stop using them. We want to fix this by making daily self-care tools (like breathing exercises and gratitude) actually fun and effortless to use every day.
 
 ---
 
 # 2. Interview Structures
 
-## 2.1 Student Brigade
+##  Student Brigade
 
 | # | Question Asked | Purpose |
 |---|---|---|
@@ -38,7 +38,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | What was the biggest delay or confusion you experienced (or would expect) when trying to get help? | **Pains & Friction:** Uncover specific pain points with the current phone/protocol system. |
 | 5 | Is there anything else about feeling safe on campus that you think we should know? | **Wrap-Up:** Open-ended catch-all for unexpected insights. |
 
-## 2.2 Campus Interactive App
+##  Campus Interactive App
 
 | # | Question Asked | Purpose |
 |---|---|---|
@@ -48,7 +48,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | Walk me through how you decide where to go when you have a 1-hour gap between classes. | **Context & Decision Making:** Understand needs beyond just building locations (e.g., quiet study vs. food). |
 | 5 | What is the hardest spot or building on campus to navigate, and why? | **Clarify Details:** Pinpoint specific high-friction areas on campus. |
 
-## 2.3 Recyclable and reusable materials disposal
+##  Recyclable and reusable materials disposal
 
 | # | Question Asked | Purpose |
 |---|---|---|
@@ -70,7 +70,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 12 | If you could instantly fix one thing about buying or selling course materials, what would it be? | Identify the user's single most important pain point |
 | 13 | Do you think the biggest obstacle to a good student marketplace is more about trust/security, or more about convenience and habits? | Determine whether the solution should focus on trust-building or on UX/behavioral convenience |
 
-## 2.4 Wellness Made Fun
+##  Wellness Made Fun
 
 | # | Question Asked | Purpose |
 |---|---|---|
@@ -80,7 +80,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | When you feel overwhelmed, what prevents you from taking 5 minutes for yourself or reaching out for help? | **Identify Friction/Barriers:** Pinpoint logistical or psychological blockers to self-care. |
 | 5 | If you needed professional support from the university, would you know where to go? Have you ever looked into it? | **Clarify Gateway Aspect:** Assess awareness and friction regarding official university mental health resources. |
 
-### 2.5 Interview Participation Evidence
+### Interview Participation Evidence
 
 - [ ] Student Brigade — Interviewer: `[Name]`
 - [ ] Campus Interactive App — Interviewer: `[Name]`
@@ -93,35 +93,35 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 # 3. Interviews
 
-## 3.1 Interview Summary
+##  Interview Summary
 
 **Podcast-style interview summary:**  
 [TODO: Add link]
 
-## 3.2 Complete Interview Recordings / Transcripts
+##  Complete Interview Recordings / Transcripts
 
 
-### 3.2.1 `[Interviewee / Problem]`
-
-Link: [TODO]
-
-### 3.2.2 `[Interviewee / Problem]`
+### `[Interviewee / Problem]`
 
 Link: [TODO]
 
-### 3.2.3 Santiago Alberto Quiroz Pintor - Recyclable and reusable materials disposal
+### `[Interviewee / Problem]`
+
+Link: [TODO]
+
+###  Santiago Alberto Quiroz Pintor - Recyclable and reusable materials disposal
 
 - [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
 
-### 3.2.4 Samuel Charry Tobar - Wellness Made Fun
+###  Samuel Charry Tobar - Wellness Made Fun
 
 - [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
-### 3.2.5 `[Additional Interview]`
+###  `[Additional Interview]`
 
 Link: [TODO]
 
-### 3.2.6 `[Additional Interview]`
+### `[Additional Interview]`
 
 Link: [TODO]
 
@@ -131,7 +131,7 @@ Link: [TODO]
 
 ## Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
-### 4.1
+
 
 | | |
 |---|---|
@@ -140,7 +140,7 @@ Link: [TODO]
 | **Why?** | He sees academic work and mental health as two separate things that both need attention, for hIM, stress management isn't optional, it's part of the routine. |
 | **Who?** | Systems Engineering student, financially supported by the university, gym-goer, comfortable using apps to track habits. |
 
-### 4.2
+
 
 | | |
 |---|---|
@@ -149,7 +149,6 @@ Link: [TODO]
 | **Why?** | Unlike the gym app, journaling probably didn't feel like it was going anywhere concrete, no clear payoff, so it didn't stick to the other habits . |
 | **Who?** | Same student, someone who already tracks habits digitally, so the drop-off points to the app itself, not a lack of interest in self-care. |
 
-### 4.3
 
 | | |
 |---|---|
@@ -158,7 +157,7 @@ Link: [TODO]
 | **Why?** | It's tied directly to things he cares about like academic performance, health, a balanced diet, so it feels useful, not like a chore. |
 | **Who?** | Same student, someone who's motivated by seeing progress toward concrete goals. |
 
-### 4.4
+
 
 | | |
 |---|---|
@@ -173,7 +172,7 @@ Link: [TODO]
 
 > TODO: Replace the placeholder with the actual interviewee, problem, and link.
 
-### 4.5
+
 
 | | |
 |---|---|
@@ -182,31 +181,12 @@ Link: [TODO]
 | **Why?** | |
 | **Who?** | |
 
-### 4.6
 
-> TODO: Complete the What–How–Why analysis for this situation.
 
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
-
-### 4.7
-
-> TODO: Complete the What–How–Why analysis for this situation.
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
 
 
 ## Interview: [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
-### 4.8
+
 
 | S# | What? | How? | Why? | Who? |
 |---|---|---|---|---|
@@ -223,64 +203,25 @@ Link: [TODO]
 
 ---
 
-## 4.9 Additional Interview
-
-> TODO: Add the second interview and identify four complete situations using the What–How–Why methodology.
-
-### 4.9.1
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
-
-### 4.9.2
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
-
-### 4.9.3
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
-
-### 4.9.4
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
 
 ---
 
 # 5. Journey Maps
 
-## 5.1 Journey Map 1
+##  Journey Map 1
 
 
 **Journey Map:**
 
 [TODO: Insert journey map image or diagram]
 
-**Supporting evidence:**
+
 
 [TODO]
 
 ---
 
-## 5.2 Journey Map 2
+## Journey Map 2
 
 
 **Journey Map:**
@@ -441,16 +382,5 @@ The solution emerged from:
 The video should explain:
 
 
-## 7.5 Team Contributions
-
-
-| Team Member | Contribution | Evidence |
-|---|---|---|
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
 
 -
