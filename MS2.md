@@ -221,15 +221,6 @@ Link: [TODO]
 - Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
 - Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
 
-> TODO: Complete the What–How–Why analysis for this situation.
-
-| | |
-|---|---|
-| **What?** | |
-| **How?** | |
-| **Why?** | |
-| **Who?** | |
-
 ---
 
 ## 4.9 Additional Interview
