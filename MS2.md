@@ -58,13 +58,13 @@ Link:
 
 Link:
 
-## 3.4
+## Santiago Alberto Quiroz Pintor - Recyclable and reusable materials disposal
 
-Link:
+- [Full Interview - Maria Alejandra Lasso] (https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
 
 ## 3.5
 
-Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
+- [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 # 4. What–How–Why
 
