@@ -48,21 +48,21 @@
 
 # 3.  Interviews
 
-## 3.1 Summary interview
+### 3.1 Summary interview
 
-## 3.2
+### 3.2
 
 Link: 
 
-## 3.3
+### 3.3
 
 Link:
 
-## Santiago Alberto Quiroz Pintor - Recyclable and reusable materials disposal
+### Santiago Alberto Quiroz Pintor - Recyclable and reusable materials disposal
 
 - [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
 
-## 3.5
+### 3.5
 
 - [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
