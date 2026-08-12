@@ -106,7 +106,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 ## 4. What–How–Why
 
-### Interview: [Juan Jose Cediel (Campus Interactive App)]()
+### Interview: [Juan Jose Cediel (Campus Interactive App)](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing)
 | Insight | What? | How? | Why? | Who? |
 |---|---|---|---|---|
 | **1. Building location is not enough** | The student tries to reach a classroom or specific place inside an unfamiliar building. | They use Google Maps or a campus map to reach the building, but may still need to ask another student or a security guard for directions inside. | Existing maps can help locate buildings, but they do not always provide enough information about entrances, classrooms, floors, or internal destinations. | New students and students visiting unfamiliar buildings. |
