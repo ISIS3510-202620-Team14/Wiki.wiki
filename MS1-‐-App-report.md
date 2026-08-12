@@ -29,7 +29,7 @@ MVI (Model-View-Intent) pattern for UI state management
 Extensive use of Kotlin Coroutines for asynchronous operations
 Dependency injection via Dagger + Anvil
 Apache 2.0 license, actively maintained by the DuckDuckGo team 
-[GitHub](https://github.com/duckduckgo)
+[GitHub](https://github.com/duckduckgo/Android)
 Thousands of forks and stars, with issues and pull requests updated on an ongoing basis 
 [GitHub](https://github.com/orgs/duckduckgo/repositories)
 Modular, feature-based structure (privacy protections, history, settings, sync, etc.)
