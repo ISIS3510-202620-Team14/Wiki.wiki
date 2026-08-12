@@ -28,8 +28,6 @@
  
 ## 2.3 Recyclable and reusable materials disposal
  
-## Bartering / Marketplace — Interview Structure
-
 | # | Question Asked | Purpose |
 |---|---|---|
 | 1 | Tell me about yourself. What are you studying, and what semester are you in? | Identify the participant and establish context on how much material burden their program typically has |
