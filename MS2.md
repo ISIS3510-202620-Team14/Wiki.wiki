@@ -80,23 +80,13 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | When you feel overwhelmed, what prevents you from taking 5 minutes for yourself or reaching out for help? | **Identify Friction/Barriers:** Pinpoint logistical or psychological blockers to self-care. |
 | 5 | If you needed professional support from the university, would you know where to go? Have you ever looked into it? | **Clarify Gateway Aspect:** Assess awareness and friction regarding official university mental health resources. |
 
-### Interview Participation Evidence
-
-- [ ] Student Brigade — Interviewer: `[Name]`
-- [ ] Campus Interactive App — Interviewer: `[Name]`
-- [ ] Recyclable and reusable materials disposal — Interviewer: `[Name]`
-- [ ] Wellness Made Fun — Interviewer: Samuel Charry Tobar
-- [ ] Additional interview — Interviewer: `[Name]`
-- [ ] Additional interview — Interviewer: `[Name]`
-
 ---
 
 # 3. Interviews
 
 ##  Interview Summary
 
-**Podcast-style interview summary:**  
-[TODO: Add link]
+**Podcast-style interview summary:**    [TODO: Add link]
 
 ## Complete Interview Recordings / Transcripts
 
