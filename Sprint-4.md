@@ -1,5 +1,3 @@
-> 🚧 **Placeholder page.** The Sprint 4 deliverable documentation goes here.
-
 # Introduction
 _TBD_
 
