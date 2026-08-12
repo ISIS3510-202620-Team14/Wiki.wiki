@@ -204,7 +204,15 @@ Link: [TODO]
 | **Why?** | |
 | **Who?** | |
 
+
+## Interview: [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
 ### 4.8
+
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | A student is scrolling through a crowded WhatsApp group, searching for a specific textbook among dozens of unrelated messages | They look frustrated and impatient, repeatedly typing and deleting search terms, scrolling up and down without finding what they need | The group has no search or filter function messages from different subjects and semesters are mixed together posts get buried within hours | A second or third-semester student, likely stressed about an upcoming deadline, relying entirely on informal channels because there's no dedicated platform |
+| 2 | Two students are meeting in a hallway to exchange a used book for cash, counting bills and inspecting the book's condition before handing it over | The interaction feels cautious and slightly awkward both parties are visibly checking for damage and confirming the amount before completing the exchange | There's no trusted intermediary or rating system, so both sides rely on in person verification to avoid being scammed or receiving a damaged item | Two students who don't know each other well, likely connected through a mutual acquaintance or a social media post, cautious due to a lack of formal trust mechanisms |
+| 3 | A student is standing in a long line at the university bookstore, checking their phone and comparing the listed price to what a classmate paid for the same book last semester | They look annoyed and are sighing, occasionally stepping out of line to check their phone before returning | New materials are priced high and the bookstore is the only "official" option nearby the student knows a cheaper second-hand alternative might exist but hasn't found one | An underclassman with a tight budget, unaware of or unable to access informal resale networks, frustrated at having no easy affordable alternative |
 
 > TODO: Complete the What–How–Why analysis for this situation.
 
