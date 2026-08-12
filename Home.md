@@ -1,8 +1,3 @@
-# Team Documentation
-* [Team Agreements](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Team-Agreements)
-* [Git Workflow](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Git-Workflow)
-* Sprint Backlog — _link TBD_
-* Project Backlog — _link TBD_
 
 # Deliverables
 <!--- Add here the links to the MS pages and to the sprint deliverable pages --->
