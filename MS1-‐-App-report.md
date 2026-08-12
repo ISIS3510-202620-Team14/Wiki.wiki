@@ -1,5 +1,5 @@
 ### Subgroups
-- The team was divided into two groups based on their respective technologies for the reports, so as to compare and evaluate mobile applications:
+The team was divided into two groups based on their respective technologies for the reports, so as to compare and evaluate mobile applications:
 
 **Flutter Subgroup:** Isabella Mantilla, Samuen Charry Tovar, and Juanes Triviño
 
