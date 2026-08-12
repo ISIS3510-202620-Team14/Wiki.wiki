@@ -2,7 +2,6 @@
 
 [← Volver a MS2](./MS2)
 
-> 🚧 **Página sin terminar (casco).** Pendiente por completar por el equipo.
 
 Sugerido para esta página:
 - Técnica(s) de brainstorming usadas (Crazy 8s, How Might We, SCAMPER, etc.).
