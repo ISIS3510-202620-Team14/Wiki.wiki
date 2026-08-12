@@ -86,37 +86,37 @@ Link:
 
 | | |
 |---|---|
-| **What?** | She keeps a routine of habits — going to the gym, eating well, spending time with friends — to deal with stress during heavy weeks. |
-| **How?** | She's consistent about it and even tracks her gym sessions with an app called Hevy, logging what days she trains and what exercises she does. |
-| **Why?** | She sees academic work and mental health as two separate things that both need attention — for her, stress management isn't optional, it's part of the routine. |
+| **What?** | He keeps a routine of habits such as going to the gym, eating well, spending time with friends, to deal with stress during heavy weeks. |
+| **How?** | He's consistent about it and even tracks her gym sessions with an app called Heavy, logging what days he trains and what exercises she does. |
+| **Why?** | He sees academic work and mental health as two separate things that both need attention, for hIM, stress management isn't optional, it's part of the routine. |
 | **Who?** | Systems Engineering student, financially supported by the university, gym-goer, comfortable using apps to track habits. |
 
 ### 4.2
 
 | | |
 |---|---|
-| **What?** | She once tried a journaling app to help with her mental health. |
-| **How?** | She didn't keep it up for long — she wasn't consistent with it and dropped it fairly quickly. |
-| **Why?** | Unlike the gym app, journaling probably didn't feel like it was going anywhere concrete — no clear payoff, so it didn't stick the way her other habits did. |
-| **Who?** | Same student — someone who already tracks habits digitally, so the drop-off points to the app itself, not a lack of interest in self-care. |
+| **What?** | He once tried a journaling app to help with mental health. |
+| **How?** | He didn't keep it up for long because wasn't consistent with it and dropped it quickly. |
+| **Why?** | Unlike the gym app, journaling probably didn't feel like it was going anywhere concrete, no clear payoff, so it didn't stick to the other habits . |
+| **Who?** | Same student, someone who already tracks habits digitally, so the drop-off points to the app itself, not a lack of interest in self-care. |
 
 ### 4.3
 
 | | |
 |---|---|
-| **What?** | Every day she spends about ten minutes writing down what she did — if she went to the gym, drank enough water, got work done. |
-| **How?** | It's quick and she never skips it, unlike the journaling app she abandoned. |
-| **Why?** | It's tied directly to things she cares about — academic performance, health, a balanced diet — so it feels useful, not like a chore. |
+| **What?** | Every day he spends about ten minutes writing down what he did, if he went to the gym, drank enough water, got work done. |
+| **How?** | It's quick and he never skips it, unlike the journaling app he abandoned. |
+| **Why?** | It's tied directly to things he cares about like academic performance, health, a balanced diet, so it feels useful, not like a chore. |
 | **Who?** | Same student, someone who's motivated by seeing progress toward concrete goals. |
 
 ### 4.4
 
 | | |
 |---|---|
-| **What?** | She says asking for help is important, but admits she personally doesn't do it much. |
-| **How?** | She talks about needing an external support network "because we're human and can't handle everything alone," but doesn't apply that fully to herself. |
-| **Why?** | There's a gap between what she believes and what she actually does — even though she already has access to university support (she attends scheduled follow-ups through her financial aid), she still hesitates to lean on it. |
-| **Who?** | Same student — already inside a formal support system, but still holding back from using it more informally. |
+| **What?** | He says asking for help is important, but admits he personally doesn't do it much. |
+| **How?** | He talks about needing an external support network "because we're human and can't handle everything alone," but doesn't apply that fully to himself. |
+| **Why?** | There's a gap between what he believes and what he actually does, even though he already has access to university support that he attends scheduled follow-ups through her financial aid), he still hesitates to lean on it. |
+| **Who?** | Same student, already inside a formal support system, but still holding back from using it more informally. |
 
 ---
 
