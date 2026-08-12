@@ -90,16 +90,11 @@
 
 ## 3.1 Interview Summary
 
-> TODO: Add the podcast-style audio recording containing the most relevant excerpts from each interview.
->
-> The recording must not exceed 5 minutes.
-
 **Podcast-style interview summary:**  
 [TODO: Add link]
 
 ## 3.2 Complete Interview Recordings / Transcripts
 
-> TODO: Add the complete audio recording or complete transcript for every individual interview.
 
 ### 3.2.1 `[Interviewee / Problem]`
 
@@ -259,12 +254,6 @@ Link: [TODO]
 
 ---
 
-> TODO: Continue adding four complete situations for every remaining interview.
->
-> The rubric requires four complete situations **for each interview**.
-
----
-
 # 5. Journey Maps
 
 ## 5.1 Journey Map 1
@@ -297,11 +286,10 @@ Link: [TODO]
 
 ## 6.1 Brainstorming Methodology
 
-> TODO: Describe the brainstorming process followed by the team according to MS2-C2.
 
 ## 6.2 From Situations and Journey Maps to Solutions
 
-> TODO: Explain how the situations, interviews, and journey maps led to the proposed solutions.
+
 
 | Evidence / Situation | Opportunity Identified | Proposed Solution |
 |---|---|---|
@@ -312,7 +300,7 @@ Link: [TODO]
 
 ## 6.3 Solutions Generated
 
-> TODO: List all solutions generated during the brainstorming process.
+
 
 ### Solution 1
 
@@ -355,11 +343,11 @@ Link: [TODO]
 
 ### Additional Solutions
 
-> TODO: Add all other solutions generated during brainstorming.
+
 
 ## 6.4 Selected Solution
 
-> TODO: Explain which solution was selected for prototyping and why.
+
 
 **Selected solution:**  
 [TODO]
@@ -382,7 +370,7 @@ Link: [TODO]
 
 ## 7.1 Proposed Solution
 
-> TODO: Present the first solution that will be represented through the low-fidelity prototype.
+
 
 **Solution:**  
 [TODO]
@@ -398,19 +386,14 @@ Link: [TODO]
 
 ## 7.2 How the Solution Emerged
 
-> TODO: Explain the relationship between the interviews, situations, journey maps, brainstorming process, and final solution.
 
 The solution emerged from:
 
-1. TODO: Interview findings.
-2. TODO: Situations identified through the What–How–Why methodology.
-3. TODO: Journey map insights.
-4. TODO: Brainstorming ideas.
-5. TODO: Selection criteria used by the team.
+
 
 ## 7.3 Low-Fidelity Prototype / Blueprint
 
-> TODO: Insert the low-fidelity prototype or blueprint.
+
 
 [TODO: Insert prototype images, sketches, diagrams, or link]
 
@@ -437,7 +420,7 @@ The solution emerged from:
 **Purpose:**  
 [TODO]
 
-> TODO: Add additional screens/components as necessary.
+
 
 ## 7.4 Prototype Video
 
@@ -449,7 +432,6 @@ The video should explain:
 
 ## 7.5 Team Contributions
 
-> TODO: Provide sufficient evidence to verify the contribution of every team member to the prototype and video.
 
 | Team Member | Contribution | Evidence |
 |---|---|---|
