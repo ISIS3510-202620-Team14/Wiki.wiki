@@ -71,7 +71,7 @@ Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/f
 ## Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 ### 4.1
-# Interview Shaiel Jiménez (Wellness Made Fun)
+
 | | |
 |---|---|
 | **What?** | She keeps a routine of habits — going to the gym, eating well, spending time with friends — to deal with stress during heavy weeks. |
@@ -80,7 +80,7 @@ Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/f
 | **Who?** | Systems Engineering student, financially supported by the university, gym-goer, comfortable using apps to track habits. |
 
 ### 4.2
-# Interview Shaiel Jiménez (Wellness Made Fun)
+
 | | |
 |---|---|
 | **What?** | She once tried a journaling app to help with her mental health. |
@@ -89,7 +89,7 @@ Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/f
 | **Who?** | Same student — someone who already tracks habits digitally, so the drop-off points to the app itself, not a lack of interest in self-care. |
 
 ### 4.3
-# Interview Shaiel Jiménez (Wellness Made Fun)
+
 | | |
 |---|---|
 | **What?** | Every day she spends about ten minutes writing down what she did — if she went to the gym, drank enough water, got work done. |
@@ -98,7 +98,7 @@ Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/f
 | **Who?** | Same student, someone who's motivated by seeing progress toward concrete goals. |
 
 ### 4.4
-# Interview Shaiel Jiménez (Wellness Made Fun)
+
 | | |
 |---|---|
 | **What?** | She says asking for help is important, but admits she personally doesn't do it much. |
@@ -106,6 +106,28 @@ Link: [Interview Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/f
 | **Why?** | There's a gap between what she believes and what she actually does — even though she already has access to university support (she attends scheduled follow-ups through her financial aid), she still hesitates to lean on it. |
 | **Who?** | Same student — already inside a formal support system, but still holding back from using it more informally. |
 
+---
+
+## Interview: [Nombre Compañero (Problema)](link-drive)
+
+### 4.5
+
+| | |
+|---|---|
+| **What?** | |
+| **How?** | |
+| **Why?** | |
+| **Who?** | |
+
+### 4.6
+
+
+
+### 4.7
+
+
+
+### 4.8
 # 5. Journey maps
 
 ## 5.1
