@@ -1,7 +1,8 @@
 
 # Deliverables
 
-<p align="center">
+
+<div align="center">
 
 | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
 | --- | --- | --- | --- |
@@ -9,10 +10,12 @@
 | [Sprint 1 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-1) | [Sprint 2 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2) | [Sprint 3 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-3) | [Sprint 4 Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-4) |
 | _September 5th_ | _September 28th_ | _October 31st_ | _November 28th_ |
 
+</div>
+
 <br>
 <br>
 
-
+<p align="center">
 <img width="165" height="155" alt="waving-joy" src="https://github.com/user-attachments/assets/a75a2bf7-c026-4ffe-a68f-8c94bd5aed48" />
 </p>
 
