@@ -1,6 +1,7 @@
 
 # Deliverables
-<!--- Add here the links to the MS pages and to the sprint deliverable pages --->
+
+<p align="center">
 
 | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
 | --- | --- | --- | --- |
@@ -11,7 +12,7 @@
 <br>
 <br>
 
-<p align="center">
+
 <img width="165" height="155" alt="waving-joy" src="https://github.com/user-attachments/assets/a75a2bf7-c026-4ffe-a68f-8c94bd5aed48" />
 </p>
 
