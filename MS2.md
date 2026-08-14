@@ -116,7 +116,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | **Santiago Alberto Quiroz Pintor** — Recyclable and reusable materials disposal | [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing) |
 | **Samuel Charry Tobar** — Wellness Made Fun | [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link) |
 | **Isabela Mantilla Mora** -  Gaps in childhood learning processes| [Full Interview - Sofia Charry (Gaps in childhood learning processes)] |
-| **Juan Esteban Triviño** | https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing |
+| **Juan Esteban Triviño** | [Full Interview - Daniel Vergara (student briage)]( https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing) |
 
 ---
 
@@ -202,6 +202,22 @@ Full Interview - Aty Alunawa
 -Contextual & Tactful Communication: Managing sensitive information requires deep contextual awareness of the community (e.g., rural settings) to ensure communication is empathetic and appropriate.
 
 ---
+
+
+###  [Full Interview - Daniel Vergara (student briage)]( https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing)
+
+| Insight | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| **1. Panic disrupts planned protocols** | During an emergency, people's behavior becomes chaotic and unpredictable rather than following expected steps. | Even with communication protocols in place, actual behavior in a panic moment departs from what was planned or trained for. | In high-stress situations, adrenaline and fear override procedural thinking, making it hard for any tool (app or phone-based protocol) to guarantee an orderly response. | Students, brigade members, and anyone present during an emergency situation. |
+| **2. Limited real-world testing of emergency response** | The university has only faced one actual emergency-like event, and it was not handled adequately. | The brigade and existing protocols have not been validated through repeated real incidents, only through this single case and likely simulations/training. | With just one real data point, there isn't enough evidence to know how people (brigade or reporters) would actually behave with a new tool like the app; assumptions about usability in a crisis remain untested. | The emergency brigade and university community. |
+| **3. Uncertainty about whether a new tool improves outcomes** | There is doubt about whether introducing an app would actually help, given that the "how to react" question isn't even resolved yet at a protocol level. | This skepticism comes from comparing the proposed app to the unresolved, informal, or unclear existing reaction procedures — adding a tool on top of an undefined process. | If the underlying response process itself is unclear or untested, a faster reporting channel (the app) may not solve the core problem, and could even add complexity or false confidence. | Daniel Vergara (brigade member/interviewee), and by extension anyone involved in designing or relying on the emergency response process. |
+
+**Insights**:
+- Speed of reporting is not the only bottleneck — even if alerts reach the brigade faster through an app, panic-driven behavior on both the reporter's and responder's side can still derail an effective response. A faster channel doesn't automatically mean a better-handled emergency.
+- The university's emergency response process is largely unproven. With only one real event as a reference — and one that wasn't handled well — there isn't a reliable baseline for how people behave, what breaks down, or what the brigade actually needs in the moment. This raises the risk of designing a solution around an emergency response model that hasn't been tested or validated in practice.
+- Skepticism about the app's value points to a deeper problem than tooling: the "how to react" itself is undefined. Before optimizing communication speed, there may be a gap in having clear, rehearsed reaction protocols for the brigade and the community to follow.
+- This suggests the app's value proposition may need to go beyond alert delivery — potentially including guidance, checklists, or structured steps for both the reporter and the brigade during the chaos of the moment, rather than assuming faster notification alone solves the problem.
+
 
 # 5. Journey Maps
 
