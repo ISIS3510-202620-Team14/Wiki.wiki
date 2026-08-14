@@ -230,52 +230,40 @@ Full Interview - Aty Alunawa
 <img width="1010" height="489" alt="image" src="https://github.com/user-attachments/assets/11ef8e23-a970-4cb6-946f-c87466f06282" />
 
 ## 6.2 Brainstorming Description
-For our brainstorming, we used a whiteboard and the Diverge and Converge method. Since we chose “Gaps in childhood learning processes” as our main problem, our ideas during the Diverge phase were built around different learning and teaching processes. This is why our ideas range from fully structured digital platforms to simpler tools that adapt to these different processes and consider the different roles involved in them.
+For our brainstorming, we used a whiteboard and the Diverge and Converge method. Since we chose “Gaps in childhood learning processes” as our main problem, our solution ideas during the Diverge phase were built around the different learning and teaching processes. This is why our solution ideas range from fully structured digital platforms to simpler tools that adapt to these different processes and consider the different roles involved in them.
 
 ## 6.3 Solutions Generated
+At the Converge stage, we decided to choose the ideas that aligned most closely with both journey maps, which focused mainly on the role of educators in schools and foundations. This role was not chosen randomly or simply because of the people we interviewed. We chose it because educators are the ones who manage most of the learning processes. Even though the child is the one learning, educators are responsible for guiding their learning paths and deciding how to teach and support them.
 
+This becomes even more relevant in remote or underserved areas, where students may have limited access to educational resources. In these contexts, providing educators with accessible tools could not only support their teaching process but also help foundations and organizations keep track of both student progress and educator development in a easier and more replicable way.
 
 ### Solution 1
 
-**Name:** `[TODO]`
+**The Rational:** `[TODO]`
 
 **Description:**  
-[TODO]
-
-**Problem addressed:**  
-[TODO]
-
-**Evidence supporting the solution:**  
 [TODO]
 
 ### Solution 2
 
-**Name:** `[TODO]`
+**The most likely to delight:** `[TODO]`
 
 **Description:**  
-[TODO]
-
-**Problem addressed:**  
-[TODO]
-
-**Evidence supporting the solution:**  
 [TODO]
 
 ### Solution 3
 
-**Name:** `[TODO]`
+**The darling:** `[TODO]`
 
 **Description:**  
 [TODO]
 
-**Problem addressed:**  
+### Solution 4
+
+**The long shot:** `[TODO]`
+
+**Description:**  
 [TODO]
-
-**Evidence supporting the solution:**  
-[TODO]
-
-### Additional Solutions
-
 
 
 ## 6.4 Selected Solution
@@ -288,8 +276,6 @@ For our brainstorming, we used a whiteboard and the Diverge and Converge method.
 **Why this solution was selected:**  
 [TODO]
 
-**Problem it addresses:**  
-[TODO]
 
 **Interview evidence:**  
 [TODO]
