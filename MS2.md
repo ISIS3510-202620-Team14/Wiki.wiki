@@ -161,20 +161,22 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 - Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
 - Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
 
-### Interview: [Interviewee Name (Organization)](Interview Link)
 
-| S# | What? | How? | Why? | Who? |
-|---|---|---|---|---|
-| Situation 1: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
-| Situation 2: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
-| Situation 3: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
-| Situation 4: Title | Description of the situation or behavior. | How the person approaches or experiences it. | Why it happens or what motivates it. | User profile or relevant characteristics. |
+| S# | What? | How? | Why? | Who?
+| -- | -- | -- | -- | --
+| Situation 1: Structured Daily School Routine | Navigating the daily schedule across diverse educational environments (public, private, and rural schools). | Begins early (around 6:00 AM) with prayer, followed by support/tutoring sessions to address areas of improvement, structured classes, and closing wrap-ups. | To establish behavioral discipline, ground the day, and balance structured learning with individual student academic support. | History & Anthropology undergraduate student completing teaching practicums across public and private schools.
+| Situation 2: Dynamic & Contextual Learning Activities | Engaging students in social science concepts before diving into theoretical content. | Uses icebreakers and educational games, followed by prompt questions to gauge prior knowledge and connect concepts to real-world context. | To active student engagement, make abstract concepts relatable, and reduce initial friction before teaching. | Student teacher facilitating classes in varied classroom environments.
+| Situation 3: Progress Tracking & Behavioral Observation | Monitoring individual student learning progress and attendance. | Uses specific rubric matrices tailored to targeted skills (e.g., research rigor, source validation) alongside attendance tracking and class self-evaluations. | To evaluate whether specific skills are being mastered and gauge how comfortable students feel with the learning space. | Educator responsible for multi-criterion assessment and classroom dynamics.
+| Situation 4: Inclusive & Inclusive Planning Challenges | Adapting teaching methodologies for neurodivergent or special-needs students (e.g., students with autism). | Plans lessons using physical lists, contextual planning, and varied teaching styles beyond traditional reading and writing. | To prevent student exclusion and ensure that educational activities match individual abilities and comfortable spaces. | Practicing educator working with diverse, non-homogeneous student groups.
 
 **Insights:**
-- Insight 1
-- Insight 2
-- Insight 3
-- Insight 4
+
+- Diverse Diagnostic Needs: Assessment relies heavily on tailored rubrics focusing on critical thinking skills (e.g., source verification) rather than simple numerical grading.
+- Dependency on Mentors for Data: Student teachers in practicum roles often rely on senior mentors to obtain background or sensitive context on students, which can create a bottleneck if not systematically documented.
+- Importance of Multi-Modal Engagement: Relying solely on traditional reading and writing excludes students with different learning styles or neurodivergent conditions (such as autism); multimodal/play-based activities promote better inclusion.
+-Contextual & Tactful Communication: Managing sensitive information requires deep contextual awareness of the community (e.g., rural settings) to ensure communication is empathetic and appropriate.
+
+
 
 ---
 
@@ -185,11 +187,13 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 **Journey Map:**
 
-[TODO: Insert journey map image or diagram]
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/70d4c1d3-30d6-4854-b137-a6ac5fbb9832" />
 
 
+**Supporting evidence:**
 
 [TODO]
+
 
 ---
 
