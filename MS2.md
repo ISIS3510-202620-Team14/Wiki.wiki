@@ -23,6 +23,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 *  **Campus Interactive App** — Getting lost and not knowing where to eat or study is a huge pain for new students. Standard map apps don't show internal campus details, so a tailored interactive map saves freshies time and stress right from day one.
 * **Bartering / Marketplace** — Course materials are overpriced and usually end up gathering dust in a drawer after just one semester. Social media groups for buying/selling are messy and unreliable, so students need a safe, organized space built specifically for their campus.
 * **Wellness Made Fun** — Most mental health apps are boring and feel like reading a medical pamphlet, which is why people stop using them. We want to fix this by making daily self-care tools (like breathing exercises and gratitude) actually fun and effortless to use every day.
+* **Gaps in childhood learning processes** — Although we are university students, learning starts in childhood. In our country, children and educators face inequalities in access to educational resources and tools, especially in rural areas. These inequalities can affect how learning processes are supported and followed, making it difficult for organizations and educators to provide consistent and effective support, which ultimately affects children’s education.
 
 ---
 
@@ -83,7 +84,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | When you feel overwhelmed, what prevents you from taking 5 minutes for yourself or reaching out for help? | **Identify Friction/Barriers:** Pinpoint logistical or psychological blockers to self-care. |
 | 5 | If you needed professional support from the university, would you know where to go? Have you ever looked into it? | **Clarify Gateway Aspect:** Assess awareness and friction regarding official university mental health resources. |
 
-## Children's Staff
+## Gaps in childhood learning processes
 
 | # | Question | Purpose |
 | :-: | :--- | :--- |
@@ -110,11 +111,11 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 | Interviewee / Problem | Complete Interview |
 |---|---|
-| **Mateo Cante Garzón - Children's staff** | [Full Interview - Aty Alunawa](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing) |
+| **Mateo Cante Garzón** | [Full Interview - Aty Alunawa (Gaps in childhood learning processes)](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing) |
 | **Juan Sebastian Rodriguez Torres** — Campus Interactive App | [Full Interview - Juan Jose Cediel](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing) |
 | **Santiago Alberto Quiroz Pintor** — Recyclable and reusable materials disposal | [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing) |
 | **Samuel Charry Tobar** — Wellness Made Fun | [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link) |
-| `[Additional Interview]` | [Full Interview](TODO) |
+| `[Isabela Mantilla MOra]` | [Full Interview - Sofia Charry (Gaps in childhood learning processes)](TODO) |
 | `[Additional Interview]` | [Full Interview](TODO) |
 
 ---
@@ -184,7 +185,21 @@ Full Interview - Aty Alunawa
 - Importance of Multi-Modal Engagement: Relying solely on traditional reading and writing excludes students with different learning styles or neurodivergent conditions (such as autism); multimodal/play-based activities promote better inclusion.
 -Contextual & Tactful Communication: Managing sensitive information requires deep contextual awareness of the community (e.g., rural settings) to ensure communication is empathetic and appropriate.
 
+## Interview: [Full Interview - Sofia Charry](https://youtu.be/JTOHZWUGlZI)
 
+| S# | What? | How? | Why? | Who?
+| -- | -- | -- | -- | --
+| Situation 1: Structured Daily School Routine | Navigating the daily schedule across diverse educational environments (public, private, and rural schools). | Begins early (around 6:00 AM) with prayer, followed by support/tutoring sessions to address areas of improvement, structured classes, and closing wrap-ups. | To establish behavioral discipline, ground the day, and balance structured learning with individual student academic support. | History & Anthropology undergraduate student completing teaching practicums across public and private schools.
+| Situation 2: Dynamic & Contextual Learning Activities | Engaging students in social science concepts before diving into theoretical content. | Uses icebreakers and educational games, followed by prompt questions to gauge prior knowledge and connect concepts to real-world context. | To active student engagement, make abstract concepts relatable, and reduce initial friction before teaching. | Student teacher facilitating classes in varied classroom environments.
+| Situation 3: Progress Tracking & Behavioral Observation | Monitoring individual student learning progress and attendance. | Uses specific rubric matrices tailored to targeted skills (e.g., research rigor, source validation) alongside attendance tracking and class self-evaluations. | To evaluate whether specific skills are being mastered and gauge how comfortable students feel with the learning space. | Educator responsible for multi-criterion assessment and classroom dynamics.
+| Situation 4: Inclusive & Inclusive Planning Challenges | Adapting teaching methodologies for neurodivergent or special-needs students (e.g., students with autism). | Plans lessons using physical lists, contextual planning, and varied teaching styles beyond traditional reading and writing. | To prevent student exclusion and ensure that educational activities match individual abilities and comfortable spaces. | Practicing educator working with diverse, non-homogeneous student groups.
+
+**Insights:**
+
+- Diverse Diagnostic Needs: Assessment relies heavily on tailored rubrics focusing on critical thinking skills (e.g., source verification) rather than simple numerical grading.
+- Dependency on Mentors for Data: Student teachers in practicum roles often rely on senior mentors to obtain background or sensitive context on students, which can create a bottleneck if not systematically documented.
+- Importance of Multi-Modal Engagement: Relying solely on traditional reading and writing excludes students with different learning styles or neurodivergent conditions (such as autism); multimodal/play-based activities promote better inclusion.
+-Contextual & Tactful Communication: Managing sensitive information requires deep contextual awareness of the community (e.g., rural settings) to ensure communication is empathetic and appropriate.
 
 ---
 
@@ -211,22 +226,13 @@ Full Interview - Aty Alunawa
 
 # 6. Brainstorming Process
 
-## 6.1 Brainstorming Methodology
+## 6.1 Brainstorming Whiteboard
+<img width="1010" height="489" alt="image" src="https://github.com/user-attachments/assets/11ef8e23-a970-4cb6-946f-c87466f06282" />
 
-
-## 6.2 From Situations and Journey Maps to Solutions
-
-
-
-| Evidence / Situation | Opportunity Identified | Proposed Solution |
-|---|---|---|
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
+## 6.2 Brainstorming Description
+For our brainstorming, we used a whiteboard and the Diverge and Converge method. Since we chose “Gaps in childhood learning processes” as our main problem, our ideas during the Diverge phase were built around different learning and teaching processes. This is why our ideas range from fully structured digital platforms to simpler tools that adapt to these different processes and consider the different roles involved in them.
 
 ## 6.3 Solutions Generated
-
 
 
 ### Solution 1
