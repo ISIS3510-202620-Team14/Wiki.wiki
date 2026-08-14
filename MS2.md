@@ -83,6 +83,20 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | When you feel overwhelmed, what prevents you from taking 5 minutes for yourself or reaching out for help? | **Identify Friction/Barriers:** Pinpoint logistical or psychological blockers to self-care. |
 | 5 | If you needed professional support from the university, would you know where to go? Have you ever looked into it? | **Clarify Gateway Aspect:** Assess awareness and friction regarding official university mental health resources. |
 
+
+| # | Question | Purpose |
+| :-: | :--- | :--- |
+| 1 | **What is your current role, and how does your work relate to the children?** | **Warm-up / Context:** Understand the person's role and their relationship with the children's staff. |
+| 2 | **What does a typical workday with the children look like for the staff?** | **Understanding:** Understand how daily operations work. |
+| 3 | **What types of activities do you and the staff carry out with the children?** | **Context:** Identify activities and dynamics involved in the learning process. |
+| 4 | **How do you and the staff track the children's learning progress?** | **Problem Understanding:** Understand how progress is currently observed and recorded. |
+| 5 | **What information do you usually keep in mind for each child?** | **Information Needs:** Identify key information considered relevant when working with the children. |
+| 6 | **How do the staff manage and organize this information internally?** | **Current Behavior:** Understand how information is stored and organized by the team. |
+| 7 | **What tools or resources does the staff currently use to work and organize the children's information?** | **Current Solutions:** Identify the tools currently in use. |
+| 6 | **Have you or the staff faced any challenges managing or finding information about the children? What was that experience like?** | **Pains & Friction:** Identify potential difficulties regarding information without assuming they exist. |
+| 9 | **If you could change one thing about the way the staff currently works with the children, what would it be?** | **Priority:** Identify the most critical need or pain point from their perspective. |
+| 10 | **Is there anything else about the children's staff work or the learning process that we should know?** | **Wrap-Up:** Allow space to discover relevant details not covered in previous questions. |
+
 ---
 
 # 3. Interviews
