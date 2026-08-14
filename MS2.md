@@ -160,7 +160,9 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 - Awareness of informal exchange dynamics (like campus "cambiatones") doesn't guarantee participation the perceived effort or emotional attachment to items outweighs the incentive.
 - Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
 - Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
+Full Interview - Aty Alunawa
 
+## Interview: [Full Interview - Aty Alunawa](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing)
 
 | S# | What? | How? | Why? | Who?
 | -- | -- | -- | -- | --
