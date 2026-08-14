@@ -199,21 +199,7 @@ Full Interview - Aty Alunawa
 <img alt="Customer_Journey_Map_Template_Qualaroo-1" src="https://github.com/user-attachments/assets/434accd2-8250-4a1a-a713-5344587b5ea1" />
 
 
-[TODO]
 
-
----
-
-## Journey Map 2
-
-
-**Journey Map:**
-
-[TODO: Insert journey map image or diagram]
-
-**Supporting evidence:**
-
-[TODO]
 
 ---
 
