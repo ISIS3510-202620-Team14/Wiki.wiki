@@ -83,6 +83,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | 4 | When you feel overwhelmed, what prevents you from taking 5 minutes for yourself or reaching out for help? | **Identify Friction/Barriers:** Pinpoint logistical or psychological blockers to self-care. |
 | 5 | If you needed professional support from the university, would you know where to go? Have you ever looked into it? | **Clarify Gateway Aspect:** Assess awareness and friction regarding official university mental health resources. |
 
+## Children's Staff Interview Guide
 
 | # | Question | Purpose |
 | :-: | :--- | :--- |
