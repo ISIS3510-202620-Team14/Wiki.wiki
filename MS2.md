@@ -104,7 +104,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 ##  Interview Summary
 
-**Podcast-style interview summary:**    [TODO: Add link]
+**Podcast-style interview summary:**    [Podcast summary link](https://drive.google.com/file/d/1BZITDFmdzkh9v8fxqEohPiRyd2d8A5AU/view?usp=sharing)
 
 ## Complete Interview Recordings / Transcripts
 
