@@ -129,6 +129,12 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | **3. Useful campus spaces are discovered informally** | The student gradually discovers study areas, food locations, microwave areas, and other useful campus services. | They learn about places such as the ML Library, Economics Library, Central Cafeteria, and microwave areas mainly through friends, walking around campus, and personal experience. | Information about useful campus spaces and the services available in each building is not centralized or immediately visible to newcomers. | Primarily new students, although experienced students may face the same problem when visiting unfamiliar parts of campus. |
 | **4. Finding a place is not the same as understanding it** | The student needs to find classrooms, study spaces, food options, entrances, and other campus services. | They combine digital maps, recommendations from friends, personal exploration, and questions to other people. | Knowing the location of a building does not indicate what is inside, where a specific service is located, or whether a space fits the student's current needs. | Students navigating unfamiliar areas or looking for specific campus services. |
 
+Insights:
+- Finding a building does not guarantee that students can successfully reach their final destination. Existing maps help with outdoor navigation, but entrances, classrooms, floors, and internal services often remain unclear.
+- Navigation uncertainty directly affects students’ time management and stress. When they are unfamiliar with a location, students tend to leave earlier than necessary to compensate for the possibility of getting lost or arriving late.
+- Knowledge about useful campus spaces is acquired mostly through informal discovery. Study areas, food options, microwave locations, and other services are often learned through friends, personal exploration, or chance rather than through a centralized source of information.
+- Students need contextual information, not only locations. Knowing where a building is does not explain what services are available inside, how to access them, or whether a specific space matches the student’s current needs.
+
 ### Interview: [Full Interview - Shaiel Jiménez](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 | S# | What? | How? | Why? | Who? |
