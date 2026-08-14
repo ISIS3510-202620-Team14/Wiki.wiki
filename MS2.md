@@ -115,8 +115,8 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | **Juan Sebastian Rodriguez Torres** — Campus Interactive App | [Full Interview - Juan Jose Cediel](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing) |
 | **Santiago Alberto Quiroz Pintor** — Recyclable and reusable materials disposal | [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing) |
 | **Samuel Charry Tobar** — Wellness Made Fun | [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link) |
-| **Isabela Mantilla Mora** -  Gaps in childhood learning processes| [Full Interview - Sofia Charry (Gaps in childhood learning processes)](TODO) |
-| `[Additional Interview]` | [Full Interview](TODO) |
+| **Isabela Mantilla Mora** -  Gaps in childhood learning processes| [Full Interview - Sofia Charry (Gaps in childhood learning processes)] |
+| **Juan Esteban Triviño** | https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing |
 
 ---
 
