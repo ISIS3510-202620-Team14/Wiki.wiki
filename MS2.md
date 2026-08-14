@@ -129,7 +129,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 | **3. Useful campus spaces are discovered informally** | The student gradually discovers study areas, food locations, microwave areas, and other useful campus services. | They learn about places such as the ML Library, Economics Library, Central Cafeteria, and microwave areas mainly through friends, walking around campus, and personal experience. | Information about useful campus spaces and the services available in each building is not centralized or immediately visible to newcomers. | Primarily new students, although experienced students may face the same problem when visiting unfamiliar parts of campus. |
 | **4. Finding a place is not the same as understanding it** | The student needs to find classrooms, study spaces, food options, entrances, and other campus services. | They combine digital maps, recommendations from friends, personal exploration, and questions to other people. | Knowing the location of a building does not indicate what is inside, where a specific service is located, or whether a space fits the student's current needs. | Students navigating unfamiliar areas or looking for specific campus services. |
 
-### Interview: [Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
+### Interview: [Full Interview - Shaiel Jiménez](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 | S# | What? | How? | Why? | Who? |
 |---|---|---|---|---|
