@@ -252,49 +252,49 @@ This becomes even more relevant in remote or underserved areas, where students m
 
 ### Solution 1
 
-**The Rational:** `[TODO]`
+**The Rational:** Digital Classroom progress report
 
 **Description:**  
-[TODO]
+Digitize the current physical classroom progress report, allowing educators to record, access, and update students’ learning progress in one place. The goal is to make an existing and familiar process more efficient without changing the way educators already work drastically.
 
 ### Solution 2
 
-**The most likely to delight:** `[TODO]`
+**The most likely to delight:** Leveling system with ML prediction of students performance.
 
 **Description:**  
-[TODO]
+A system that organizes students according to their learning levels and uses machine learning to identify patterns in their performance and predict areas where students may need additional support. It could help educators make more informed decisions when planning learning activities.
 
 ### Solution 3
 
-**The darling:** `[TODO]`
+**The darling:** Colaborative app between educators and foundation or instituciones reguladoras
 
 **Description:**  
-[TODO]
+A collaborative platform that connects educators, foundations, and relevant educational institutions. It allows them to share information about students, track learning progress, coordinate activities, and maintain continuity between different people involved in the educational process.
 
 ### Solution 4
 
-**The long shot:** `[TODO]`
+**The long shot:** AI assitant for educators
 
 **Description:**  
-[TODO]
-
+An AI-powered assistant that uses information about students’ previous activities and progress to help educators plan sessions, identify learning gaps, and suggest activities adapted to different learning levels.
 
 ## 6.4 Selected Solution
 
-
-
 **Selected solution:**  
-[TODO]
+A collaborative educational platform combined with a digital classroom progress report.
 
 **Why this solution was selected:**  
-[TODO]
+This is a combined solution designed to provide a more comprehensive tool for educators. It keeps the familiar structure of the classroom progress report while digitizing and improving the way information is recorded, organized, shared, and followed.
 
+The collaborative component also allows information to be shared between educators and foundations, creating continuity in the learning process instead of keeping information isolated with individual teachers.
 
 **Interview evidence:**  
-[TODO]
+The interviews showed that educators and foundations still rely on different physical tools and processes to collect, organize, and follow information about students and their learning progress which need updates and digitalization. Altought we identified the importance of digitalization we also identified the importance of having tools that can work in areas with limited internet access since students with the most needs dont have it.
+
+The interview with Sofia particularly showed that monitoring students and educators involves collecting information, assessing progress, training teachers, and following up with schools. This made us consider a solution that supports not only the student, but also the educators and foundations responsible for managing the learning process.
 
 **Journey map evidence:**  
-[TODO]
+Bith journey maps focused on the point of view of the educators.
 
 ---
 
@@ -302,57 +302,72 @@ This becomes even more relevant in remote or underserved areas, where students m
 
 ## 7.1 Proposed Solution
 
-
-
 **Solution:**  
-[TODO]
+ENAd Móvil: An offline-first collaborative platform for educators to assess, organize, plan, and monitor students' learning processes.
 
 **Main objective:**  
-[TODO]
+To provide educators and foundations with a simple tool to follow up student's learning information and manage their learning processes, even in areas with limited or no internet access.
 
 **Target user:**  
-[TODO]
+Educators and volunteers working with children in schools, foundations, and underserved or rural areas.
 
 **Problem addressed:**  
-[TODO]
+The difficulty of consistently managing, accessing, and following school's learning processes due to different learning levels, fragmented information, and limited access to digital tools and internet connectivity.
 
 ## 7.2 How the Solution Emerged
 
 
 The solution emerged from:
 
-
+1. The interviews: which highlighted the importance of monitoring students and educators throughout the learning process.
+2. The identified insights, particularly the need for educator support and tools that can work without Wi-Fi.
+3. The journey maps, which showed that educators participate in multiple stages of the learning process and need to manage information across those stages.
+4. The Diverge and Converge brainstorming process, where we explored different solutions before selecting the ideas that best addressed the identified needs.
+5. The existing physical progress-report process, which inspired us to create a digital version while keeping it familiar to educators.
 
 ## 7.3 Low-Fidelity Prototype / Blueprint
 
-
-
-[TODO: Insert prototype images, sketches, diagrams, or link]
-
 ### Prototype Screens / Components
 
-#### Screen 1 — `[TODO]`
+#### Screen 1 — Opening screen
 
-[TODO]
-
-**Purpose:**  
-[TODO]
-
-#### Screen 2 — `[TODO]`
-
-[TODO]
+<img width="222" height="494" alt="image" src="https://github.com/user-attachments/assets/a9e56d22-7022-465f-8982-12e279d65500" />
 
 **Purpose:**  
-[TODO]
+Provides educators with the highlights and the overview of the current state of their groups, including student progress, assessments, and areas requiring attention.
 
-#### Screen 3 — `[TODO]`
+#### Screen 2 — Groups Screen
 
-[TODO]
+<img width="221" height="497" alt="image" src="https://github.com/user-attachments/assets/df0f744c-1709-43e3-a9e9-806ee4b070ea" />
 
 **Purpose:**  
-[TODO]
+Allows educators to organize students into learning groups according to their different levels.
 
+#### Screen 3 — Asses Screen
 
+<img width="229" height="496" alt="image" src="https://github.com/user-attachments/assets/693af349-dd31-456c-8147-e095f0a1b96b" />
+
+**Purpose:**  
+Allows educators to assess students in Math and Reading and record their current learning levels.
+
+#### Screen 4 — Session Screen
+
+<img width="224" height="487" alt="image" src="https://github.com/user-attachments/assets/2950772b-f601-483f-8c3e-e9c1ae74c75f" />
+
+**Purpose:**  
+Allows educators to plan and follow the structure of each learning session.
+
+#### Screen 5 — Attendance Screen
+
+**Purpose:**  
+Allows educators to quickly record attendance and monitor participation over time.
+
+#### Screen 6 — Sync Screen
+
+<img width="223" height="494" alt="image" src="https://github.com/user-attachments/assets/79c6e089-2345-4d11-b514-f1a7300ec735" />
+
+**Purpose:**  
+Allows educators to manage information collected offline and synchronize with the foundation or monitoring institution it when an internet connection becomes available.
 
 ## 7.4 Prototype Video
 
