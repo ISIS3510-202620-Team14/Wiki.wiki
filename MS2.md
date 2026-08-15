@@ -302,21 +302,21 @@ Both journey maps focused on the point of view of the educators and the huge rol
 
 ## 7.1 Proposed Solution
 
-### **Solution:**  
+### _**Solution:**_  
 ENAd Móvil: An offline-first collaborative platform for educators to assess, organize, plan, and monitor students' learning processes.
 
-### **Main objective:**  
+### _**Main objective:**_  
 To provide educators and foundations with a simple tool to follow up student's learning information and manage their learning processes, even in areas with limited or no internet access.
 
-### **Target user:**  
+### _**Target user:**_  
 Educators and volunteers working with children in schools, foundations, and underserved or rural areas.
 
-### **Problem addressed:**  
+### _**Problem addressed:**_  
 The difficulty of consistently managing, accessing, and following school's learning processes due to different learning levels, fragmented information, and limited access to digital tools and internet connectivity.
 
 ## 7.2 How the Solution Emerged
 
-The solution emerged from:
+### _**The solution emerged from:**_
 
 1. The interviews: which highlighted the importance of monitoring students and educators throughout the learning process.
 2. The identified insights, particularly the need for educator support and tools that can work without Wi-Fi.
@@ -326,44 +326,44 @@ The solution emerged from:
 
 ## 7.3 Low-Fidelity Prototype / Blueprint
 
-### Prototype Screens / Components
+### _**Prototype Screens / Components**_
 
-#### Screen 1 — Opening screen
+#### **Screen 1 — Opening screen**
 
 <img width="222" height="494" alt="image" src="https://github.com/user-attachments/assets/a9e56d22-7022-465f-8982-12e279d65500" />
 
 **_Purpose:_**
 Provides educators with the highlights and the overview of the current state of their groups, including student progress, assessments, and areas requiring attention.
 
-#### Screen 2 — Groups Screen
+#### **Screen 2 — Groups Screen**
 
 <img width="221" height="497" alt="image" src="https://github.com/user-attachments/assets/df0f744c-1709-43e3-a9e9-806ee4b070ea" />
 
 **_Purpose:_**
 Allows educators to organize students into learning groups according to their different levels.
 
-#### Screen 3 — Asses Screen
+#### **Screen 3 — Asses Screen**
 
 <img width="229" height="496" alt="image" src="https://github.com/user-attachments/assets/693af349-dd31-456c-8147-e095f0a1b96b" />
 
 **_Purpose:_**
 Allows educators to assess students in Math and Reading and record their current learning levels.
 
-#### Screen 4 — Session Screen
+#### **Screen 4 — Session Screen**
 
 <img width="224" height="487" alt="image" src="https://github.com/user-attachments/assets/2950772b-f601-483f-8c3e-e9c1ae74c75f" />
 
 **_Purpose:_**
 Allows educators to plan and follow the structure of each learning session.
 
-#### Screen 5 — Attendance Screen
+#### **Screen 5 — Attendance Screen**
 
 <img width="211" height="472" alt="WhatsApp Image 2026-08-14 at 10 16 46 PM" src="https://github.com/user-attachments/assets/5a52e7af-679e-4362-9fb5-e90512552a87" />
 
 **_Purpose:_**
 Allows educators to quickly record attendance and monitor participation over time.
 
-#### Screen 6 — Sync Screen
+#### **Screen 6 — Sync Screen**
 
 <img width="223" height="494" alt="image" src="https://github.com/user-attachments/assets/79c6e089-2345-4d11-b514-f1a7300ec735" />
 
