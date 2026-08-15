@@ -137,7 +137,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 - Skepticism about the app's value points to a deeper problem than tooling: the "how to react" itself is undefined. Before optimizing communication speed, there may be a gap in having clear, rehearsed reaction protocols for the brigade and the community to follow.
 - This suggests the app's value proposition may need to go beyond alert delivery — potentially including guidance, checklists, or structured steps for both the reporter and the brigade during the chaos of the moment, rather than assuming faster notification alone solves the problem.
 
-### Interview: [Full Interview - Juan Jose Cediel (Campus Interactive App)](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing)
+## Interview: [Full Interview - Juan Jose Cediel (Campus Interactive App)](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing)
 
 | Insight | What? | How? | Why? | Who? |
 |---|---|---|---|---|
@@ -167,7 +167,7 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 - Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
 - Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
 
-### Interview: [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
+## Interview: [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 | S# | What? | How? | Why? | Who? |
 |---|---|---|---|---|
