@@ -111,18 +111,34 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 
 | Interviewee / Problem | Complete Interview |
 |---|---|
-| **Mateo Cante Garzón** - Gaps in childhood learning processes | [Full Interview - Aty Alunawa (Gaps in childhood learning processes)](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing) |
-| **Juan Sebastian Rodriguez Torres** — Campus Interactive App | [Full Interview - Juan Jose Cediel](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing) |
+| **Juan Esteban Triviño** | [Full Interview - Daniel Vergara (Student Brigade)]( https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing) |
+| **Juan Sebastian Rodriguez Torres** — Campus Interactive App | [Full Interview - Juan Jose Cediel (Campus Interactive App)](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing) |
 | **Santiago Alberto Quiroz Pintor** — Recyclable and reusable materials disposal | [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing) |
 | **Samuel Charry Tobar** — Wellness Made Fun | [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link) |
 | **Isabela Mantilla Mora** -  Gaps in childhood learning processes| [Full Interview - Sofia Charry (Gaps in childhood learning processes)] |
-| **Juan Esteban Triviño** | [Full Interview - Daniel Vergara (student briage)]( https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing) |
+| **Mateo Cante Garzón** - Gaps in childhood learning processes | [Full Interview - Aty Alunawa (Gaps in childhood learning processes)](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing) |
+
 
 ---
 
 ## 4. What–How–Why
 
-### Interview: [Full Interview - Juan Jose Cediel](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing)
+## Interview  [Full Interview - Daniel Vergara (Student Brigade)]( https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing)
+
+| Insight | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| **1. Panic disrupts planned protocols** | During an emergency, people's behavior becomes chaotic and unpredictable rather than following expected steps. | Even with communication protocols in place, actual behavior in a panic moment departs from what was planned or trained for. | In high-stress situations, adrenaline and fear override procedural thinking, making it hard for any tool (app or phone-based protocol) to guarantee an orderly response. | Students, brigade members, and anyone present during an emergency situation. |
+| **2. Limited real-world testing of emergency response** | The university has only faced one actual emergency-like event, and it was not handled adequately. | The brigade and existing protocols have not been validated through repeated real incidents, only through this single case and likely simulations/training. | With just one real data point, there isn't enough evidence to know how people (brigade or reporters) would actually behave with a new tool like the app; assumptions about usability in a crisis remain untested. | The emergency brigade and university community. |
+| **3. Uncertainty about whether a new tool improves outcomes** | There is doubt about whether introducing an app would actually help, given that the "how to react" question isn't even resolved yet at a protocol level. | This skepticism comes from comparing the proposed app to the unresolved, informal, or unclear existing reaction procedures — adding a tool on top of an undefined process. | If the underlying response process itself is unclear or untested, a faster reporting channel (the app) may not solve the core problem, and could even add complexity or false confidence. | Daniel Vergara (brigade member/interviewee), and by extension anyone involved in designing or relying on the emergency response process. |
+
+**Insights**:
+- Speed of reporting is not the only bottleneck — even if alerts reach the brigade faster through an app, panic-driven behavior on both the reporter's and responder's side can still derail an effective response. A faster channel doesn't automatically mean a better-handled emergency.
+- The university's emergency response process is largely unproven. With only one real event as a reference — and one that wasn't handled well — there isn't a reliable baseline for how people behave, what breaks down, or what the brigade actually needs in the moment. This raises the risk of designing a solution around an emergency response model that hasn't been tested or validated in practice.
+- Skepticism about the app's value points to a deeper problem than tooling: the "how to react" itself is undefined. Before optimizing communication speed, there may be a gap in having clear, rehearsed reaction protocols for the brigade and the community to follow.
+- This suggests the app's value proposition may need to go beyond alert delivery — potentially including guidance, checklists, or structured steps for both the reporter and the brigade during the chaos of the moment, rather than assuming faster notification alone solves the problem.
+
+### Interview: [Full Interview - Juan Jose Cediel (Campus Interactive App)](https://drive.google.com/file/d/15j2Wx-NvXAKVPJIZmsOrpmARqoYI0t50/view?usp=sharing)
+
 | Insight | What? | How? | Why? | Who? |
 |---|---|---|---|---|
 | **1. Building location is not enough** | The student tries to reach a classroom or specific place inside an unfamiliar building. | They use Google Maps or a campus map to reach the building, but may still need to ask another student or a security guard for directions inside. | Existing maps can help locate buildings, but they do not always provide enough information about entrances, classrooms, floors, or internal destinations. | New students and students visiting unfamiliar buildings. |
@@ -136,7 +152,22 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 - Knowledge about useful campus spaces is acquired mostly through informal discovery. Study areas, food options, microwave locations, and other services are often learned through friends, personal exploration, or chance rather than through a centralized source of information.
 - Students need contextual information, not only locations. Knowing where a building is does not explain what services are available inside, how to access them, or whether a specific space matches the student’s current needs.
 
-### Interview: [Full Interview - Shaiel Jiménez](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
+## Interview: [Full Interview - Maria Alejandra Lasso (Recyclable and reusable materials disposal )](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
+
+| S# | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| Situation 1: Materials accumulate unused after the course ends | The student ends up donating, giving away, or simply storing her course books once she no longer needs them. | She feels neutral about it no frustration, just a routine outcome she hasn't questioned much. | She has few books and feels emotionally attached to some of them, so she prefers giving them away or keeping them over trading or reselling. | A student with light material use overall, who reads mostly in digital format and has low engagement with physical resale. |
+| Situation 2: Awareness of exchange dynamics without participation | The student knows university-run book exchange events ("cambiatones") exist but has never taken part in one. | She seems mildly interested but passive, aware of the option without feeling compelled to use it. | She doesn't have strong incentive since she owns few books and doesn't feel the need to trade or sell them. | A student with low material turnover, for whom existing exchange channels aren't relevant enough to try. |
+| Situation 3: No clear path to sell used materials | The student has never sold a physical material and, if she wanted to, wouldn't know where to start or which steps to follow. | She feels uncertain and a bit lost, admitting outright she has no idea how or where she'd sell something. | There's no visible, well-known channel for selling used academic materials, so the process feels inaccessible even to someone willing to try. | A student open to the idea of selling but blocked by the total absence of a clear, discoverable process. |
+| Situation 4: Trust issues around item condition | The student expresses hesitation about buying used books because the physical condition often doesn't match what was shown online. | She feels distrustful specifically about mismatched expectations photos looking fine, but the delivered item being in worse shape. | Existing channels don't offer a reliable way to verify an item's real condition before purchase, so buyers are left guessing. | Students willing to buy used materials online but wary due to a lack of verification or accountability in the transaction. |
+
+**Insights:**
+- Even students with low material turnover recognize a clear gap: there's no well-known, structured channel for selling used academic materials.
+- Awareness of informal exchange dynamics (like campus "cambiatones") doesn't guarantee participation the perceived effort or emotional attachment to items outweighs the incentive.
+- Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
+- Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
+
+### Interview: [Full Interview - Shaiel Jiménez (Wellness Made Fun)](https://drive.google.com/file/d/19GC2her91IfbXLKnP5ZvZ5hfzAzkiaLU/view?usp=drive_link)
 
 | S# | What? | How? | Why? | Who? |
 |---|---|---|---|---|
@@ -151,41 +182,23 @@ _7. [Low-Fidelity Prototype](#7-low-fidelity-prototype)_
 - Short, low-effort tracking routines can become sustainable when they are directly connected to areas the student already considers important, such as academic performance and physical health.
 - There is a noticeable gap between recognizing the importance of asking for help and actually seeking it, suggesting that access to support does not necessarily translate into active use of support systems.
 
-
-## Interview: [Full Interview - Maria Alejandra Lasso](https://drive.google.com/file/d/1BrCj8PbMLK13IZhG-gWcmFyLLs09bu6B/view?usp=sharing)
-
-
-| S# | What? | How? | Why? | Who? |
-|---|---|---|---|---|
-| Situation 1: Materials accumulate unused after the course ends | The student ends up donating, giving away, or simply storing her course books once she no longer needs them. | She feels neutral about it no frustration, just a routine outcome she hasn't questioned much. | She has few books and feels emotionally attached to some of them, so she prefers giving them away or keeping them over trading or reselling. | A student with light material use overall, who reads mostly in digital format and has low engagement with physical resale. |
-| Situation 2: Awareness of exchange dynamics without participation | The student knows university-run book exchange events ("cambiatones") exist but has never taken part in one. | She seems mildly interested but passive, aware of the option without feeling compelled to use it. | She doesn't have strong incentive since she owns few books and doesn't feel the need to trade or sell them. | A student with low material turnover, for whom existing exchange channels aren't relevant enough to try. |
-| Situation 3: No clear path to sell used materials | The student has never sold a physical material and, if she wanted to, wouldn't know where to start or which steps to follow. | She feels uncertain and a bit lost, admitting outright she has no idea how or where she'd sell something. | There's no visible, well-known channel for selling used academic materials, so the process feels inaccessible even to someone willing to try. | A student open to the idea of selling but blocked by the total absence of a clear, discoverable process. |
-| Situation 4: Trust issues around item condition | The student expresses hesitation about buying used books because the physical condition often doesn't match what was shown online. | She feels distrustful specifically about mismatched expectations photos looking fine, but the delivered item being in worse shape. | Existing channels don't offer a reliable way to verify an item's real condition before purchase, so buyers are left guessing. | Students willing to buy used materials online but wary due to a lack of verification or accountability in the transaction. |
-
-**Insights:**
-- Even students with low material turnover recognize a clear gap: there's no well-known, structured channel for selling used academic materials.
-- Awareness of informal exchange dynamics (like campus "cambiatones") doesn't guarantee participation the perceived effort or emotional attachment to items outweighs the incentive.
-- Trust issues center specifically on the mismatch between listed condition and delivered condition, not just on the seller's identity or payment security.
-- Digital consumption habits (reading e-books) reduce a student's engagement with physical material resale altogether, suggesting the target user profile matters as much as the platform itself.
-Full Interview - Aty Alunawa
-
-## Interview: [Full Interview - Aty Alunawa](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing)
+## Interview: [Full Interview - Sofia Charry (Gaps in childhood learning processes)](https://youtu.be/JTOHZWUGlZI)
 
 | S# | What? | How? | Why? | Who?
 | -- | -- | -- | -- | --
-| Situation 1: Structured Daily School Routine | Navigating the daily schedule across diverse educational environments (public, private, and rural schools). | Begins early (around 6:00 AM) with prayer, followed by support/tutoring sessions to address areas of improvement, structured classes, and closing wrap-ups. | To establish behavioral discipline, ground the day, and balance structured learning with individual student academic support. | History & Anthropology undergraduate student completing teaching practicums across public and private schools.
-| Situation 2: Dynamic & Contextual Learning Activities | Engaging students in social science concepts before diving into theoretical content. | Uses icebreakers and educational games, followed by prompt questions to gauge prior knowledge and connect concepts to real-world context. | To active student engagement, make abstract concepts relatable, and reduce initial friction before teaching. | Student teacher facilitating classes in varied classroom environments.
-| Situation 3: Progress Tracking & Behavioral Observation | Monitoring individual student learning progress and attendance. | Uses specific rubric matrices tailored to targeted skills (e.g., research rigor, source validation) alongside attendance tracking and class self-evaluations. | To evaluate whether specific skills are being mastered and gauge how comfortable students feel with the learning space. | Educator responsible for multi-criterion assessment and classroom dynamics.
-| Situation 4: Inclusive & Inclusive Planning Challenges | Adapting teaching methodologies for neurodivergent or special-needs students (e.g., students with autism). | Plans lessons using physical lists, contextual planning, and varied teaching styles beyond traditional reading and writing. | To prevent student exclusion and ensure that educational activities match individual abilities and comfortable spaces. | Practicing educator working with diverse, non-homogeneous student groups.
+| Situation 1: Approaching schools with educational difficulties|The foundation approaches schools located in underserved or remote areas that face educational inequalities. | They begin with government and monitored assessments to understand the current situation of the school. | To establish the educational level and needs of the school, teachers, and students. | The foundation aprender a quererte.
+| Situation 2: Teacher training | Training teachers to provide them with better guidance and educational strategies.| By using methodologies, training sessions, and educational guides. | To improve the quality and level of education. | Regional and sectional educators
+| Situation 3: Monitoring teachers’ and students’ learning progress and attendance.| Monitoring teacher and student learning progress and attendance. | By using specific rubrics and tools that can be used without an internet connection.| To evaluate and follow the progress of schools in areas with limited connectivity.|Foundation educators / regional educators|
+| Situation 4: Collecting information from teachers and students | Collecting information about teachers’ and students’ learning processes.| By reviewing and analyzing different sources of information to identify their current educational levels and needs.| To determine what areas need improvement and what support should be provided.|Foundation educators / educational staff|
 
 **Insights:**
 
-- Diverse Diagnostic Needs: Assessment relies heavily on tailored rubrics focusing on critical thinking skills (e.g., source verification) rather than simple numerical grading.
-- Dependency on Mentors for Data: Student teachers in practicum roles often rely on senior mentors to obtain background or sensitive context on students, which can create a bottleneck if not systematically documented.
-- Importance of Multi-Modal Engagement: Relying solely on traditional reading and writing excludes students with different learning styles or neurodivergent conditions (such as autism); multimodal/play-based activities promote better inclusion.
--Contextual & Tactful Communication: Managing sensitive information requires deep contextual awareness of the community (e.g., rural settings) to ensure communication is empathetic and appropriate.
+- The importance of a support system for educators: Although educators are the foundation of the education system, especially in rural areas, they cannot be expected to guide entire communities without adequate support, tools, and guidance.
+- The importance of digital tools that work without Wi-Fi: We often take internet access for granted, but many of the areas that need educational support the most have limited connectivity. Therefore, educational tools cannot rely entirely on an internet connection to be useful.
+- The importance of extensive follow ups on basic childhood learning processes: Learning gaps can develop from an early age, making it important to continuously follow student's progress, environnment and identify areas where they may need additional support.
+-The importance of evidence-based methodologies: Educational decisions should be supported by methodologies, assessments, and information about student'sand educator's progress rather than relying only on assumptions or intuition.
 
-## Interview: [Full Interview - Sofia Charry](https://youtu.be/JTOHZWUGlZI)
+## Interview: [Full Interview - Aty Alunawa (Gaps in childhood learning processes)](https://drive.google.com/file/d/1_-rcMI3H-cCqbb9-8S_Zj9KEy6RwkxSA/view?usp=sharing)
 
 | S# | What? | How? | Why? | Who?
 | -- | -- | -- | -- | --
@@ -202,22 +215,6 @@ Full Interview - Aty Alunawa
 -Contextual & Tactful Communication: Managing sensitive information requires deep contextual awareness of the community (e.g., rural settings) to ensure communication is empathetic and appropriate.
 
 ---
-
-
-## Interview  [Full Interview - Daniel Vergara (student briage)]( https://drive.google.com/drive/folders/1dzqtNlw8EVQij9u3Xt_wmrP8-W9rplFM?usp=sharing)
-
-| Insight | What? | How? | Why? | Who? |
-|---|---|---|---|---|
-| **1. Panic disrupts planned protocols** | During an emergency, people's behavior becomes chaotic and unpredictable rather than following expected steps. | Even with communication protocols in place, actual behavior in a panic moment departs from what was planned or trained for. | In high-stress situations, adrenaline and fear override procedural thinking, making it hard for any tool (app or phone-based protocol) to guarantee an orderly response. | Students, brigade members, and anyone present during an emergency situation. |
-| **2. Limited real-world testing of emergency response** | The university has only faced one actual emergency-like event, and it was not handled adequately. | The brigade and existing protocols have not been validated through repeated real incidents, only through this single case and likely simulations/training. | With just one real data point, there isn't enough evidence to know how people (brigade or reporters) would actually behave with a new tool like the app; assumptions about usability in a crisis remain untested. | The emergency brigade and university community. |
-| **3. Uncertainty about whether a new tool improves outcomes** | There is doubt about whether introducing an app would actually help, given that the "how to react" question isn't even resolved yet at a protocol level. | This skepticism comes from comparing the proposed app to the unresolved, informal, or unclear existing reaction procedures — adding a tool on top of an undefined process. | If the underlying response process itself is unclear or untested, a faster reporting channel (the app) may not solve the core problem, and could even add complexity or false confidence. | Daniel Vergara (brigade member/interviewee), and by extension anyone involved in designing or relying on the emergency response process. |
-
-**Insights**:
-- Speed of reporting is not the only bottleneck — even if alerts reach the brigade faster through an app, panic-driven behavior on both the reporter's and responder's side can still derail an effective response. A faster channel doesn't automatically mean a better-handled emergency.
-- The university's emergency response process is largely unproven. With only one real event as a reference — and one that wasn't handled well — there isn't a reliable baseline for how people behave, what breaks down, or what the brigade actually needs in the moment. This raises the risk of designing a solution around an emergency response model that hasn't been tested or validated in practice.
-- Skepticism about the app's value points to a deeper problem than tooling: the "how to react" itself is undefined. Before optimizing communication speed, there may be a gap in having clear, rehearsed reaction protocols for the brigade and the community to follow.
-- This suggests the app's value proposition may need to go beyond alert delivery — potentially including guidance, checklists, or structured steps for both the reporter and the brigade during the chaos of the moment, rather than assuming faster notification alone solves the problem.
-
 
 # 5. Journey Maps
 
@@ -360,9 +357,8 @@ The solution emerged from:
 ## 7.4 Prototype Video
 
 
-**Video:** [TODO: Add link]
-
-The video should explain:
+**Video:** 
+https://youtu.be/MksI_Cutwis
 
 
 
