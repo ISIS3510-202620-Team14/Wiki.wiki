@@ -43,5 +43,7 @@ We selected **Gaps in Childhood Learning Processes** because:
 <img width="1083" height="831" alt="image" src="https://github.com/user-attachments/assets/daf3e934-347d-4ddc-a853-ff3673e87139" />
 
 </div>
+
 ### Convergence Phase
+
 ---
