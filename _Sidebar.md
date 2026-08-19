@@ -3,6 +3,7 @@
 #### Sprint 1
 * [MS1 ‐ App report](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS1)
 * [MS2](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS2)
+* [MS3](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS3)
 * **[Sprint 1 - Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-1)**
 
 -----------
