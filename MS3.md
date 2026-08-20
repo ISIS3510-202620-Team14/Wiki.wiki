@@ -163,20 +163,55 @@ steps got high scores.
 ---
 # 3. Empathy Maps
 
-## 1.1 Foundation Worker Empathy Map
+## 3.1 Foundation Worker Empathy Map
 
 ---
-## 1.2 Foundation Worker Empathy Map
+## 3.2 Foundation Worker Empathy Map
 
 ---
-## 1.3 Foundation Worker Empathy Map
+## 3.3 Foundation Worker Empathy Map
 
 ---
-## 1.4 School Directive Empathy Map
+## 3.4 School Directive Empathy Map
 
 ---
-## 1.5 Teacher Empathy Map - Isabela Mantilla
+## 3.5 Teacher Empathy Map - Isabela Mantilla
 ---
 # 4. Personas
 ---
 # 5. Solution Description
+
+## 5.1 General Description of the Solution
+
+The solution consists of an offline-first collaborative platform for educators and other educational collaborators, focused in primary education, where they can follow the progress of schools, classes, and their students. Through the platform, they can assess, organize, plan, and monitor the learning process, both in remote and rural areas and in urban schools. Although the solution can be used in different types of schools, it is mainly focused on supporting rural and underserved schools that have limited access to educational resources, support, and internet connectivity. 
+
+The platform allows educators and foundations to manage information in a more organized and accessible way, while also making it easier to share and update information between schools, foundations, and other educational institutions. This creates a more connected and continuous way of monitoring the whole learning process, regardless of the school's location or internet connectivity.
+
+---
+## 5.2 How the solutions solves the selected problem
+
+The solution solves the selected problem by not only providing schools and foundations with an offline-first tool that prioritizes schools in areas with no access to Wi-Fi or an internet connection, but also by making the management and access to information about schools, teachers, and students much easier. Previously, managing this information was difficult due to the physical tools and different processes used to collect and organize it, especially in schools that face educational inequalities.
+
+On the other hand, the solution not only addresses the digitalization of this information, but also provides a more adapted tool that makes the information more intuitive to understand, rather than relying on long reports or spreadsheets that ultimately do not provide a complete view of the academic process. This is especially important in schools that need greater support due to limited resources or difficulties managing and following their educational processes.
+
+It also goes further than simply recording information by actively supporting teachers throughout the learning process. Instead of having to rely on multiple sources or research points that might not be adapted to the current situation of the students, the platform provides organized information that can be used to better understand their learning process and support their needs, including the needs of educators.
+
+Finally, the platform not only provides information but also helps foundations and collaborators update it, creating a continuous process in which information can be followed and improved over time. This allows the solution to have a real impact on students' and schools' learning processes rather than simply storing information.
+
+---
+## 5.3 Real-life examples on how the solution solves the problem.
+
+Since the platform supports different areas of the learning process, we will present the examples in a somewhat chronological order, showing how the solution can be used throughout a school day and how the information can later be shared with foundations or collaborators.
+
+1.Taking attendance: The teacher needs to take attendance at the beginning of the class, so they can record it directly in the Attendance area of the app. This allows them to keep the information organized and monitor students' participation over time.
+
+2.Organizing learning teams: The teacher needs to separate students into learning teams, so in the Teams area they can create groups based on the students' different learning levels. This allows the teacher to organize the class according to the students' current needs.
+
+3.Assessing students: The teacher can evaluate each student's individual learning process in Math and Reading in the Assessment section of the app. This allows the teacher to record their current learning levels and follow their progress over time.
+
+4.Planning and following a session: The teacher can use the Session area to plan and follow the structure of each learning session. This helps them organize the activities according to the learning needs identified through the assessment process.
+
+5.Sharing information with the school or collaborator: The school directive or collaborator can access the information recorded by the teacher once it has been synchronized through the Sync section. This allows the information collected by the teacher to become available to other people involved in the educational process.
+
+6.Following the school's learning process: The foundation researcher or educational collaborator can use the collected information to follow the progress of the school, teachers, and students. This gives them a more complete view of the learning process and helps them identify where additional support may be needed.
+---
