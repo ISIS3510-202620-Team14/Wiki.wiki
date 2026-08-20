@@ -188,6 +188,7 @@ The solution consists of an offline-first collaborative platform for educators a
 The platform allows educators and foundations to manage information in a more organized and accessible way, while also making it easier to share and update information between schools, foundations, and other educational institutions. This creates a more connected and continuous way of monitoring the whole learning process, regardless of the school's location or internet connectivity.
 
 The platform will consist of different features and tools organized into separate screens, each related to a specific area of the learning process: the Today tab, focused on general statistics and an overview of the learning process; the Groups tab, focused on organizing students; the Assess tab, focused on evaluating students; the Session tab, focused on planning learning sessions; the Attendance tab, focused on tracking attendance; and the Sync tab, focused on synchronizing information with collaborators.
+
 ---
 ## 5.2 How the solutions solves the selected problem
 
