@@ -214,4 +214,5 @@ Since the platform supports different areas of the learning process, we will pre
 5.Sharing information with the school or collaborator: The school directive or collaborator can access the information recorded by the teacher once it has been synchronized through the Sync section. This allows the information collected by the teacher to become available to other people involved in the educational process.
 
 6.Following the school's learning process: The foundation researcher or educational collaborator can use the collected information to follow the progress of the school, teachers, and students. This gives them a more complete view of the learning process and helps them identify where additional support may be needed.
+
 ---
