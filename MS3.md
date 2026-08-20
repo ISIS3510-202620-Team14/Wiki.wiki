@@ -159,3 +159,24 @@ So we organized our 42 ideas in 6 categories that match this journey. Ideas that
 steps got high scores.
 
 ---
+# 2. Decision Process
+---
+# 3. Empathy Maps
+
+## 1.1 Foundation Worker Empathy Map
+
+---
+## 1.2 Foundation Worker Empathy Map
+
+---
+## 1.3 Foundation Worker Empathy Map
+
+---
+## 1.4 School Directive Empathy Map
+
+---
+## 1.5 Teacher Empathy Map
+---
+# 4. Personas
+---
+# 5. Solution Description
