@@ -175,7 +175,7 @@ steps got high scores.
 ## 1.4 School Directive Empathy Map
 
 ---
-## 1.5 Teacher Empathy Map
+## 1.5 Teacher Empathy Map - Isabela Mantilla
 ---
 # 4. Personas
 ---
