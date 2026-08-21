@@ -240,7 +240,7 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 
 ---
 ## 4.3 Persona 3 - 
-[Persona Template(1).html](https://github.com/user-attachments/files/31309997/Persona.Template.1.html)
+<img width="1522" height="1636" alt="Persona Template drawio" src="https://github.com/user-attachments/assets/e927c147-9877-4bef-a5f8-354b8b8803e8" />
 
 
 
