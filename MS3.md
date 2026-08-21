@@ -161,6 +161,30 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 
 ---
 # 2. Decision Process
+To decide which problem to focus on for the semester, we applied the Divergence–Convergence Pattern taught in class. During the Diverge phase, our team explored several solution directions around the same core problem gaps in childhood learning processes in rural and under-resourced schools ranging from a fully digital classroom progress report, to an ML-based leveling system, to a collaborative platform connecting educators and foundations, to an AI assistant for lesson planning.
+
+During Converge, we evaluated each direction against the empathy maps and interviews we had already gathered including the interview with Sofia and the journey maps built around educators and confirmed that the role of the educator, not the child directly, was where the platform could have the most leverage: educators are the ones responsible for guiding and adapting each student's learning path day to day, especially where resources are limited.
+
+## Four Categories: prioritizing smart features
+
+To deepen our convergence process and guide feature prioritization, we applied the Four Categories framework introduced in class. This let us evaluate our features beyond raw functionality, weighing feasibility, user delight, innovation potential, and long-term vision. Each feature was classified into one of four categories: The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.
+
+
+
+## Grouping into functional areas
+
+To further refine our decision, we grouped features into functional areas: progress tracking, level assessment & grouping, communication & collaboration, engagement & motivation, insights & analytics, and connectivity & access support. This confirmed that the problem space was not only relevant, but structured and feasible within the scope of the semester each functional area has at least one Rational Choice feature that can ship early, with room to grow into the Delight, Darling, and Long Shot features later.
+
+## Analyzing potential users
+
+To make sure this prioritization holds up beyond our own assumptions, we're building empathy maps for the range of people who interact with this problem, not just the primary educator user: classroom educators, school leadership, foundation coordinators, and family members at home. This broader lens is what surfaced features like Simple Parent Notifications and the Nearest Connectivity Point Finder, which wouldn't have come up if we'd only mapped the teacher's perspective.
+
+## Development focus
+
+Based on this classification, our initial development focus is on The Rational Choice features, since they directly address the most critical pain points inconsistent leveling, paper-based records, and unreliable connectivity with high feasibility and immediate value. With the establishment of a stable core experience, we would introduce the features of The Most Likely to Delight in order to enhance engagement and motivation among teachers and families. The Darling and The Long Shot features open up possibilities for differentiation and growth in the longer term and will be looked into in subsequent versions when the product design is more advanced and more user data is collected.
+
+With all of this in mind, all documentation and design decisions from here forward refer only to the joint tracking platform for educators and foundations in rural and developing areas
+
 ---
 # 3. Empathy Maps
 
