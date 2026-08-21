@@ -39,6 +39,7 @@ Why we chose **Gaps in Childhood Learning Processes:**
 Our team had a brainstorming meeting.
 
 **Diverge** = create many ideas 
+
 **Converge** = choose the best ideas 
 
 We did this process:
@@ -53,7 +54,7 @@ We did this process:
 
 ### Divergence Phase 
 
-On one day, our team sat together. We asked: "What are ALL the ways we can help teachers 
+Our team sat together. We asked: "What are ALL the ways we can help teachers 
 assess students, group them, and plan lessons? No idea is bad."
 
 We wrote sticky notes with 42 different ideas:
@@ -156,7 +157,7 @@ Aty's real problem.
 Both teacher journeys showed: test student → make groups → plan lesson → teach → check progress
 
 So we organized our 42 ideas in 6 categories that match this journey. Ideas that help many 
-steps got high scores.
+steps got high scores. From the 42 ideas, we selected a shorter list for MS2 based on which ones best matched the teacher journey and Aty's core problem. The full set was kept as reference; the reduced list was what we scored and prioritized.
 
 ---
 # 2. Decision Process
