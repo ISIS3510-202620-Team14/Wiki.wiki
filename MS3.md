@@ -179,9 +179,9 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 
 ---
 ## 3.2 Mother of a student in a rural area- Santiago Alberto Quiroz Pintor
-
-<img width="700" height="799" alt="Empathy map Template_2026-08-21_14-32-37" src="https://github.com/user-attachments/assets/2f5529a8-bdc7-4b51-8c3c-4456a8ccd3dc" />
-
+<p align="center">
+      <img width="700" height="799" alt="Empathy map Template_2026-08-21_14-32-37" src="https://github.com/user-attachments/assets/2f5529a8-bdc7-4b51-8c3c- 4456a8ccd3dc" />
+</p>
 ---
 ## 3.3 Assistent Theacher Empathy Map - Mateo Cante Garzón
 <p align="center">
