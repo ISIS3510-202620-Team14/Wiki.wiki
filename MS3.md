@@ -210,7 +210,7 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 ## 4.2 Persona 2 - 
 
 <p align="center">
-<img width="850" height="914" alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
+<img width="900" height="967" alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
 
 
 
