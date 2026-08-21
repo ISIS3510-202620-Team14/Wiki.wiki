@@ -184,7 +184,7 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 </p>
 
 ---
-## 3.5 Teacher Empathy Map 
+## 3.5 Teacher Empathy Map - Sebastian Rodriguez
 
 <p align="center">
   <img 
