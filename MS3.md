@@ -167,6 +167,7 @@ During Converge, we evaluated each direction against the empathy maps and interv
 
 ## Four Categories: prioritizing smart features
 
+
 To deepen our convergence process and guide feature prioritization, we applied the Four Categories framework introduced in class. This let us evaluate our features beyond raw functionality, weighing feasibility, user delight, innovation potential, and long-term vision. Each feature was classified into one of four categories: The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.
 
 
