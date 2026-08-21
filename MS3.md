@@ -241,7 +241,8 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 ---
 ## 4.3 Persona 3 - 
 
-<img width="1522" height="1636" alt="Persona Template" src="https://github.com/user-attachments/assets/43e2c605-7e55-445a-a524-a83e52ba9d55" />
+<img width="900" height="1636" alt="Persona Template(1)" src="https://github.com/user-attachments/assets/c6dbe7aa-71ef-4d85-94c4-a8faad6562c6" />
+
 
 
 
