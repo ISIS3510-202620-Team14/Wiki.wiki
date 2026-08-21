@@ -185,8 +185,33 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 
 ---
 ## 3.5 Teacher Empathy Map 
+
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/edf27531-3967-4888-b1a0-e31fab419ad8"
+    alt="Image"
+    width="700"
+  />
+</p>
+
 ---
 # 4. Personas
+## 4.1 Persona 1 - Laura Martinez
+
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/d0b74341-3317-4afa-9abe-b9f723730219"
+    alt="Persona 1"
+    width="900"
+  />
+</p>
+
+---
+## 4.2 Persona 2 - 
+
+---
+## 4.3 Persona 3 - 
+
 ---
 # 5. Solution Description
 
