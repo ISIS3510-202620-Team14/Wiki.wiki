@@ -167,13 +167,13 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 ## 3.1 Volunteer Facilatorr Empathy Map - Juan Triviño
 <p align="center">
   <img 
-    src="https://github.com/user-attachments/assets/5cc391e3-abf1-4387-85d7-495e65774724"
+    src="https://github.com/user-attachments/assets/a8ab9af1-f5b6-4e5a-879c-534b39e757f6"
     alt="Empathy Map"
     width="700"
 
-
   />
 </p>
+
 
 
 
