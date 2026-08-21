@@ -194,7 +194,7 @@ With all of this in mind, all documentation and design decisions from here forwa
 ---
 # 3. Empathy Maps
 
-## 3.1 Volunteer Facilatorr Empathy Map - Juan Triviño
+## 3.1 Volunteer Facilatorr Empathy Map - Juan Triviño and Samuel Charry
 <p align="center">
   <img 
     src="https://github.com/user-attachments/assets/a8ab9af1-f5b6-4e5a-879c-534b39e757f6"
