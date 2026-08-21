@@ -216,7 +216,7 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
   />
 
 <p align="center">
-<img width="1522" height="1636" alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
+<img width="900" height="800" alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
 
 
 
