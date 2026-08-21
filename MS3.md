@@ -173,7 +173,7 @@ The Four CategoriesMost
 * The Darling: The personal favorite idea of individual team members or the group.The 
 * Long Shot: Unlikely or radical ideas that carry high risk but offer massive upside if successful
 
-To deepen our convergence process and guide feature prioritization, we applied the Four Categories framework introduced in class. This let us evaluate our features beyond raw functionality, weighing feasibility, user delight, innovation potential, and long-term vision. Each feature was classified into one of four categories: The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.
+To deepen our convergence process and guide feature prioritization, we applied the Four Categories framework. This let us evaluate our features beyond raw functionality, weighing feasibility, user delight, innovation potential, and long-term vision. Each feature was classified into one of four categories: The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.
 
 
 
