@@ -179,7 +179,7 @@ To deepen our convergence process and guide feature prioritization, we applied t
 
 ## Grouping into functional areas
 
-To further refine our decision, we grouped features into functional areas: progress tracking, level assessment & grouping, communication & collaboration, engagement & motivation, insights & analytics, and connectivity & access support. This confirmed that the problem space was not only relevant, but structured and feasible within the scope of the semester each functional area has at least one Rational Choice feature that can ship early, with room to grow into the Delight, Darling, and Long Shot features later.
+To further refine our decision, we grouped features into functional areas: progress tracking, level assessment and grouping, communication and collaboration, engagement and motivation, insights and analytics, and connectivity and access support. This confirmed that the problem space was not only relevant, but structured and feasible within the scope of the semester each functional area has at least one Rational Choice feature that can ship early, with room to grow into the Delight, Darling, and Long Shot features later.
 
 ## Analyzing potential users
 
