@@ -173,17 +173,17 @@ The Four CategoriesMost
 * The Darling: The personal favorite idea of individual team members or the group.The 
 * Long Shot: Unlikely or radical ideas that carry high risk but offer massive upside if successful
 
-To deepen our convergence process and guide feature prioritization, we applied the Four Categories framework. This let us evaluate our features beyond raw functionality, weighing feasibility, user delight, innovation potential, and long-term vision. Each feature was classified into one of four categories: The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.
+To deepen our convergence process and guide feature prioritization, we applied the Four Categories framework. This let us evaluate our features beyond raw functionality, weighing feasibility, user delight, innovation potential, and long-term vision. Each feature was classified into one of four categories as The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot.
 
 
 
 ## Grouping into functional areas
 
-To further refine our decision, we grouped features into functional areas: progress tracking, level assessment and grouping, communication and collaboration, engagement and motivation, insights and analytics, and connectivity and access support. This confirmed that the problem space was not only relevant, but structured and feasible within the scope of the semester each functional area has at least one Rational Choice feature that can ship early, with room to grow into the Delight, Darling, and Long Shot features later.
+To further refine our decision, we grouped features into functional areas as progress tracking, level assessment and grouping, communication and collaboration, engagement and motivation, insights and analytics, and connectivity and access support. This confirmed that the problem space was not only relevant, but structured and feasible within the scope of the semester each functional area has at least one Rational Choice feature that can ship early, with room to grow into the Delight, Darling, and Long Shot features later.
 
 ## Analyzing potential users
 
-To make sure this prioritization holds up beyond our own assumptions, we're building empathy maps for the range of people who interact with this problem, not just the primary educator user: classroom educators, school leadership, foundation coordinators, and family members at home. This broader lens is what surfaced features like Simple Parent Notifications and the Nearest Connectivity Point Finder, which wouldn't have come up if we'd only mapped the teacher's perspective.
+To make sure this prioritization holds up beyond our own assumptions, we're building empathy maps for the range of people who interact with this problem, not just the primary educator user as classroom educators, school leadership, foundation coordinators, and family members at home. This broader lens is what surfaced features like Simple Parent Notifications and the Nearest Connectivity Point Finder, which wouldn't have come up if we'd only mapped the teacher's perspective.
 
 ## Development focus
 
