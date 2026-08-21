@@ -181,7 +181,11 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 ## 3.2 Foundation Worker Empathy Map
 
 ---
-## 3.3 Foundation Worker Empathy Map
+## 3.3 Assistent Map
+<p align="center">
+<img width="540" height="749" alt="image" src="https://github.com/user-attachments/assets/6fec25c0-23e1-46a9-bfc4-817944e0de6d" />
+</p>
+
 
 ---
 ## 3.4 School Directive Empathy Map - Isabela Mantilla
