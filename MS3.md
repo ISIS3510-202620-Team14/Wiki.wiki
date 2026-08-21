@@ -240,6 +240,9 @@ steps got high scores. From the 42 ideas, we selected a shorter list for MS2 bas
 
 ---
 ## 4.3 Persona 3 - 
+[Persona Template(1).html](https://github.com/user-attachments/files/31309997/Persona.Template.1.html)
+
+
 
 ---
 # 5. Solution Description
