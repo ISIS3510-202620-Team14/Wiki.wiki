@@ -250,7 +250,7 @@ With all of this in mind, all documentation and design decisions from here forwa
 
 ---
 # 4. Personas
-## 4.1 Persona 1 - Laura Martinez
+## 4.1 Persona 1 
 
 <p align="center">
   <img 
@@ -261,7 +261,7 @@ With all of this in mind, all documentation and design decisions from here forwa
 </p>
 
 ---
-## 4.2 Persona 2 - 
+## 4.2 Persona 2 
 
 <p align="center">
 <img alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
@@ -269,7 +269,7 @@ With all of this in mind, all documentation and design decisions from here forwa
 
 
 ---
-## 4.3 Persona 3 - 
+## 4.3 Persona 3 
 
 <img  alt="Persona Template(1)" src="https://github.com/user-attachments/assets/c6dbe7aa-71ef-4d85-94c4-a8faad6562c6" />
 
