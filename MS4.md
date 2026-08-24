@@ -23,20 +23,8 @@
 
 ## 2. Persona analítica
 
-| # | Type |  |
-|---|------|----------|
-| 1 |  | |
-| 2 | Type 2 | |
-| 3 | Type 2 | |
-| 4 | Type 2 | |
-| 5 | Type 2 | |
-| 6 | Type 3 | |
-| 7 | Type 3 | |
-| 8 | Type 3 | |
-| 9 | Type 4 | |
-| 10 | Type  | |
-| 11 | Type  | |
-| 12 | Type  | |
+
+
 
 
 
