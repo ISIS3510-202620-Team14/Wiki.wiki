@@ -30,22 +30,22 @@
 
 ---
 
-## 3. PAS (Problem-Alternative-Solution)
+## 3. PAS 
 
-| No. | PAS Hypothesis | Problem | Alternative | Solution |
-|---|---|---|---|---|
-| 1 | PAS Hypothesis 1 | Employees or assistants must first register the children's information manually on paper due to a lack of internet connection. Handling this large volume of data manually creates delays when they later digitize the information into the platform once connected. | Each employee and assistant creates an individual Excel file with the children's information. Once connected to the internet, they consolidate all the data into a single Excel file. | An offline-first mobile and web application with a built-in Sync Tab that allows staff to enter children's records directly into the app without internet. The application saves all entries locally on the device and automatically uploads and combines the team's data to the main server as soon as a connection is detected. |
-| 2 | PAS Hypothesis 2 |  |  |  |
-| 3 | PAS Hypothesis 3 |  |  |  |
-| 4 | PAS Hypothesis 4 |  |  |  |
-| 5 | PAS Hypothesis 5 |  |  |  |
-| 6 | PAS Hypothesis 6 |  |  |  |
-| 7 | PAS Hypothesis 7 |  |  |  |
-| 8 | PAS Hypothesis 8 |  |  |  |
-| 9 | PAS Hypothesis 9 |  |  |  |
-| 10 | PAS Hypothesis 10 |  |  |  |
-| 11 | PAS Hypothesis 11 |  |  |  |
-| 12 | PAS Hypothesis 12 |  |  |  |
+| No. | MEMBER| PAS Hypothesis | Problem | Alternative | Solution |
+|---|---|---|---|---|---|
+| 1 | [Name] | PAS Hypothesis 1 | Employees or assistants must first register the children's information manually on paper due to a lack of internet connection. Handling this large volume of data manually creates delays when they later digitize the information into the platform once connected. | Each employee and assistant creates an individual Excel file with the children's information. Once connected to the internet, they consolidate all the data into a single Excel file. | An offline-first mobile and web application with a built-in Sync Tab that allows staff to enter children's records directly into the app without internet. The application saves all entries locally on the device and automatically uploads and combines the team's data to the main server as soon as a connection is detected. |
+| 2 | [Name] | PAS Hypothesis 2 |  |  |  |
+| 3 | SAMUEL CHARRY | PAS Hypothesis 3 | Teachers in rural schools have no internet to use Shaia web tool. They keep student levels on paper and lose track of progress | Each school buys a laptop and pays for internet connection. Teachers manually organize paper assessments into spreadsheets | Offline mobile app where teachers assess levels. App stores all data locally on phone. Syncs to cloud when internet appears |
+| 4 | SAMUEL CHARRY | PAS Hypothesis 4 | Teachers teach 25 students mixed in one grade. No tool to group by real level. Teachers guess groups and plan same activities for all | One teacher per learning level might not be possible in rural schools. Create printed level cards for each student but manual and slow. | App auto-groups students by levels after assessment. Shows which students work together. Suggests activities for each group |
+| 5 | [Name] | PAS Hypothesis 5 |  |  |  |
+| 6 | [Name] | PAS Hypothesis 6 |  |  |  |
+| 7 | [Name] | PAS Hypothesis 7 |  |  |  |
+| 8 | [Name] | PAS Hypothesis 8 |  |  |  |
+| 9 | [Name] | PAS Hypothesis 9 |  |  |  |
+| 10 | [Name] | PAS Hypothesis 10 |  |  |  |
+| 11 | [Name] | PAS Hypothesis 11 |  |  |  |
+| 12 | [Name] | PAS Hypothesis 12 |  |  |  |
 
 
 ---
