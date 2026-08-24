@@ -59,7 +59,7 @@
 ## 5. Business Questions
 
 
-# Business Questions — ENAd Móvil
+# Business Questions 
 
 | # | Type | Question | Metric | Expected Answer |
 |---|------|----------|--------|-----------------|
