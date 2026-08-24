@@ -25,7 +25,11 @@
 
 | # | hypotheses | Type | Student|
 |---|------|----------|-----|
-| 1 | Type 1 | | |
+| 1 | Problem: [Describe the specific user pain point, frustration, or inefficiency]
+
+Alternative: [List how users currently solve or bypass this problem today, e.g., spreadsheets, manual work, competitor tools]
+
+Solution: [Describe your proposed value proposition or features that address the problem better than existing alternatives] | | Mateo Cante Garzón |
 | 2 | Type 2 | | |
 | 3 | Type 2 | | |
 | 4 | Type 2 | | |
