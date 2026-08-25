@@ -1,8 +1,8 @@
 # MS4 – Integrating Analytics
 
-## Tabla de contenido
-- [1. Descripción del problema y la solución](#1-descripción-del-problema-y-la-solución)
-- [2. Persona analítica](#2-persona-analítica)
+## Table of Contents
+- [1. Problem and Solution description](#1-problem-and-solution-description)
+- [2. Analytics Persona](#2-analytics-persona)
 - [3. PAS (Problem-Alternative-Solution)](#3-pas-problem-alternative-solution)
 - [4. Context Canvas](#4-context-canvas)
 - [5. Business Questions](#5-business-questions)
@@ -10,18 +10,18 @@
 
 ---
 
-## 1. Descripción del problema y la solución
+# 1. Problem and Solution Description
 
 
-**Problema seleccionado:**
+## _**Selected Problem:**_
+**Gaps in childhood learning processes**: In our country, children and educators face inequalities in access to educational resources and tools, especially in rural areas. These inequalities can affect how learning processes are supported and followed, making it difficult for organizations and educators to provide consistent and effective support, which ultimately affects children’s education.
 
-
-**Solución propuesta:**
-
+## _**Selected Solution:**_
+**Collaborative educational platform**: The solution consists of an offline-first collaborative platform for educators and other educational collaborators, focused in primary education, where they can follow the progress of schools, classes, and their students. Through the platform, they can assess, organize, plan, and monitor the learning process, both in remote and rural areas and in urban schools.
 
 ---
 
-## 2. Persona analítica
+# 2. Analytics Persona
 
 To understand the needs of a user interested in the data collected via the app (including school, group, and student progress data, attendance, and session records) we designed the persona profile of an analytics-leaning user. Laura Quiroz is the Program Director and Monitoring and Evaluation Leader at the Ministry of Education. It is as follows:
 
@@ -30,7 +30,7 @@ To understand the needs of a user interested in the data collected via the app (
 
 ---
 
-## 3. PAS 
+# 3. PAS 
 
 | No. | MEMBER| PAS Hypothesis | Problem | Alternative | Solution |
 |---|---|---|---|---|---|
@@ -50,16 +50,16 @@ To understand the needs of a user interested in the data collected via the app (
 
 ---
 
-## 4. Context Canvas
+# 4. Context Canvas
 
 
 
 ---
 
-## 5. Business Questions
+# 5. Business Questions
 
 
-# Business Questions 
+## Business Questions 
 
 | # | Type | Question | Metric | Expected Answer |
 |---|------|----------|--------|-----------------|
@@ -76,6 +76,6 @@ To understand the needs of a user interested in the data collected via the app (
 
 ---
 
-## 6. VD Map
+# 6. VD Map
 
 
