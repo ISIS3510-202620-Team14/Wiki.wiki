@@ -25,7 +25,7 @@
 
 To understand the needs of a user interested in the data collected via the app (including school, group, and student progress data, attendance, and session records) we designed the persona profile of an analytics-leaning user. Laura Quiroz is the Program Director and Monitoring and Evaluation Leader at the Ministry of Education. It is as follows:
 
-<img width="850" height="752" alt="persona-analitica drawio" src="https://github.com/user-attachments/assets/a334b7a5-9501-42e2-9487-207f731afab4" />
+<img width="900" height="967" alt="persona-analitica drawio" src="https://github.com/user-attachments/assets/a334b7a5-9501-42e2-9487-207f731afab4" />
 
 
 
