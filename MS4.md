@@ -14,7 +14,7 @@
 
 
 ## _**Selected Problem:**_
-**Gaps in childhood learning processes**: In our country, children and educators face inequalities in access to educational resources and tools, especially in rural areas. These inequalities can affect how learning processes are supported and followed, making it difficult for organizations and educators to provide consistent and effective support, which ultimately affects children’s education.
+**Gaps in childhood learning processes**: In our country, children and primary educators face inequalities in access to educational resources and tools, especially in rural areas. These inequalities can affect how learning processes are supported and followed, making it difficult for organizations and educators to provide consistent and effective support, which ultimately affects children’s education.
 
 ## _**Selected Solution:**_
 **Collaborative educational platform**: The solution consists of an offline-first collaborative platform for educators and other educational collaborators, focused in primary education, where they can follow the progress of schools, classes, and their students. Through the platform, they can assess, organize, plan, and monitor the learning process, both in remote and rural areas and in urban schools.
