@@ -61,18 +61,18 @@ To understand the needs of a user interested in the data collected via the app (
 
 ## Business Questions 
 
-# | Type | Question
--- | -- | --
-1 | Type 1 | How many teachers complete an assessment per week?
-2 | Type 2 | Which grouping method do teachers use: automatic or manual?
-3 | Type 2 | What percentage use activity library vs create their own?
-4 | Type 2 | Do teachers sync data manually or wait for reminder?
-5 | Type 2 | How many teachers open the app more than once per week?
-6 | Type 3 | Which screen crashes most: Assessment, Grouping, or Planning?
-7 | Type 3 | How long does MAT assessment take vs LIT assessment?
-8 | Type 3 | How long does it take to classify 25 students?
-9 | Type 4 | What is the most used activity for kids?
-10 | Type* | How many teachers complete full workflow vs drop off at each step?
+| # | Type | Question |
+|---|------|----------|
+| 1 | Type 1 | How many teachers complete an assessment per week? |
+| 2 | Type 2 | Which grouping method do teachers use: automatic or manual? |
+| 3 | Type 2 | What percentage use activity library vs create their own? |
+| 4 | Type 2 | Do teachers sync data manually or wait for reminder? |
+| 5 | Type 2 | How many teachers open the app more than once per week? |
+| 6 | Type 3 | Which screen crashes most: Assessment, Grouping, or Planning? |
+| 7 | Type 3 | How long does matematical's assessment take vs literature's assessment? |
+| 8 | Type 3 | How long does it take to classify 25 students? |
+| 9 | Type 4 | What is the most used activity for kids? |
+| 10 | Type* | How many teachers complete full workflow vs drop off at each step? |
 
 
 ---
