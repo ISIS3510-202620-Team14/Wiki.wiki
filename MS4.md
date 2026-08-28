@@ -82,7 +82,7 @@ To understand the needs of a user interested in the data collected via the app (
 
 <img alt="vd_map_educational_platform_EN drawio" src="https://github.com/user-attachments/assets/82c3cdf2-398d-4b34-882c-6400d58e3665" />
 
-Para visualizar: 
+Para visualizar en drawio: 
 
 [VD Map](https://drive.google.com/file/d/14SjtyTORvwfTyLvuH_07Qm29xHWP-7J0/view?usp=sharing)
 
