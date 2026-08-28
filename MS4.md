@@ -84,5 +84,5 @@ To understand the needs of a user interested in the data collected via the app (
 
 Para visualizar en drawio: 
 
-[VD Map](https://drive.google.com/file/d/14SjtyTORvwfTyLvuH_07Qm29xHWP-7J0/view?usp=sharing)
+[VD Map - MS4](https://drive.google.com/file/d/14SjtyTORvwfTyLvuH_07Qm29xHWP-7J0/view?usp=sharing)
 
