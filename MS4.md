@@ -80,9 +80,11 @@ To understand the needs of a user interested in the data collected via the app (
 
 # 6. VD Map
 
-<img alt="vd_map_educational_platform_EN drawio" src="https://github.com/user-attachments/assets/82c3cdf2-398d-4b34-882c-6400d58e3665" />
 
-Para visualizar en drawio: 
+<img width="900" height="614" alt="vd_map_educational_platform_EN drawio" src="https://github.com/user-attachments/assets/687da3ec-6090-45c7-b005-e4c6ad5bdbdb" />
+
+
+El siguiente link sirve para visualizar en drawio de una forma más detallada: 
 
 [VD Map - MS4](https://drive.google.com/file/d/14SjtyTORvwfTyLvuH_07Qm29xHWP-7J0/view?usp=sharing)
 
