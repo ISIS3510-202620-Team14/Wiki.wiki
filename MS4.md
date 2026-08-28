@@ -52,7 +52,7 @@ To understand the needs of a user interested in the data collected via the app (
 
 # 4. Context Canvas
 
-<img width="2342" height="1280" alt="context_canvas drawio" src="https://github.com/user-attachments/assets/b9fe485f-a452-4024-9e6a-d16bfd167a3f" />
+<img width="2342" height="700" alt="context_canvas drawio" src="https://github.com/user-attachments/assets/b9fe485f-a452-4024-9e6a-d16bfd167a3f" />
 
 
 ---
