@@ -1,6 +1,3 @@
-# Introduction
-_TBD_
-
 # Table of Contents
 1. [Micro Sprints](#micro-sprints)
 2. [Deliverables — Quick Links](#deliverables--quick-links)
