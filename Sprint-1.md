@@ -28,7 +28,6 @@
 # Quality Scenarios
 
 
-Each scenario should specify: quality attribute, source, stimulus, artifact, environment, response, response measure.
 
 | # | Quality Attribute | Source | Stimulus | Artifact | Environment | Response | Response Measure |
 | --- | --- | --- | --- | --- | --- | --- | --- |
