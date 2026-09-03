@@ -24,7 +24,13 @@
 
 # Revenue Model
 
+
+
+
+
+
 # Value proposal
+<img width="1440" height="810" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
 
 
