@@ -2,7 +2,7 @@
 1. [Micro Sprints](#micro-sprints)
 2. [Deliverables — Quick Links](#deliverables--quick-links)
 3. [Revenue Model](#revenue-model)
-4. [Value proposal](#Value proposal)
+4. [Value proposal](#value--proposal)
 5. [Quality Scenarios](#quality-scenarios)
 6. [Ethics Video](#ethics-video)
 7. [Kanban Board / Project](#kanban-board--project)
