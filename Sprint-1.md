@@ -2,10 +2,11 @@
 1. [Micro Sprints](#micro-sprints)
 2. [Deliverables — Quick Links](#deliverables--quick-links)
 3. [Revenue Model](#revenue-model)
-4. [Quality Scenarios](#quality-scenarios)
-5. [Ethics Video](#ethics-video)
-6. [Kanban Board / Project](#kanban-board--project)
-7. [Deliverable](#deliverable)
+4. [Value proposal](#Value proposal)
+5. [Quality Scenarios](#quality-scenarios)
+6. [Ethics Video](#ethics-video)
+7. [Kanban Board / Project](#kanban-board--project)
+8. [Deliverable](#deliverable)
 
 # Micro Sprints
 | Micro Sprint | Page | Dates |
@@ -22,6 +23,8 @@
 - [MS4 — PAS, Context Canvas, Business Questions, VD Map](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4)
 
 # Revenue Model
+
+# Value proposal
 
 
 
