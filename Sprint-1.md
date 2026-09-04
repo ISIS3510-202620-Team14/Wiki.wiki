@@ -40,7 +40,7 @@
 
 
 
-| # | Quality Attribute | Source | Stimulus | Artifact | Environment | Response | Response Measure |
+| # | Scenario name | Quality Attributes | App status and context | Changes in the context | System reaction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | | | | | | | |
 | 2 | | | | | | | |
