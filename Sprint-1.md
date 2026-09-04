@@ -21,7 +21,7 @@
 ## Value proposal
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
-### Describe your problems, alternatives and solutions (PAS) with the following structure
+### TODO: Describe your problems, alternatives and solutions (PAS) with the following structure
 
 ## Context Canvas
 <img width="2342" height="700" alt="context_canvas drawio" src="https://github.com/user-attachments/assets/b9fe485f-a452-4024-9e6a-d16bfd167a3f" />
