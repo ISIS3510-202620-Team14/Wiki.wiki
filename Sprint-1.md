@@ -21,23 +21,23 @@
 ## Value proposal
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
-# Describe your problems, alternatives and solutions (PAS) with the following structure
+### Describe your problems, alternatives and solutions (PAS) with the following structure
 
-# Provide a Context Canvas for your solution. The context canvas must include all the content specified on MS3-O1 template. 
+### Provide a Context Canvas for your solution. The context canvas must include all the content specified on MS3-O1 template. 
 
-# Describe the personas for your problem. Each persona description should include at least.
+### Describe the personas for your problem. Each persona description should include at least.
 
-# Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
+### Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
 
-# Provide a total of 14 business questions using the following restrictions
+### Provide a total of 14 business questions using the following restrictions
 
-# Provide a VD Map for your solution. The VD Map must display all 14 business questions, and the data sources used on it must be obtainable through the designed solution or are publicly available. This task will also be graded considering the quality of the provided business questions.
+### Provide a VD Map for your solution. The VD Map must display all 14 business questions, and the data sources used on it must be obtainable through the designed solution or are publicly available. This task will also be graded considering the quality of the provided business questions.
 
-# Provide the functional scenarios for your solution. These scenarios are described using the book’s framework (user action, system response and execution context).
+### Provide the functional scenarios for your solution. These scenarios are described using the book’s framework (user action, system response and execution context).
 
-# Provide the quality scenarios for your solution. These scenarios are described with the book’s framework in mind (scenario name, quality attributes, app status and context, changes in the context and system reaction).   
+### Provide the quality scenarios for your solution. These scenarios are described with the book’s framework in mind (scenario name, quality attributes, app status and context, changes in the context and system reaction).   
 
-## Quality Scenarios
+### Quality Scenarios
 
 | # | Scenario name | Quality Attributes | App status and context | Changes in the context | System reaction |
 |---|---|---|---|---|---|
