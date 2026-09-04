@@ -8,7 +8,7 @@
 7. [Kanban Board / Project](#kanban-board--project)
 8. [Deliverable](#deliverable)
 
-# Micro Sprints
+# 1. Micro Sprints
 | Micro Sprint | Page | Dates |
 | --- | --- | --- |
 | MS1 | [MS1 ‐ App report](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS1-%E2%80%90-App-report) | August 29th, 2026 |
@@ -18,7 +18,7 @@
 
 ### TODO: Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
 
-## Model Revenue
+## 3. Model Revenue
 
 
 Our revenue model will be based on donations from corporations, foundations, even public resources (Minerstry of Education) and other supporters committed to educational equity. (A model commonly known as corporate philanthropy or corporate social responsability).
@@ -29,7 +29,7 @@ We will pursue these donations by partnering directly with corporate CSR program
 
 Another possible income stream could come from offering aggregated, anonymized impact reports to our donors and partner foundations: summarized insights on learning-level trends, classroom progress, and program reach across the schools using the platform. These reports would help donors evaluate the real impact of their contribution and support renewed or increased funding in future cycles. This data would be completely anonymous and based on aggregated, classroom-level trends never on identifiable information about individual students, teachers, or schools.
 
-## Value proposal
+## 4. Value proposal
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
 ### TODO: Describe your problems, alternatives and solutions (PAS) with the following structure
@@ -74,7 +74,26 @@ To understand the needs of a user interested in the data collected via the app (
 
 ### TODO: Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
 
-### TODO: Provide a total of 14 business questions using the following restrictions
+## Business questions
+
+| # | Type | Question |
+|---|------|----------|
+| 1 | Type 1 | How many teachers complete an assessment per week? |
+| 2 | Type 1 | How many grouping sessions are created by teachers each week? |
+| 3 | Type 2 | Which grouping method do teachers use: automatic or manual? |
+| 4 | Type 2 | What percentage use activity library vs create their own? |
+| 5 | Type 2 | Do teachers sync data manually or wait for reminder? |
+| 6 | Type 2 | How many teachers open the app more than once per week? |
+| 7 | Type 3 | Which screen crashes most: Assessment, Grouping, or Planning? |
+| 8 | Type 3 | How long does matematical's assessment take vs literature's assessment? |
+| 9 | Type 3 | How long does it take to classify 25 students? |
+| 10 | Type 3 | How many teachers complete the full workflow vs. drop off at each step? |
+| 11 | Type 4 | What is the most used activity for kids? |
+| 12 | Type 4 | Which subject (Math, Language, Science) shows the highest usage of the assessment feature, so the team can prioritize content development for underused subjects? |
+| 13 | Type 5 | Which teachers are likely to stop using the app in the next month based on declining login frequency, so the team can trigger a re-engagement campaign before they churn? |
+| 14 | Type 5 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? |
+
+
 
 ### TODO: Provide a VD Map for your solution. The VD Map must display all 14 business questions, and the data sources used on it must be obtainable through the designed solution or are publicly available. This task will also be graded considering the quality of the provided business questions.
 
