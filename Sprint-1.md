@@ -17,10 +17,7 @@
 | MS4 | [MS4](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4) | August 29th, 2026 |
 
 # Deliverables
-- [MS1 ‐ App report](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS1-%E2%80%90-App-report)
-- [MS2 — Problem selection, interviews, journey maps, brainstorming, low-fi prototype](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS2)
-- [MS3 — Empathy maps, personas, solution description](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS3)
-- [MS4 — PAS, Context Canvas, Business Questions, VD Map](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4)
+* Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
 
 # MS4
 ## VD Map
