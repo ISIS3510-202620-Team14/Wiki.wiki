@@ -22,6 +22,8 @@
 - [MS3 — Empathy maps, personas, solution description](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS3)
 - [MS4 — PAS, Context Canvas, Business Questions, VD Map](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4)
 
+# MS4
+## VD Map
 # Revenue Model
 
 
