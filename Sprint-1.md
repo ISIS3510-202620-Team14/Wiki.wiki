@@ -18,6 +18,17 @@
 
 ### TODO: Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
 
+## Model Revenue
+
+
+Our revenue model will be based on donations from corporations, foundations, even public resources (Minerstry of Education) and other supporters committed to educational equity. (A model commonly known as corporate philanthropy or corporate social responsability).
+
+This approach involves securing financial support from organizations that allocate part of their budget to social impact initiatives, in exchange for measurable, reportable outcomes rather than a commercial return. It falls under the broader category of alternative and philanthropic finance, similar in spirit to crowdfunding but oriented toward institutional donors rather than individual backers.
+
+We will pursue these donations by partnering directly with corporate CSR programs and existing education-focused alliances (such as Empresarios por la Educación in Colombia), as well as by applying to grant programs run by foundations already working in this space including the foundations we interviewed during our empathy map research.
+
+Another possible income stream could come from offering aggregated, anonymized impact reports to our donors and partner foundations: summarized insights on learning-level trends, classroom progress, and program reach across the schools using the platform. These reports would help donors evaluate the real impact of their contribution and support renewed or increased funding in future cycles. This data would be completely anonymous and based on aggregated, classroom-level trends never on identifiable information about individual students, teachers, or schools.
+
 ## Value proposal
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
