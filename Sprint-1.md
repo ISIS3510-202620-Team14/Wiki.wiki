@@ -16,9 +16,9 @@
 | MS3 | [MS3](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS3) | August 22nd, 2026 |
 | MS4 | [MS4](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4) | August 29th, 2026 |
 
-# Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
+### Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
 
-## Value proposal
+### Value proposal
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
 ### Describe your problems, alternatives and solutions (PAS) with the following structure
