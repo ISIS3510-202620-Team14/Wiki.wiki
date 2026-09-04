@@ -27,7 +27,8 @@
 <img width="2342" height="700" alt="context_canvas drawio" src="https://github.com/user-attachments/assets/b9fe485f-a452-4024-9e6a-d16bfd167a3f" />
 
 
-### Describe the personas for your problem. Each persona description should include at least.
+# Personas
+
 ## Persona 1 
 
 <p align="center">
