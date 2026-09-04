@@ -28,6 +28,37 @@
 
 
 ### Describe the personas for your problem. Each persona description should include at least.
+## Persona 1 
+
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/d0b74341-3317-4afa-9abe-b9f723730219"
+    alt="Persona 1"
+    width="900"
+  />
+</p>
+
+---
+## Persona 2 
+
+<p align="center">
+<img alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
+
+
+
+---
+## Persona 3 
+
+<img  alt="Persona Template(1)" src="https://github.com/user-attachments/assets/c6dbe7aa-71ef-4d85-94c4-a8faad6562c6" />
+
+
+
+# Analytics Persona
+
+To understand the needs of a user interested in the data collected via the app (including school, group, and student progress data, attendance, and session records) we designed the persona profile of an analytics-leaning user. Laura Quiroz is the Program Director and Monitoring and Evaluation Leader at the Ministry of Education. It is as follows:
+
+<img width="900" height="967" alt="persona-analitica drawio" src="https://github.com/user-attachments/assets/63f64379-85b6-4ed4-a24f-d86da590d96b" />
+
 
 ### Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
 
