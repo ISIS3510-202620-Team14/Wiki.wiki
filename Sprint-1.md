@@ -61,17 +61,15 @@ To understand the needs of a user interested in the data collected via the app (
 <img width="900" height="967" alt="persona-analitica drawio" src="https://github.com/user-attachments/assets/63f64379-85b6-4ed4-a24f-d86da590d96b" />
 
 
-### Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
+### TODO: Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
 
-### Provide a total of 14 business questions using the following restrictions
+### TODO: Provide a total of 14 business questions using the following restrictions
 
-### Provide a VD Map for your solution. The VD Map must display all 14 business questions, and the data sources used on it must be obtainable through the designed solution or are publicly available. This task will also be graded considering the quality of the provided business questions.
+### TODO: Provide a VD Map for your solution. The VD Map must display all 14 business questions, and the data sources used on it must be obtainable through the designed solution or are publicly available. This task will also be graded considering the quality of the provided business questions.
 
-### Provide the functional scenarios for your solution. These scenarios are described using the book’s framework (user action, system response and execution context).
+### TODO: Provide the functional scenarios for your solution. These scenarios are described using the book’s framework (user action, system response and execution context).
 
-### Provide the quality scenarios for your solution. These scenarios are described with the book’s framework in mind (scenario name, quality attributes, app status and context, changes in the context and system reaction).   
-
-### Quality Scenarios
+## Quality Scenarios
 
 | # | Scenario name | Quality Attributes | App status and context | Changes in the context | System reaction |
 |---|---|---|---|---|---|
