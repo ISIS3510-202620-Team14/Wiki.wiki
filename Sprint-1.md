@@ -17,7 +17,7 @@
 | MS4 | [MS4](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4) | August 29th, 2026 |
 
 # Deliverables
-* Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
+## Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
 
 # MS4
 ## VD Map
