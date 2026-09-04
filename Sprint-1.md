@@ -23,8 +23,6 @@
 
 ### Describe your problems, alternatives and solutions (PAS) with the following structure
 
-### Provide a Context Canvas for your solution. The context canvas must include all the content specified on MS3-O1 template. 
-
 ## Context Canvas
 <img width="2342" height="700" alt="context_canvas drawio" src="https://github.com/user-attachments/assets/b9fe485f-a452-4024-9e6a-d16bfd167a3f" />
 
