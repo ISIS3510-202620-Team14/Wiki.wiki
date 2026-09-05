@@ -256,7 +256,14 @@ Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 
 ### Juan Triviño
 
--MS2: Interview Student Brigade, What- how - Why (Student Brigade)
--MS3: Empathy Map Volunteer Facilator and Persona 3
--MS4: Two PAS (Problem-Alternative-Solution), some business questions
+-MS2: Interview Student Brigade, What- how - Why (Student Brigade).
+-MS3: Empathy Map Volunteer Facilator and Persona 3.
+-MS4: Two PAS (Problem-Alternative-Solution), some business questions.
+
+### Samuel Charry
+
+-MS2: Interview Wellness Made Fun, What- how - Why (Wellness Made Fun), Low-Fidelity Prototype
+-MS3: Empathy Map Volunteer Facilator and Persona 3.
+-MS4: Two PAS (Problem-Alternative-Solution), some business questions.
+-Sprint1: Value Proposal.
 
