@@ -96,7 +96,8 @@ To understand the needs of a user interested in the data collected via the app (
 
 ## VD Map
 <img width="900" height="804" alt="VD Map Sprint 1 drawio" src="https://github.com/user-attachments/assets/543e578e-af7d-40ab-8546-3d92f9b7e67b" />
-Better visualization: [VD Map - Drawio](https://drive.google.com/file/d/16p4C1wbviCuIu-5OzAGAe3O77fKlgomQ/view?usp=sharing)
+Better visualization: 
+[VD Map - Drawio](https://drive.google.com/file/d/16p4C1wbviCuIu-5OzAGAe3O77fKlgomQ/view?usp=sharing)
 
 ## Functional scenarios
 
