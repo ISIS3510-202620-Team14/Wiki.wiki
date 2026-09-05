@@ -108,6 +108,70 @@ To understand the needs of a user interested in the data collected via the app (
 
 ## 5. Empathy Maps
 
+## 5.1 Volunteer Facilatorr Empathy Map - Juan Triviño and Samuel Charry
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/a8ab9af1-f5b6-4e5a-879c-534b39e757f6"
+    alt="Empathy Map"
+    width="700"
+
+  />
+</p>
+
+
+
+
+---
+
+## 5.2 Mother of a student in a rural area- Santiago Alberto Quiroz Pintor
+
+<p align="center">
+      
+<img width="700" height="799" alt="Empathy map Template_2026-08-21_14-32-37" src="https://github.com/user-attachments/assets/79754312-1f84-4440-afd4-bf8268ff115f" />
+
+</p>
+
+
+---
+## 5.3 Assistent Theacher Empathy Map - Mateo Cante Garzón
+
+<p align="center">
+<img width="700" height="971" alt="image" src="https://github.com/user-attachments/assets/6fec25c0-23e1-46a9-bfc4-817944e0de6d" />
+</p>
+
+
+---
+## 5.4 School Directive Empathy Map - Isabela Mantilla
+
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/933f4117-3b42-4b50-8f73-7da374d458dd"
+    alt="Empathy Map"
+    width="700"
+  />
+</p>
+
+---
+## 5.5 Teacher Empathy Map - Sebastian Rodriguez
+
+<p align="center">
+  <img 
+    src="https://github.com/user-attachments/assets/edf27531-3967-4888-b1a0-e31fab419ad8"
+    alt="Image"
+    width="700"
+  />
+</p>
+
+
+
+
+
+
+
+
+
+
+
 ## 6. Business Questions
 
 | # | Type | Question |
