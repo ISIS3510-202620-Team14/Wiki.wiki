@@ -248,28 +248,37 @@ Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 - MS2: Interview campus interactive app, What- how - Why (Interview Campus interactive map), Journey Map 2.
 - MS3: Teacher Empathy Map, Persona 1 - Persona 2.
 - MS4: Two PAS, VD Map.
+- Sprint 1: VD Map and Quality Scenarios.
 
 ### Isabela Mantilla
-- MS2: Interview Gaps in childhood learning processes, What- how - Why (Interview Gaps in childhood learning processes), Brainstorming Description.
+- MS2: Interview Gaps in childhood learning processes, What- how - Why (Interview Gaps in childhood learning processes) and Brainstorming Description.
 - MS3: School Directive Empathy Map, Solution Description.
 - MS4: Problem and Solution Description, Two PAS (#11 and #12), Context Canvas.
+- Sprint 1: Problem and Solution Description, Organization of the wiki and editing the ethics video.
 
 ### Juan Triviño
 
-- MS2: Interview Student Brigade, What- how - Why (Student Brigade).
+- MS2: Interview Student Brigade and What- how - Why (Student Brigade).
 - MS3: Empathy Map Volunteer Facilator and Persona 3.
 - MS4: Two PAS (Problem-Alternative-Solution), some business questions.
+- Sprint1: PAS and Empathy Maps
 
 ### Samuel Charry
 
-- MS2: Interview Wellness Made Fun, What- how - Why (Wellness Made Fun), Low-Fidelity Prototype
+- MS2: Interview Wellness Made Fun, What- how - Why (Wellness Made Fun) and Low-Fidelity Prototype
 - MS3: Empathy Map Volunteer Facilator and Persona 3.
-- MS4: Two PAS (Problem-Alternative-Solution), some business questions.
-- Sprint1: Value Proposal, integration of MS1-4.
+- MS4: Two PAS (Problem-Alternative-Solution) and some business questions.
+- Sprint1: Value Proposal and integration of MS1-4.
 
 ### Santiago Alberto Quiroz Pintor
 
 - MS2: Interview Recyclable and reusable materials disposal app, What - How - Why (Recyclable and reusable materials...), Journey Map # 1
 - MS3: Empathy Map Mother of a student in a rural area, Decision Process (Converge to one Idea 2.)
 - MS4: Two PAS (Problem-Alternative-Solution), Analytic Persona.
-- Sprint 1: Revenue Model, integration of MS1-4, Kanban.
+- Sprint 1: Revenue Model, integration of MS1-4 and Kanban.
+
+### Mateo Cante
+- MS2: Interview Gaps in childhood learning processes, What- how - Why (Interview Gaps in childhood learning processes) and Low Fidelity Prototype Description.
+- MS3: Assistent Theacher Empathy Map and Decision Process.
+- MS4: Two PAS (#11 and #12) and Context Canvas.
+- Sprint 1: Functional Scenarios and Business Questions
