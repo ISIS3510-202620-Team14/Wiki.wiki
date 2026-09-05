@@ -265,5 +265,11 @@ Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 - MS2: Interview Wellness Made Fun, What- how - Why (Wellness Made Fun), Low-Fidelity Prototype
 - MS3: Empathy Map Volunteer Facilator and Persona 3.
 - MS4: Two PAS (Problem-Alternative-Solution), some business questions.
-- Sprint1: Value Proposal.
+- Sprint1: Value Proposal, integration of MS1-4.
 
+### Santiago Alberto Quiroz Pintor
+
+- MS2: Interview Recyclable and reusable materials disposal app, What - How - Why (Recyclable and reusable materials...), Journey Map # 1
+- MS3: Empathy Map Mother of a student in a rural area, Decision Process (Converge to one Idea 2.)
+- MS4: Two PAS (Problem-Alternative-Solution), Analytic Persona.
+- Sprint 1: Revenue Model, integration of MS1-4.
