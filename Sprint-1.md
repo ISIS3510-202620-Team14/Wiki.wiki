@@ -1,14 +1,9 @@
-# Table of Contents
-1. [Micro Sprints](#micro-sprints)
-2. [Deliverables — Quick Links](#deliverables--quick-links)
-3. [Revenue Model](#revenue-model)
-4. [Value proposal](#value--proposal)
-5. [Quality Scenarios](#quality-scenarios)
-6. [Ethics Video](#ethics-video)
-7. [Kanban Board / Project](#kanban-board--project)
-8. [Deliverable](#deliverable)
+# **Table of contents**
 
-# 1. Micro Sprints
+* [Micro Sprints](#micro-sprints)
+* [Deliverables — Quick Links](#deliverables--quick-links)
+
+# _Micro Sprints_
 | Micro Sprint | Page | Dates |
 | --- | --- | --- |
 | MS1 | [MS1 ‐ App report](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS1-%E2%80%90-App-report) | August 29th, 2026 |
@@ -16,11 +11,29 @@
 | MS3 | [MS3](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS3) | August 22nd, 2026 |
 | MS4 | [MS4](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS4) | August 29th, 2026 |
 
-### TODO: Describe the selected problem, the proposed solution, its revenue model and the value proposal of the proposed solutions.
+# _Deliverables — Quick Links_
 
-## 3. Model Revenue
+1. [Problem and Solution Description](#1-problem-and-solution-description)
+2. [PAS](#2-pas)
+3. [Context Canvas](#3-context-canvas)
+4. [Personas](#4-personas)
+5. [Empathy Maps](#5-empathy-maps)
+6. [Business Questions](#6-business-questions)
+7. [VD Map](#7-vd-map)
+8. [Functional Scenarios](#8-functional-scenarios)
+9. [Quality Scenarios](#9-quality-scenarios)
+10. [Ethics Video](#10-ethics-video)
+11. [Kanban Board / Project](#11-kanban-board--project)
+12. [Contributions](#12-contributions)
 
+## 1. Problem and Solution Description
+### _**Selected Problem:**_
+Gaps in childhood learning processes: In our country, children and primary educators face inequalities in access to educational resources and tools, especially in rural areas. These inequalities can affect how learning processes are supported and followed, making it difficult for organizations and educators to provide consistent and effective support, which ultimately affects children’s education.
 
+### _**Selected Solution:**_
+Collaborative educational platform: The solution consists of an offline-first collaborative platform for educators and other educational collaborators, focused in primary education, where they can follow the progress of schools, classes, and their students. Through the platform, they can assess, organize, plan, and monitor the learning process, both in remote and rural areas and in urban schools.
+
+### _**Revenue Model:**_
 Our revenue model will be based on donations from corporations, foundations, even public resources (Minerstry of Education) and other supporters committed to educational equity. (A model commonly known as corporate philanthropy or corporate social responsability).
 
 This approach involves securing financial support from organizations that allocate part of their budget to social impact initiatives, in exchange for measurable, reportable outcomes rather than a commercial return. It falls under the broader category of alternative and philanthropic finance, similar in spirit to crowdfunding but oriented toward institutional donors rather than individual backers.
@@ -29,18 +42,18 @@ We will pursue these donations by partnering directly with corporate CSR program
 
 Another possible income stream could come from offering aggregated, anonymized impact reports to our donors and partner foundations: summarized insights on learning-level trends, classroom progress, and program reach across the schools using the platform. These reports would help donors evaluate the real impact of their contribution and support renewed or increased funding in future cycles. This data would be completely anonymous and based on aggregated, classroom-level trends never on identifiable information about individual students, teachers, or schools.
 
-## 4. Value proposal
+### _**Value Proposal:**_
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979" />
 
-### TODO: Describe your problems, alternatives and solutions (PAS) with the following structure
+## 2. PAS
 
-## Context Canvas
+## 3. Context Canvas
 <img width="2342" height="700" alt="context_canvas drawio" src="https://github.com/user-attachments/assets/b9fe485f-a452-4024-9e6a-d16bfd167a3f" />
 
 
-# Personas
+## 4. Personas
 
-## Persona 1 
+## _**Persona 1:**_
 
 <p align="center">
   <img 
@@ -51,7 +64,7 @@ Another possible income stream could come from offering aggregated, anonymized i
 </p>
 
 ---
-## Persona 2 
+## _**Persona 2:**_
 
 <p align="center">
 <img alt="Persona 2 Móviles drawio" src="https://github.com/user-attachments/assets/e828871c-2745-4f7f-907b-b505b52f0919" />
@@ -59,22 +72,22 @@ Another possible income stream could come from offering aggregated, anonymized i
 
 
 ---
-## Persona 3 
+## _**Persona 3:**_
 
 <img  alt="Persona Template(1)" src="https://github.com/user-attachments/assets/c6dbe7aa-71ef-4d85-94c4-a8faad6562c6" />
 
 
 
-# Analytics Persona
+## _**Analytics Persona:**_
 
 To understand the needs of a user interested in the data collected via the app (including school, group, and student progress data, attendance, and session records) we designed the persona profile of an analytics-leaning user. Laura Quiroz is the Program Director and Monitoring and Evaluation Leader at the Ministry of Education. It is as follows:
 
 <img width="900" height="967" alt="persona-analitica drawio" src="https://github.com/user-attachments/assets/63f64379-85b6-4ed4-a24f-d86da590d96b" />
 
 
-### TODO: Describe the empathy maps for your problem. You must include an answer for the Thinks, Sees, Feels and Does sections relating each answer to the problems that were chosen
+## 5. Empathy Maps
 
-## Business questions
+## 6. Business Questions
 
 | # | Type | Question |
 |---|------|----------|
@@ -94,13 +107,14 @@ To understand the needs of a user interested in the data collected via the app (
 | 14 | Type 5 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? |
 
 
-## VD Map
+## 7. VD Map
 <img width="900" height="804" alt="VD Map Sprint 1 drawio" src="https://github.com/user-attachments/assets/543e578e-af7d-40ab-8546-3d92f9b7e67b" />
-Better visualization: 
+
+Better visualization:
 
 [VD Map - Drawio](https://drive.google.com/file/d/16p4C1wbviCuIu-5OzAGAe3O77fKlgomQ/view?usp=sharing)
 
-## Functional scenarios
+## 8. Functional Scenarios
 
 | # | Scenario Name | Persona & Action | System Response | Execution Context |
 |---|---|---|---|---|
@@ -117,7 +131,7 @@ Better visualization:
 | FS11 | Role-based access to student information | A foundation volunteer tries to open the complete record of a student from a classroom that was not assigned to him. | The system, through the Authentication & Roles API, restricts access and only shows him the information allowed for his role, protecting children's data. | Multiple roles (teacher, volunteer, principal, coordinator) use the same app, Access must respect the sensitivity of children's information. |
 | FS12 | Downloading content for offline use before a field visit | Before heading to a zone with no signal, the teacher briefly connects to WiFi at the office and downloads activity templates and lesson plans for the grade she teaches. | The Content API delivers the templates corresponding to her grade and level, and the app makes them available locally to use offline during the week. | Connection available only momentarily before leaving. The rest of the week will be completely offline. |
 
-## Quality Scenarios
+## 9. Quality Scenarios
 
 | # | Scenario name | Quality Attributes | App status and context | Changes in the context | System reaction |
 |---|---|---|---|---|---|
@@ -134,18 +148,23 @@ Better visualization:
 | 11 | Many schools synchronize at the same time | Scalability, availability, performance, data integrity | The central ENAd platform serves multiple schools. Several institutions have accumulated locally stored records because of intermittent connectivity. | Connectivity becomes available in several schools at approximately the same time, causing many devices to upload evaluations, attendance records, and sessions concurrently. | The backend handles concurrent requests without becoming unavailable. Requests may be queued or throttled when necessary, and clients retry failed requests safely. Duplicate records are prevented even when the same request is retried. |
 | 12 | The server is unavailable during synchronization | Availability, resilience, eventual connectivity, data integrity | The teacher has internet access and ENAd begins sending locally stored records to the backend. | The backend becomes temporarily unavailable or stops responding while pending records are being transmitted. | The application does not delete locally stored records until their successful transmission is confirmed. Unsent information remains pending and can be retried later. The teacher receives a non-alarming message such as “We couldn't send it yet. Your data is still saved.” and can continue using the app normally. |
 
-# Ethics Video
+## 10. Ethics Video
 
-Link: 
+Link:
 
-# Kanban Board / Project
+## 11. Kanban Board / Project
 
 
 Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 
-# Deliverable
-## Contributions:
+
+## 12. Contributions
 ### Sebastian Rodriguez
 - MS2: Interview campus interactive app, What- how - Why (Interview Campus interactive map), Journey Map 2.
 - MS3: Teacher Empathy Map, Persona 1 - Persona 2.
 - MS4: Two PAS, VD Map.
+
+### Isabela Mantilla
+- MS2: Interview Gaps in childhood learning processes, What- how - Why (Interview Gaps in childhood learning processes), Brainstorming Description.
+- MS3: School Directive Empathy Map, Solution Description.
+- MS4: Problem and Solution Description, Two PAS (#11 and #12), Context Canvas.
