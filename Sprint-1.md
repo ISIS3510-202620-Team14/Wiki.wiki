@@ -253,3 +253,10 @@ Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 - MS2: Interview Gaps in childhood learning processes, What- how - Why (Interview Gaps in childhood learning processes), Brainstorming Description.
 - MS3: School Directive Empathy Map, Solution Description.
 - MS4: Problem and Solution Description, Two PAS (#11 and #12), Context Canvas.
+
+### Juan Triviño
+
+-MS2: Interview Student Brigade, What- how - Why (Student Brigade)
+-MS3: Empathy Map Volunteer Facilator and Persona 3
+-MS4: Two PAS (Problem-Alternative-Solution), some business questions
+
