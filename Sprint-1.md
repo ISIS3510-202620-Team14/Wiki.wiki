@@ -13,7 +13,7 @@
 
 # _Deliverables — Quick Links_
 
-1. [Problem and Solution Description](#1-problem-and-solution-description)
+1. [Problem and Solution Description / Revenue Model](#1-problem-and-solution-description)
 2. [PAS](#2-pas)
 3. [Context Canvas](#3-context-canvas)
 4. [Personas](#4-personas)
