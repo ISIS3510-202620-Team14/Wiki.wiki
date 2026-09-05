@@ -237,11 +237,12 @@ Better visualization:
 
 Link: [Ethics Video](https://www.youtube.com/watch?v=Fi20ymz6Mcw)
 
-## 11. Kanban Board / Project
+## 11. Kanban Board / Project / Issues / Milestones
 
 
 Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
-
+Link: [Issues tab](https://github.com/ISIS3510-202620-Team14/Wiki/issues)
+Link: [Milestones tab](https://github.com/ISIS3510-202620-Team14/Wiki/milestones)
 
 ## 12. Contributions
 ### Sebastian Rodriguez
