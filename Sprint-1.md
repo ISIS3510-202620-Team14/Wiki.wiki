@@ -23,7 +23,7 @@
 8. [Functional Scenarios](#8-functional-scenarios)
 9. [Quality Scenarios](#9-quality-scenarios)
 10. [Ethics Video](#10-ethics-video)
-11. [Milestones: View](https://github.com/ISIS3510-202620-Team14/Wiki/milestones) | [Issues Closed](https://github.com/ISIS3510-202620-Team14/Wiki/issues?q=is%3Aissue+is%3Aclosed)
+11. [Milestones: View](https://github.com/ISIS3510-202620-Team14/Wiki/milestones) | [Issues Closed](https://github.com/ISIS3510-202620-Team14/Wiki/issues?q=is%3Aissue+is%3Aclosed) | [Kanban table](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 12. [Contributions](#12-contributions)
 
 ## 1. Problem and Solution Description
