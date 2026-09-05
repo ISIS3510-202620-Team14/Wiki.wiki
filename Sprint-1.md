@@ -235,7 +235,7 @@ Better visualization:
 
 ## 10. Ethics Video
 
-Link:
+Link: [Ethics Video](https://www.youtube.com/watch?v=Fi20ymz6Mcw)
 
 ## 11. Kanban Board / Project
 
