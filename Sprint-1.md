@@ -144,5 +144,8 @@ Link:
 Link: [Projects tab](https://github.com/ISIS3510-202620-Team14/Wiki/projects)
 
 # Deliverable
-
-
+- Contributions:
+**Sebastian Rodriguez**:
+- MS2: Interview campus interactive app, What- how - Why (Interview Campus interactive map), Journey Map 2.
+- MS3: Teacher Empathy Map, Persona 1 - Persona 2.
+- MS4: Two PAS, VD Map.
