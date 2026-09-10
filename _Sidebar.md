@@ -9,7 +9,7 @@
 
 -----------
 #### Sprint 2
-* _MS pages: TBD_
+* [MS2](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS6)
 * **[Sprint 2 - Deliverable](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2)**
 
 -----------
