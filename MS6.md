@@ -25,6 +25,18 @@
    <img width="416" height="690" alt="image" src="https://github.com/user-attachments/assets/daf9b82c-bb93-468f-b5a8-e94604e2110e" />
 </p>
 
+## UI Color Palette
+
+Our UI color palette is built around `#C62222` as the main brand color, supported by `#3E7C59` and `#B4700F`, and complemented by warm neutral tones such as `#FAF6F0`, `#FFFFFF`, and `#221F1F` for hierarchy, states, and visual balance.
+
+- `#C62222` is the primary color of the application. It represents action and engagement, and it is used mainly in primary buttons and key accents. A darker variant, `#8F1717`, is used for pressed states. Red was chosen as the main color because it works well to catch attention in a context where students need support, without making the interface feel cold or overly administrative.
+- `#3E7C59` is used as a confirmation color. It shows that a student has been evaluated or that progress has been made, which is important in a context where progress can be hard to see day to day.
+- `#B4700F` is used to mark records that are pending or need follow-up. It calls attention without implying that something went wrong.
+
+The neutral tones support the rest of the interface. Cream (`#FAF6F0`) is used as the screen background. Surface white (`#FFFFFF`) is used for cards and fields, to separate content clearly from the background. Ink (`#221F1F`) is used for text and headings, and soft ink (`#6B6259`) for hints and metadata. Line (`#E7DFD3`) is used for borders and dividers. Each semantic color has a matching light background variant, such as `#EAF3EC` for success and `#FBF0DE` for pending, keeping contrast ratios above 4.5:1.
+
+This palette was chosen to keep the interface approachable for teachers working in rural, under-resourced contexts. Instead of using cold, corporate colors typical of data-tracking tools, the palette combines warm tones with grounded neutrals, so the app feels closer to a support tool than an administrative system.
+
 ### 2.2 Fonts
 
 ### 2.3 Icons and Images
