@@ -7,7 +7,7 @@
 ## 1. Value Proposition
 <img width="900" height="506" alt="High (very easy to reach) Medium Low (hard to reach) Key necessity" src="https://github.com/user-attachments/assets/56e2fee3-305e-4859-8cc7-e9cf7cc51979">
 
-
+---
 Refined Value: This app is an offline-first tool for mentors and teachers in rural education programs, where internet connection is limited or not always available. It digitizes the full process of assessing, grouping, and tracking each student's progress in math and reading. Different from AI assistants like Shaia, that only help a teacher to plan content for one session, this app keeps the complete history of a student across sessions, classrooms and mentors, even when a student changes group or a teacher leaves in the middle of the program. Each student has one ID that does not repeat across classrooms, so the progress is never lost. All the information is saved locally first and synced only when there is connectivity, instead of depending on WhatsApp or in person coordination with the foundation. This way, the app works with the real conditions of the field low connectivity, teacher turnover, paper-based habits instead of assuming a stable team and constant internet.
 
 
