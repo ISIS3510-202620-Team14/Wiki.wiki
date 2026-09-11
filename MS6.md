@@ -19,6 +19,8 @@
 * [**(v) Navigation Patterns** ](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS6#2.5-navigation-patterns)
  
 ### 2.1 Colour Palette and its Rationale
+https://samuelcharry.github.io/Enad-movil-final/[01 Identity - Fundamentals - Color with purpose -]
+ 
 <p align = "center">
    <img width="416" height="690" alt="image" src="https://github.com/user-attachments/assets/daf9b82c-bb93-468f-b5a8-e94604e2110e" />
 </p>
