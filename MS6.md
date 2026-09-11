@@ -19,14 +19,7 @@
 * [**(v) Navigation Patterns** ](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS6#2.5-navigation-patterns)
  
 ### 2.1 Colour Palette and its Rationale
-Our UI color palette is built around 
-#C62222 (brand500) as the main brand color, supported by 
-#3E7C59 (success green) and 
-#B4700F (amber), and complemented by a warm neutral scale — ![#FAF6F0](https://placehold.co) `#FAF6F0`
 
-#FAF6F0 (cream), 
-#FFFFFF (surface), 
-#221F1F (ink) — with lighter and darker variants of these same tones for hierarchy, states, and visual balance.
 
 ### 2.2 Fonts
 
