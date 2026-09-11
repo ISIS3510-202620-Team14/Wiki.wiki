@@ -27,8 +27,6 @@
 
 ## UI Color Palette
 
-## UI Color Palette
-
 Our UI color palette is built around Red #C62222 as the main brand color, supported by Green #3E7C59 and Amber #B4700F, and complemented by warm neutral tones such as Cream #FAF6F0, Surface White #FFFFFF, and Ink #221F1F for hierarchy, states, and visual balance.
 
 - Red #C62222 is the primary color of the application. It represents action and engagement, and it is used mainly in primary buttons and key accents. A darker variant, Dark Red #8F1717, is used for pressed states. Red was chosen as the main color because it works well to catch attention in a context where students need support, without making the interface feel cold or overly administrative.
