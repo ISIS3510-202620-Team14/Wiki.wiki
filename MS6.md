@@ -49,7 +49,7 @@ This palette was chosen to keep the interface approachable for teachers working 
 
 An ENAd Móvil screen has to solve two distinct tasks: orienting the user (where am I, what's next, how far along) and operating (read a name, pick a group, tap a button). Using a serif for the first and a sans for the second separates those two layers without relying on color or additional visual hierarchy, which matters in an app that will be used under variable lighting and on mid-range devices. Two families also keep asset weight low, an important consideration for an offline-first app that has to cache everything locally.
 
-- Fraunces: headings and large figures
+### Fraunces: headings and large figures
 
 Fraunces is a high-contrast variable serif with humanist traits (soft terminals, large eye, adjustable optical axis). It serves three purposes in the product:
 
@@ -59,7 +59,7 @@ Fraunces is a high-contrast variable serif with humanist traits (soft terminals,
 
 It's restricted to headings and highlighted data (28.8 / 25.6 / 19.2 px), since its high contrast makes it inefficient for long text or small sizes.
 
-- Inter: interface, reading, and action
+### Inter: interface, reading, and action
 
 Inter was designed specifically for screens, and that technical decision is what carries the usability:
 
@@ -70,7 +70,7 @@ Inter was designed specifically for screens, and that technical decision is what
 
 The weight scale (400 body / 500 labels / 600 secondary actions / 700 primary actions) lets the entire interaction hierarchy be built from a single family. The user learns an implicit rule, more weight is equal to more action.
 
-The scale and the 16 px floor
+### The scale and the 16 px floor
 
 Body text is fixed at 16 px and everything else derives from it (×1.2, ×1.6, ×1.8). Two reasons:
 
