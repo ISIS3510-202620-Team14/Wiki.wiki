@@ -50,6 +50,7 @@ This palette was chosen to keep the interface approachable for teachers working 
 
 ### 2.5 Navigation Patterns
 ---
+[Prototipo de alta fidelidad](https://samuelcharry.github.io/Enad-movil-final/)
 
 The application's navigational structure was developed as part of the same prototype, illustrated in the flow diagram (Excalidraw), which traces the path from initial access through the core teacher facing functions.
 
