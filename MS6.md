@@ -46,6 +46,14 @@ This palette was chosen to keep the interface approachable for teachers working 
 
 ### 2.3 Icons and Images
 
+The interface uses Material Icons exclusively no custom icon set, illustrations, or photography anywhere in the app. This is a deliberate choice tied directly to the value proposition: Material Icons ship compiled into the Flutter binary as a font, so every glyph renders instantly with zero network requests and zero extra bytes to fetch, even on first launch with no connectivity. There is no illustration or image asset in the project at all, the only bundled assets are the two typefaces. In a context where a teacher may open the app mid-session on a spotty rural connection, this means the UI can never show a broken image or a loading spinner for a decorative asset so everything on screen is either text, a semantic color, or a lightweight vector glyph already on the device.
+
+Two icon styles are used with intent, not arbitrarily:
+
+* **Outlined icons **(school_outlined, person_outline, groups_outlined, edit_outlined, delete_outline, fact_check_outlined, visibility_outlined, document_scanner_outlined) mark actions and metadata inside a screen — teacher, student count, edit, view, scan. Their lighter line weight keeps day-to-day screens feeling like a support tool rather than an administrative form.
+
+* **Filled icons **(today, list_alt, groups, calendar_today, person) are reserved for the five bottom-navigation destinations only. Giving the "home base" of the app more visual weight than in-screen actions helps a teacher re-orient in one glance after an interruption — a realistic scenario in a classroom session that gets cut off and resumed.
+
 ### 2.4 UI prototype
 
 ### 2.5 Navigation Patterns
