@@ -49,3 +49,22 @@ This palette was chosen to keep the interface approachable for teachers working 
 ### 2.4 UI prototype
 
 ### 2.5 Navigation Patterns
+---
+
+The application's navigational structure was developed as part of the same prototype, illustrated in the flow diagram (Excalidraw), which traces the path from initial access through the core teacher facing functions.
+
+The navigation follows a mobile first pattern designed for teachers in under resourced, low connectivity contexts who need to record and review student information during short, often interrupted sessions in the classroom. The structure impact in the ammount of steps required to reach frequently used functions.
+
+The flow begins with a simulated access screen, where the user selects a role teacher, regional coordinator, or foundation member without requiring a password or real account, reflecting the prototype stage of the project. From there, the user selects a group before reaching the central hub screen, labeled "Today," which serves as the entry point for the two primary task branches: evaluation and attendance. Each branch leads to a secondary screen grouping students under evaluation, and logging hours under attendance before converging on a shared "My data" screen accessible from either path.
+
+The navigational structure emphasizes:
+
+Fast access to the two highest frequency actions a teacher performs in a session: evaluating students and recording attendance.
+
+A clear hierarchy between entry/setup steps (access, group selection), daily operational tasks (evaluation, attendance), and secondary detail screens (grouping, hours) that branch from them.
+
+Convergence of both task branches onto a single data view, reducing the need to navigate to separate sections to review recorded information.
+
+A shallow hierarchy (no more than three levels deep from the hub), suited to interrupted, low bandwidth usage.
+
+This structure supports the app's value proposition by allowing a teacher to move from opening the app to logging attendance or an evaluation in only a few taps, while still providing a consolidated view of accumulated data without a separate navigation path
