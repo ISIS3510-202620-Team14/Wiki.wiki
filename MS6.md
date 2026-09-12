@@ -43,7 +43,7 @@ The neutral tones support the rest of the interface. Cream `#FAF6F0` is used as 
 This palette was chosen to keep the interface approachable for teachers working in rural, under-resourced contexts. Instead of using cold, corporate colors typical of data-tracking tools, the palette combines warm tones with grounded neutrals, so the app feels closer to a support tool than an administrative system.
 
 ### 2.2 Fonts
-<img width="850" height="1202" alt="image" src="https://github.com/user-attachments/assets/754e44cd-cca0-400d-8ea5-259b1d021c06" />
+<img width="425" height="601" alt="image" src="https://github.com/user-attachments/assets/754e44cd-cca0-400d-8ea5-259b1d021c06" />
 
 ### Why two families and not more:
 
