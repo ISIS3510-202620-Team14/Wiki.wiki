@@ -50,7 +50,7 @@ The interface uses Material Icons exclusively no custom icon set, illustrations,
 
 Two icon styles are used with intent, not arbitrarily:
 
-* **Outlined icons**(school_outlined, person_outline, groups_outlined, edit_outlined, delete_outline, fact_check_outlined, visibility_outlined, document_scanner_outlined) mark actions and metadata inside a screen — teacher, student count, edit, view, scan. Their lighter line weight keeps day-to-day screens feeling like a support tool rather than an administrative form.
+* **Outlined icons**(school_outlined, person_outline, groups_outlined, edit_outlined, delete_outline, fact_check_outlined, visibility_outlined, document_scanner_outlined) mark actions and metadata inside a screen(teacher, student count, edit, view, scan). Their lighter line weight keeps day-to-day screens feeling like a support tool rather than an administrative form.
 
 <div align="center">
   <img width="800" height="240" alt="image" src="https://github.com/user-attachments/assets/3711a907-0cbd-4f1b-8cbb-7e488cad7c13" />
@@ -58,7 +58,7 @@ Two icon styles are used with intent, not arbitrarily:
 
 <br>
 
-* **Filled icons**(today, list_alt, groups, calendar_today, person) are reserved for the five bottom-navigation destinations only. Giving the "home base" of the app more visual weight than in-screen actions helps a teacher re-orient in one glance after an interruption — a realistic scenario in a classroom session that gets cut off and resumed.
+* **Filled icons**(today, list_alt, groups, calendar_today, person) are reserved for the five bottom-navigation destinations only. Giving the "home base" of the app more visual weight than inscreen actions helps a teacher reorient in one glance after an interruption, a realistic scenario in a classroom session that gets cut off and resumed.
 
 <div align="center">
   <img width="800" height="240" alt="image" src="https://github.com/user-attachments/assets/c813410e-bed1-4f7b-9d52-f6af035df525" />
