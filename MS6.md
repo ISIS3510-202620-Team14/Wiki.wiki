@@ -101,6 +101,12 @@ Two icon styles are used with intent, not arbitrarily:
 
 
 ### 2.4 UI prototype
+<p align="center">
+  <a href="https://samuelcharry.github.io/Enad-movil-final/">
+    <img width="2848" height="1526" alt="image" src="https://github.com/user-attachments/assets/8d4dd964-f6b0-4fa5-8dc1-26d8f9c9a9ea" />
+  </a>
+</p>
+
 
 ### 2.5 Navigation Patterns
 ---
