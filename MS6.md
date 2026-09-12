@@ -43,6 +43,39 @@ The neutral tones support the rest of the interface. Cream `#FAF6F0` is used as 
 This palette was chosen to keep the interface approachable for teachers working in rural, under-resourced contexts. Instead of using cold, corporate colors typical of data-tracking tools, the palette combines warm tones with grounded neutrals, so the app feels closer to a support tool than an administrative system.
 
 ### 2.2 Fonts
+<img width="850" height="1202" alt="image" src="https://github.com/user-attachments/assets/754e44cd-cca0-400d-8ea5-259b1d021c06" />
+
+### Why two families and not more:
+
+An ENAd Móvil screen has to solve two distinct tasks: orienting the user (where am I, what's next, how far along) and operating (read a name, pick a group, tap a button). Using a serif for the first and a sans for the second separates those two layers without relying on color or additional visual hierarchy, which matters in an app that will be used under variable lighting and on mid-range devices. Two families also keep asset weight low, an important consideration for an offline-first app that has to cache everything locally.
+
+- Fraunces: headings and large figures
+
+Fraunces is a high-contrast variable serif with humanist traits (soft terminals, large eye, adjustable optical axis). It serves three purposes in the product:
+
+- It creates instant hierarchy. The serif sans jump reads more strongly than a simple size change, so the teacher identifies the screen heading without reading it in full.
+- It sets the right tone. An editorial serif evokes books and teaching materials, not corporate software. For an educational foundation, that warmer register reduces the "administrative system" feeling that tends to put off users with limited tech familiarity.
+- It carries the large figures. On the administrator's statistics screens, numbers are the primary content. Fraunces at weight 600–700 gives them enough presence to be read at a glance, even at arm's length from the device.
+
+It's restricted to headings and highlighted data (28.8 / 25.6 / 19.2 px), since its high contrast makes it inefficient for long text or small sizes.
+
+- Inter: interface, reading, and action
+
+Inter was designed specifically for screens, and that technical decision is what carries the usability:
+
+- Large x-height and open apertures, which keep text legible at 16 px on low-density displays and at reduced brightness.
+- Disambiguated letterforms in critical characters (capital I, lowercase l, 1, 0/O). In an app where you read student names, group codes, and levels, confusing characters has a real cost.
+- Tabular figures available, which align the columns in the coordinator's tracking tables and let values be compared vertically without effort.
+- Full Latin Extended coverage, essential for accents and ñ in Colombian proper names without fallback fonts breaking the baseline.
+
+The weight scale (400 body / 500 labels / 600 secondary actions / 700 primary actions) lets the entire interaction hierarchy be built from a single family. The user learns an implicit rule, more weight is equal to more action.
+
+The scale and the 16 px floor
+
+Body text is fixed at 16 px and everything else derives from it (×1.2, ×1.6, ×1.8). Two reasons:
+
+1. 16 px is the recommended minimum for running text on mobile, and it avoids iOS auto-zoom on form fields.
+2. A scale derived from a single base value lets the app respect the operating system's font-size setting. If a teacher with presbyopia increases the size in Android, the proportion between headings, labels, and body text holds.
 
 ### 2.3 Icons and Images
 
