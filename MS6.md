@@ -50,9 +50,9 @@ The interface uses Material Icons exclusively no custom icon set, illustrations,
 
 Two icon styles are used with intent, not arbitrarily:
 
-* **Outlined icons **(school_outlined, person_outline, groups_outlined, edit_outlined, delete_outline, fact_check_outlined, visibility_outlined, document_scanner_outlined) mark actions and metadata inside a screen — teacher, student count, edit, view, scan. Their lighter line weight keeps day-to-day screens feeling like a support tool rather than an administrative form.
+* **Outlined icons**(school_outlined, person_outline, groups_outlined, edit_outlined, delete_outline, fact_check_outlined, visibility_outlined, document_scanner_outlined) mark actions and metadata inside a screen — teacher, student count, edit, view, scan. Their lighter line weight keeps day-to-day screens feeling like a support tool rather than an administrative form.
 
-* **Filled icons **(today, list_alt, groups, calendar_today, person) are reserved for the five bottom-navigation destinations only. Giving the "home base" of the app more visual weight than in-screen actions helps a teacher re-orient in one glance after an interruption — a realistic scenario in a classroom session that gets cut off and resumed.
+* **Filled icons**(today, list_alt, groups, calendar_today, person) are reserved for the five bottom-navigation destinations only. Giving the "home base" of the app more visual weight than in-screen actions helps a teacher re-orient in one glance after an interruption — a realistic scenario in a classroom session that gets cut off and resumed.
 
 ### 2.4 UI prototype
 
