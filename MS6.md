@@ -45,7 +45,7 @@ This palette was chosen to keep the interface approachable for teachers working 
 ### 2.2 Fonts
 <p align = "center">
 <img width="425" height="601" alt="image" src="https://github.com/user-attachments/assets/754e44cd-cca0-400d-8ea5-259b1d021c06" />
-</>
+</p>
 
 ### Why two families and not more:
 
