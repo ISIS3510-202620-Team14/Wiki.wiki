@@ -59,12 +59,12 @@ The flow begins with a simulated access screen, where the user selects a role te
 
 The navigational structure emphasizes:
 
-Fast access to the two highest frequency actions a teacher performs in a session: evaluating students and recording attendance.
+* Fast access to the two highest frequency actions a teacher performs in a session: evaluating students and recording attendance.
 
-A clear hierarchy between entry/setup steps (access, group selection), daily operational tasks (evaluation, attendance), and secondary detail screens (grouping, hours) that branch from them.
+* A clear hierarchy between entry/setup steps (access, group selection), daily operational tasks (evaluation, attendance), and secondary detail screens (grouping, hours) that branch from them.
 
-Convergence of both task branches onto a single data view, reducing the need to navigate to separate sections to review recorded information.
+* Convergence of both task branches onto a single data view, reducing the need to navigate to separate sections to review recorded information.
 
-A shallow hierarchy (no more than three levels deep from the hub), suited to interrupted, low bandwidth usage.
+* A shallow hierarchy (no more than three levels deep from the hub), suited to interrupted, low bandwidth usage.
 
 This structure supports the app's value proposition by allowing a teacher to move from opening the app to logging attendance or an evaluation in only a few taps, while still providing a consolidated view of accumulated data without a separate navigation path
