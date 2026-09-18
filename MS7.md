@@ -43,7 +43,7 @@ Our app is differentiated by the following aspects:
 
 
 
-* It is offline-first: teachers can register and consult student learning progress without a connection, and data syncs automatically when one is available
+* It is offline-first teachers can register and consult student learning progress without a connection, and data syncs automatically when one is available
 
 
 
@@ -57,7 +57,7 @@ Enhanced Value Proposition
 
 The value proposition is to offer teachers in rural and under-resourced schools a lightweight mobile companion that turns the fragmented, paper-based tracking of student learning into continuous, usable knowledge about each student’s progress.Unlike existing platforms that specialize in content delivery, classroom communication, or resource libraries, Enad unifies progress registration, offline operation, and actionable insight in a single teacher-centered tool.
 
-This makes the solution especially valuable in rural contexts because it addresses not only access to content but also the visibility of learning: teachers can identify who needs support and when, and act on it. By fitting the constraints of low-connectivity environments, the app contributes to reducing the educational gap between rural and urban students.
+This makes the solution especially valuable in rural contexts because it addresses not only access to content but also the visibility of learning teachers can identify who needs support and when, and act on it. By fitting the constraints of low-connectivity environments, the app contributes to reducing the educational gap between rural and urban students.
 # LOGIN SCREEN:
 Samuel Charry Tobar 
 
