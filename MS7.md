@@ -39,19 +39,19 @@ Our app is differentiated by the following aspects:
 
 
 
-It is designed around the reality of rural teachers (limited connectivity, shared or low-end devices, multi-grade classrooms, heavy administrative load), not around urban schools with institutional infrastructure.
+* It is designed around the reality of rural teachers (limited connectivity, shared or low-end devices, multi-grade classrooms, heavy administrative load), not around urban schools with institutional infrastructure.
 
 
 
-It is offline-first: teachers can register and consult student learning progress without a connection, and data syncs automatically when one is available. [confirm]
+* It is offline-first: teachers can register and consult student learning progress without a connection, and data syncs automatically when one is available
 
 
 
-It puts the teacher’s workflow front and center, so tracking progress is the least amount of work. [e.g., fast entry of observations, by student learning profiles]
+* It puts the teacher’s workflow front and center, so tracking progress is the least amount of work. [e.g., fast entry of observations, by student learning profiles]
 
-It turns collected data into actionable insight, giving teachers the information they need to know who is struggling and where support is needed, rather than leaving them with raw records. [ok]
+* It turns collected data into actionable insight, giving teachers the information they need to know who is struggling and where support is needed, rather than leaving them with raw records. 
 
-It provides continuity from teacher to teacher, grade to grade, and school to school. [optional, if applicable]
+* It provides continuity from teacher to teacher, grade to grade, and school to school. [optional, if applicable]
 
 Enhanced Value Proposition
 
