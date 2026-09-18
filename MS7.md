@@ -1,5 +1,6 @@
 :)
-###1. Value Proposition of the Solution
+
+### 1. Value Proposition of the Solution
 
 To refine our value proposition, we reviewed existing educational and classroom-management solutions that address parts of the problem space, but not the full combination of needs identified in our research with teachers in rural, under-resourced contexts.
 
