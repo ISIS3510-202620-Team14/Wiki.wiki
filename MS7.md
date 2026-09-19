@@ -1,4 +1,4 @@
-:)
+:) what a week
 
 ### 1. Value Proposition of the Solution
 
@@ -104,7 +104,12 @@ How They Work Together
 Smart features generate the insight, and CAS features make sure that insight is reliably produced and delivered in the teacher's real conditions. A prediction is useless if the data never syncs, and a reliable offline app is only a digital notebook without analysis. Together they let Enad give rural teachers timely, actionable knowledge about each student's learning, in the environment where they actually work.
 
 
+### Flutter Repo - Screens
+1
 
+### Kotlin Repo - Screens
+[GitHub Link] (https://github.com/ISIS3510-202620-Team14/front_end_kotlin.git)
+[Screens video]
 
 # LOGIN SCREEN:
 Samuel Charry Tobar 
