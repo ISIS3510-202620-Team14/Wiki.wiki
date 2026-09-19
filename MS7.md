@@ -2,12 +2,12 @@
 
 ### 1. Value Proposition of the Solution
 
-To refine our value proposition, we reviewed existing educational and classroom-management solutions that address parts of the problem space, but not the full combination of needs identified in our research with teachers in rural, under-resourced contexts.
+To refine our value proposition, we reviewed existing educational and classroom management solutions that address parts of the problem space, but not the full combination of needs identified in our research with teachers in rural, under resourced contexts.
 
 Relevant Existing Solutions
 
 [Kolibri (Learning Equality)](https://learningequality.org/kolibri/)
-Runs locally on low-cost or legacy devices and lets learners and educators access content and track progress without an internet connection. It is strong on offline content delivery, but its core purpose is serving openly licensed educational content rather than supporting the teacher's own day-to-day record of each student's learning. [t4-education](https://t4.education/?p=16748)[Kolibri - Learning Equality repository](https://github.com/learningequality/kolibri-docs/blob/77966707eee31a15ee19505668f122556347ff7d/docs/index.rst)
+Runs locally on low cost or legacy devices and lets learners and educators access content and track progress without an internet connection. It is strong on offline content delivery, but its core purpose is serving openly licensed educational content rather than supporting the teacher's own day-to-day record of each student's learning. [t4-education](https://t4.education/?p=16748)[Kolibri - Learning Equality repository](https://github.com/learningequality/kolibri-docs/blob/77966707eee31a15ee19505668f122556347ff7d/docs/index.rst)
 
 
 
@@ -27,11 +27,11 @@ Focuses on student portfolios and family engagement. It depends on connectivity 
 
 
 [Colombia Aprende](https://www.colombiaaprende.edu.co/)
-The national portal of educational resources and teacher-support content. It is a repository of materials rather than a tool for tracking individual student progress.
+The national portal of educational resources and teacher support content. It is a repository of materials rather than a tool for tracking individual student progress.
 
 What Makes Our Solution Different
 
-Most existing solutions solve only one part of the problem. Some deliver content offline, others manage assignments or communication, and others act as resource libraries. Few are designed around how rural teachers actually record and use information about their students' learning. Enad combines these capabilities in a single mobile experience built for teachers in under-resourced contexts.
+Most existing solutions solve only one part of the problem. Some deliver content offline, others manage assignments or communication, and others act as resource libraries. Few are designed around how rural teachers actually record and use information about their students' learning. Enad combines these capabilities in a single mobile experience built for teachers in under resourced contexts.
 
 Our app is differentiated by the following aspects:
 
@@ -39,11 +39,11 @@ Our app is differentiated by the following aspects:
 
 
 
-* It is designed around the reality of rural teachers (limited connectivity, shared or low-end devices, multi-grade classrooms, heavy administrative load), not around urban schools with institutional infrastructure.
+* It is designed around the reality of rural teachers (limited connectivity, shared or low end devices, multi grade classrooms, heavy administrative load), not around urban schools with institutional infrastructure.
 
 
 
-* It is offline-first teachers can register and consult student learning progress without a connection, and data syncs automatically when one is available
+* It is offline first teachers can register and consult student learning progress without a connection, and data syncs automatically when one is available
 
 
 
@@ -55,31 +55,31 @@ Our app is differentiated by the following aspects:
 
 Enhanced Value Proposition
 
-The value proposition is to offer teachers in rural and under-resourced schools a lightweight mobile companion that turns the fragmented, paper-based tracking of student learning into continuous, usable knowledge about each student’s progress.Unlike existing platforms that specialize in content delivery, classroom communication, or resource libraries, Enad unifies progress registration, offline operation, and actionable insight in a single teacher-centered tool.
+The value proposition is to offer teachers in rural and under resourced schools a lightweight mobile companion that turns the fragmented, paper based tracking of student learning into continuous, usable knowledge about each student’s progress.Unlike existing platforms that specialize in content delivery, classroom communication, or resource libraries, Enad unifies progress registration, offline operation, and actionable insight in a single teacher centered tool.
 
-This makes the solution especially valuable in rural contexts because it addresses not only access to content but also the visibility of learning teachers can identify who needs support and when, and act on it. By fitting the constraints of low-connectivity environments, the app contributes to reducing the educational gap between rural and urban students.
+This makes the solution especially valuable in rural contexts because it addresses not only access to content but also the visibility of learning teachers can identify who needs support and when, and act on it. By fitting the constraints of low connectivity environments, the app contributes to reducing the educational gap between rural and urban students.
 
 ### 2. Value Generated by Smart Features
 
-Smart features use data and learning models to move Enad from recording student progress to interpreting it. In rural schools, teachers often handle multi-grade classrooms with little time and no analytical support, so the value of these features lies in turning scarce teacher attention into better decisions.
+Smart features use data and learning models to move Enad from recording student progress to interpreting it. In rural schools, teachers often handle multi grade classrooms with little time and no analytical support, so the value of these features lies in turning scarce teacher attention into better decisions.
 
 
 
 
 
-Early-warning insights [e.g., trend detection on progress records]: The app detects students whose progress is stalling or declining before it becomes visible in a final grade. Value: teachers intervene earlier, which reduces dropout and learning gaps for the students who most need support.
+Early warning insights [e.g., trend detection on progress records]: The app detects students whose progress is stalling or declining before it becomes visible in a final grade. Value: teachers intervene earlier, which reduces dropout and learning gaps for the students who most need support.
 
 
 
-Personalized support suggestions (e.g. recommended activities per student or group): The app suggests reinforcement activities or multi-grade classroom groupings based on the progress recorded for each student. Value: It replaces the pedagogical support that Low-friction data entry [e.g., voice-to-text observations, quick-entry templates]: Teachers can register observations by speaking or with a few taps instead of writing long notes. Value: it reduces administrative load, which is the main reason tracking data ends up incomplete or stays on paper.
+Personalized support suggestions (e.g. recommended activities per student or group): The app suggests reinforcement activities or multi grade classroom groupings based on the progress recorded for each student. Value: It replaces the pedagogical support that Low friction data entry [e.g., voiceto text observations, quick entry templates]: Teachers can register observations by speaking or with a few taps instead of writing long notes. Value: it reduces administrative load, which is the main reason tracking data ends up incomplete or stays on paper.
 
 
 
-Automatic summaries and reports [e.g., per-student and per-class progress summaries]: The app turns raw records into readable summaries for teachers, families, or school administrators. Value: it saves reporting time and makes learning progress visible to people who can act on it.
+Automatic summaries and reports [e.g., per student and per class progress summaries]: The app turns raw records into readable summaries for teachers, families, or school administrators. Value: it saves reporting time and makes learning progress visible to people who can act on it.
 
 ### 3. Value Generated by CAS Features
 
-CAS features let Enad adapt to the situation in which the teacher is actually working. In rural settings that situation is defined by unreliable connectivity, low-end devices, and irregular schedules, so context awareness is what makes the app usable rather than a nice extra.
+CAS features let Enad adapt to the situation in which the teacher is actually working. In rural settings that situation is defined by unreliable connectivity, low end devices, and irregular schedules, so context awareness is what makes the app usable rather than a nice extra.
 
 
 
