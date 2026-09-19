@@ -167,4 +167,6 @@ Smart features generate the insight, and CAS features make sure that insight is 
 
 [GitHub Link](https://github.com/ISIS3510-202620-Team14/front_end_kotlin.git)
 
+[Release Kotlin](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/releases/tag/v1.0.0)
+
 **Screens video:**
