@@ -160,6 +160,7 @@ Smart features generate the insight, and CAS features make sure that insight is 
 ## Flutter Repo – Screens
 
 [GitHub Link](https://github.com/ISIS3510-202620-Team14/front_end_flutter.git)
+
 [Release Kotlin](https://github.com/ISIS3510-202620-Team14/front_end_flutter/releases/tag/v1.0.0)
 
 **Screens video:**
