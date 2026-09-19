@@ -7,7 +7,7 @@ To refine our value proposition, we reviewed existing educational and classroom 
 Relevant Existing Solutions
 
 [Kolibri (Learning Equality)](https://learningequality.org/kolibri/)
-Runs locally on low cost or legacy devices and lets learners and educators access content and track progress without an internet connection. It is strong on offline content delivery, but its core purpose is serving openly licensed educational content rather than supporting the teacher's own day-to-day record of each student's learning. [t4-education](https://t4.education/?p=16748)[Kolibri - Learning Equality repository](https://github.com/learningequality/kolibri-docs/blob/77966707eee31a15ee19505668f122556347ff7d/docs/index.rst)
+Runs locally on low cost or legacy devices and lets learners and educators access content and track progress without an internet connection. It is strong on offline content delivery, but its core purpose is serving openly licensed educational content rather than supporting the teacher's own day to day record of each student's learning. [t4-education](https://t4.education/?p=16748)[Kolibri - Learning Equality repository](https://github.com/learningequality/kolibri-docs/blob/77966707eee31a15ee19505668f122556347ff7d/docs/index.rst)
 
 
 
@@ -89,7 +89,7 @@ Connectivity awareness [network status detection]: The app detects whether a con
 
 
 
-Device and battery awareness [battery and storage state]: The app reduces background activity and sync frequency on low battery, and manages local storage carefully on low-end devices. Value: It’s still stable on the shared or older phones you find in these settings
+Device and battery awareness [battery and storage state]: The app reduces background activity and sync frequency on low battery, and manages local storage carefully on low end devices. Value: It’s still stable on the shared or older phones you find in these settings
 
 
 
