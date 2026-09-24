@@ -82,7 +82,14 @@ Better visualization: [Analytics Pipeline Diagram]()
 
 ## **5. Implementation**
 ### **BQs Implementation**
-* B
+####Business Question Implementation in the backend: 
+  * [BQ Sebastian Rodriguez]()
+  * [BQ Santiago Quiroz]()
+  * [BQ Samuel Charry]()
+  * [BQ Isabela Mantilla]()
+  * [BQ Juan Triviño]()
+  * [BQ Mateo Cante]()
+
 ### **Analytics pipeline Implementation**
 ### **Proposed Architecture Implementation**
 ### **Features and functionalities Implementation**
