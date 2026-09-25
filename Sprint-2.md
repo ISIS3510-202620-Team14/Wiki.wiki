@@ -24,12 +24,12 @@
 ## **1. Business Questions**
 | Business Question # | Business Question | Type | Rationale | Contributor |
 | --- | --- | --- | --- | --- |
-| BQ # | | Type 1 | | Sebastian Rodriguez |
-| BQ # | | Type 2 | | Samuel Charry |
-| BQ # | | Type 2 | | Santiago Quiroz |
-| BQ # | | Type 3 | |  |
-| BQ # | | Type 4 | | Isabela Mantilla |
-| BQ # | | Type 5 | |  |
+| BQ #2 | How many grouping sessions are created by teachers each week?| Type 1 | | Sebastian Rodriguez |
+| BQ #4| What percentage use the activity librarys vs create their own? | Type 2 | | Samuel Charry |
+| BQ #6 | How many teachers open the app more than once a week? | Type 2 | | Santiago Quiroz |
+| BQ #9 | How long does it take to clasify 25 students? | Type 3 | | Mateo Cante |
+| BQ #11 | What is most used activity for kids? | Type 4 | | Isabela Mantilla |
+| BQ #14 | Base on a teacher's subject and class size. Which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | | Juan Triviño |
 
 ## **2. Analytics Pipeline**
 ### **Analytics Pipeline Diagram**
