@@ -211,10 +211,10 @@ Better visualization: [Domain Model](https://drive.google.com/file/d/1j3whZOFTTd
 
 #### Architectural Patterns Diagram
 
-![Architectural Patterns Diagram](images/architectural-patterns.png)
+<img width="680" height="440" alt="ENAd-Movil-diagrams-VF-Pattern Diagram - Kotlin" src="https://github.com/user-attachments/assets/f4118049-79e9-4a0a-9dcb-982dc3b4fd25" />
+Better visualization: [Component Interaction Diagram](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
-[<img width="900" height="873" alt="repository_pattern_class_diagram_aperturas" src="https://github.com/user-attachments/assets/9fe3f2b0-21ad-4572-a7f5-d1df9010bc60" />](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
-ral Patterns Diagram]()
+
 
 **Rationale:** _TODO: describe the architectural patterns and styles the team drew (for example MVVM as the client structure, offline-first with an outbox, and a serverless client-server backend) and why they fit the connectivity of rural schools._
 
