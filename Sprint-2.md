@@ -225,30 +225,29 @@ Better visualization: [Component Interaction Diagram]()
 
 _TODO: add the Flutter component diagram and its rationale._
 
-### 3.4 Design patterns and architectural tactics
+> [!NOTE]
+> **Scope:** the patterns and tactics documented in this section are implemented in the **Kotlin client** and in the shared backend. Only *MVVM* and *Offline-first with outbox* are also present in the Flutter client, and the table below shows the Flutter equivalent of each one. The diagrams use the app opens feature (BQ #6) as the example, and the class names are those of the Kotlin code.
 
-![Design patterns and architectural tactics](images/patterns-and-tactics.png)
+![Design patterns and architectural tactics (Kotlin client)](images/patterns-and-tactics.png)
 
 Better visualization: [Design patterns and architectural tactics Diagram]()
 
-**Rationale:** _TODO: summarize why these patterns and tactics were chosen and how each one supports the quality attributes of the app (availability under poor connectivity, security of student data, maintainability)._
+**Rationale:** the target schools have intermittent connectivity, so *Offline-first with outbox* and *Local cache and retries* guarantee that no record is lost when the network drops. *MVVM*, *Repository* and *DAO* separate screens, business logic and storage, so each layer can change or be tested on its own. The *Singleton* database avoids opening several Room instances, and the *Observer* (Flow / StateFlow) keeps the screens in sync with the local data without manual refreshes. On the backend, *Authenticate and authorize actors* protects student data by verifying the Firebase ID token and the role before any read or write. *Asynchronous I/O* keeps the UI responsive on low-end devices, and *Schema migrations* preserve teachers' data when the database changes between versions. The Flutter client shares the architectural patterns (MVVM and offline-first) but does not use the Kotlin-specific design patterns, which depend on Room, Kotlin Flow and WorkManager.
 
-| Name | Kind | Platform | Where it appears | Responsible |
-| --- | --- | --- | --- | --- |
-| MVVM | Architectural pattern | Kotlin, Flutter | View → ViewModel (UI state) → repositories / model | Sebastian Rodriguez |
-| Offline-first with outbox | Architectural pattern | Kotlin, Flutter | Local database first, sync worker uploads pending rows | Santiago Quiroz |
-| Repository | Design pattern | Kotlin | One repository per area of data (attendance, groupings, app opens, …) | Samuel Charry |
-| Singleton | Design pattern | Kotlin | Single instance of the Room database | Mateo Cante |
-| Observer | Design pattern | Kotlin | Flow / StateFlow observed by the screens; ChangeNotifier in Flutter | Isabela Mantilla |
-| DAO (Data Access Object) | Design pattern | Kotlin | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | Juan Triviño |
-| Local cache and retries | Availability tactic | Kotlin | Local database as buffer; sync worker retries failed uploads | Santiago Quiroz |
-| Authenticate and authorize actors | Security tactic | Backend | Firebase ID token verified by Cloud Functions; role checks for admin endpoints | Sebastian Rodriguez |
-| Asynchronous I/O | Performance tactic | Kotlin | Database and network work off the main thread | Mateo Cante |
-| Schema migrations | Maintainability tactic | Kotlin | Room migrations keep existing data when the schema changes | Samuel Charry |
+| Name | Kind | Platform | Where it appears | Flutter equivalent | Responsible |
+| --- | --- | --- | --- | --- | --- |
+| MVVM | Architectural pattern | Kotlin, Flutter | View → ViewModel (UI state) → repositories / model | Same structure: widgets → ViewModel with `ChangeNotifier` | Sebastian Rodriguez |
+| Offline-first with outbox | Architectural pattern | Kotlin, Flutter | Local database first, sync worker uploads pending rows | sqflite outbox + `workmanager` | Santiago Quiroz |
+| Repository | Design pattern | Kotlin | One repository per area of data (attendance, groupings, app opens, …) | Not applied in Flutter | Samuel Charry |
+| Singleton | Design pattern | Kotlin | Single instance of the Room database | Not applied in Flutter | Mateo Cante |
+| Observer | Design pattern | Kotlin | `Flow` / `StateFlow` observed by the screens | `ChangeNotifier` (same idea, different API) | Isabela Mantilla |
+| DAO (Data Access Object) | Design pattern | Kotlin | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | Not applied in Flutter (sqflite has no DAO layer) | Juan Triviño |
+| Local cache and retries | Availability tactic | Kotlin | Local database as buffer; sync worker retries failed uploads | `workmanager` retries | Santiago Quiroz |
+| Authenticate and authorize actors | Security tactic | Backend (both clients) | Firebase ID token verified by Cloud Functions; role checks for admin endpoints | Same backend | Sebastian Rodriguez |
+| Asynchronous I/O | Performance tactic | Kotlin | Database and network work off the main thread | Dart `async` / `await` | Mateo Cante |
+| Schema migrations | Maintainability tactic | Kotlin | Room migrations keep existing data when the schema changes | sqflite `onUpgrade` | Samuel Charry |
 
-
-_TODO: keep only the patterns and tactics the team really implemented, and assign each one to a member._
-
+#### MVVM — Sebastian Rodriguez
 
 The screen only observes a UI state exposed by its ViewModel, and the ViewModel asks the repository for data, so the UI never touches storage or the network.
 
@@ -314,7 +313,7 @@ AppOpensApi ..> AppOpenDao : 4. mark SYNCED
 AppOpenDao --> AppOpenEntity
 ```
 
-#### Repository — Samuel Charry
+#### Repository (Kotlin client) — Samuel Charry
 
 The ViewModel depends on a repository interface. The implementation decides whether the data comes from the local database or from the remote API.
 
@@ -343,7 +342,7 @@ AppOpenRepositoryImpl --> AppOpenDao
 AppOpenRepositoryImpl --> AppOpensApi
 ```
 
-#### Singleton — Mateo Cante
+#### Singleton (Kotlin client) — Mateo Cante
 
 A single Room database instance is shared by all repositories, which avoids several open connections to the same file.
 
@@ -368,9 +367,9 @@ AppOpenRepositoryImpl ..> AppDatabase : getInstance()
 AttendanceRepositoryImpl ..> AppDatabase : getInstance()
 ```
 
-#### Observer — Isabela Mantilla
+#### Observer (Kotlin client) — Isabela Mantilla
 
-The DAO emits a new value every time the table changes, the ViewModel republishes it as UI state, and the screen recomposes without any manual refresh.
+The DAO emits a new value every time the table changes, the ViewModel republishes it as UI state, and the screen recomposes without any manual refresh. In Flutter the same idea is implemented with `ChangeNotifier`.
 
 ```mermaid
 classDiagram
@@ -391,7 +390,7 @@ AppOpenDao ..> TodayViewModel : emits on every change
 TodayViewModel ..> TodayScreen : emits new UI state, recomposes
 ```
 
-#### DAO — Juan Triviño
+#### DAO (Kotlin client) — Juan Triviño
 
 Each DAO is an interface with annotated methods. Room generates the SQL code, so the repositories call plain methods and never write queries.
 
@@ -423,9 +422,9 @@ AppDatabase --> AppOpenDao : provides
 
 #### Architectural tactics
 
-**Local cache and retries (availability).** The local database buffers every write, and the sync worker retries failed uploads until the backend confirms them.
+**Local cache and retries (availability, Kotlin client).** The local database buffers every write, and the sync worker retries failed uploads until the backend confirms them.
 
-**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore.
+**Authenticate and authorize actors (security, backend).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It applies to both clients because they share the backend.
 
 ```mermaid
 classDiagram
@@ -453,9 +452,9 @@ RequireAdmin --> Handler : admin role (admin endpoints)
 Handler --> Firestore
 ```
 
-**Asynchronous I/O (performance).** Database and network calls run in coroutines on the IO dispatcher, so the main thread only draws the UI.
+**Asynchronous I/O (performance, Kotlin client).** Database and network calls run in coroutines on the IO dispatcher, so the main thread only draws the UI.
 
-**Schema migrations (maintainability).** Each schema change ships with a Room `Migration`, so existing teacher data survives app updates.
+**Schema migrations (maintainability, Kotlin client).** Each schema change ships with a Room `Migration`, so existing teacher data survives app updates.
 
 ```mermaid
 classDiagram
@@ -478,6 +477,18 @@ SchemaV1 --> Migration_1_2 : existing data
 Migration_1_2 --> SchemaV2 : data preserved
 AppDatabase ..> Migration_1_2 : addMigrations()
 ```
+
+_TODO: keep only the patterns and tactics the team really implemented, and assign each one to a member._
+
+
+The screen only observes a UI state exposed by its ViewModel, and the ViewModel asks the repository for data, so the UI never touches storage or the network.
+
+#### Architectural tactics
+
+**Local cache and retries (availability).** The local database buffers every write, and the sync worker retries failed uploads until the backend confirms them.
+
+**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore.
+
 
 [↑ Back to top](#table-of-contents)
 
