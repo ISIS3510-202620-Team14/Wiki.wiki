@@ -220,6 +220,7 @@ Better visualization: [Architectural Patterns Diagram]()
 #### Component Interaction Diagram
 
 ![Component Interaction Diagram (Kotlin)](images/component-diagram-kotlin.png)
+<img width="900" height="873" alt="repository_pattern_class_diagram_aperturas" src="https://github.com/user-attachments/assets/20b3daac-be68-45b3-9da9-19498cb5d4f3" />
 
 Better visualization: [Component Interaction Diagram]()
 
