@@ -127,7 +127,7 @@ The pipeline follows the offline-first design of the app: data is written on the
 
 ### Analytics Pipeline Diagram
 
-![Analytics Pipeline Diagram](images/analytics-pipeline.png)
+![Analytics Pipeline Diagram](#todoimagen.png)
 
 Better visualization: [Analytics Pipeline Diagram]()
 
