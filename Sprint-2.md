@@ -682,9 +682,9 @@ Handler --> Firestore
 * **Sprint 2**:
 
 ### Santiago Quiroz
-* **MS6**:
-* **MS7**:
-* **Sprint 2**:
+* **MS6**: High fidelity prototype (Login screen), Value Proposition of the SolutioN
+* **MS7**: Enhanced Value Proposition - Screen "Hoy" Teacher Menu - Screen reports foundations - Screen Login - Kotlin Video
+* **Sprint 2**: Develop (scan feature, BQ #6 Type 2 refine and implement: weekly app opens card in the "Hoy" screen with local storage and sync, `appOpens` function and other functions in Firebase, Auth feature connection with Kotlin repo), architectural patterns diagram (Kotlin), Repository design pattern diagram, wiki development.
 
 ### Mateo Cante
 * **MS6**:
