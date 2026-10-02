@@ -307,9 +307,6 @@ Better visualization: [Component Interaction Diagram - Kotlin](https://drive.goo
 
 #### 3.3.2 Flutter client
 
-##### Architectural Patterns Diagram - Flutter
-
-_TODO: add the diagram._
 
 **Rationale:** _TODO: describe the architectural patterns of the Flutter client and why they fit the connectivity of rural schools._
 
