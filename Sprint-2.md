@@ -828,7 +828,9 @@ Handler --> Firestore
 * **Features Santiago Quiroz**
   * [Feature 1 — Santiago Quiroz]()
   * [Feature 2 — Santiago Quiroz]()
-Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Sprint-2#bq-4-type-2--samuel-charry).
+* **Features Samuel Charry**
+  * [Authentication](Samuel-Charry-Patterns) 
+  * [Activity Planning and Usage](Sprint-2#bq-4-type-2--samuel-charry).
 * **Features Isabela Mantilla**
   * [Feature 1 — Isabela Mantilla]()
   * [Feature 2 — Isabela Mantilla]()
