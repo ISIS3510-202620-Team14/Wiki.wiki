@@ -55,7 +55,7 @@ Every member implemented at least one business question (BQ), and all of them co
 | BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Shows each teacher how many times they opened the app this week and reminds them to come back while they are below two opens, turning a habit metric into feedback they see in daily use. | Today tab of the teacher home screen (weekly usage card) | Santiago Quiroz |
 | BQ #9 | How long does it take to classify 25 students? | Type 3 | It shows us the time that each teacher spends on average classifying students within an institution, and so we can see if the classification helps the process or slows it down, rather than replacing or improving it. | In the "Home" view of the app, the teacher will first see different cards, which are the student classification module. In each card, it shows a complete list of the institution's students and the process of classifying them. | Mateo Cante |
 | BQ #11 | What is the most-used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
-| BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | _TODO_ | _TODO_ | Juan Triviño |
+| BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | Tracks which grouping method teachers actually choose given their subject and class size, so the app can pre-select the most likely option and reduce friction in the group creation flow. | Group creation dialog in the Groups tab: the method selector shows a "Recomendado" badge on the predicted option with a confidence percentage. | Juan Triviño |
 
 ### **1.2 Question types**
 
@@ -65,7 +65,7 @@ Short working summary of the types used in this wiki (replace with the course de
 * **Type 2:** direct user experience improvement. The answer is presented to the user inside the app, and the question can be asked for a single user in their own context.
 * **Type 3:** product decisions about features (keep, improve, simplify or remove).
 * **Type 4:** insights aimed at third parties.
-* **Type 5:** _TODO: copy the course definition._
+ * **Type 5:** smart feature driven by collected data. The app uses historical records to make a prediction or recommendation that changes its own behavior for the user, adapting the interface automatically instead of just displaying a metric.
 
 ### **1.3 Detail of Each BQ**
 
@@ -132,9 +132,14 @@ The implementation is in [ActivityCreator](https://github.com/ISIS3510-202620-Te
 
 **Question:** Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption?
 
-**Why this is a Type 5 question:** _TODO_
+**Why this is a Type 5 question:**
 
-**Expected usage of the answer:** _TODO_
+- The answer is not a number displayed to the user or a metric for the team: it is a prediction that changes the app's default behavior.
+- Every time a teacher creates a group, the app records the chosen method, subject and class size in Firestore (`groupingEvents`). When the next teacher opens the group creation dialog, the service fetches those historical events, filters by the same subject and a similar class size, computes the automatic-vs-manual ratio, and pre-selects the majority method.
+- The recommendation appears as a "Recomendado · 75 %" badge in the `GroupingMethodSelector` widget, so the interface adapts to real usage patterns instead of always defaulting to the same option.
+- The teacher can still override the pre-selection; the choice is recorded and feeds future recommendations.
+
+**Expected usage of the answer:** When a teacher opens the group creation dialog, `GroupingAnalyticsService.recommend()` is called with the current subject and class size. If there are at least three similar past events, the widget pre-selects the recommended method and shows the confidence badge. Over time, as more events accumulate, the recommendation becomes more accurate. This reduces the number of taps for teachers who follow the majority pattern and increases adoption of the grouping feature.
 
 [↑ Back to top](#table-of-contents)
 
@@ -194,6 +199,20 @@ When the teacher plans an activity, `ActivityCreator` records an `activity_selec
 `ActivitiesViewModel` asks Firestore for both counts for the signed-in teacher. It divides each count by the total and shows the rounded percentages in the Activities view. When the total is zero, both percentages are zero.
 
 This Flutter path needs a connection to write and read Firestore events. It does not use a local outbox.
+
+#### BQ #14 pipeline — Juan Triviño
+
+When a teacher creates a group in the Groups tab, `GruposViewModel.createGroupOnBackend()` calls `analyticsService.trackGroupingEvent()` with the subject, class size and chosen method. The service saves the event in a local in-memory list and sends a `POST /analytics/grouping-events` to the backend (fire-and-forget: if the request fails, the event stays in the local list).
+
+The Cloud Function validates the Bearer token through the `autenticar` middleware, checks that subject, classSize and method are valid, and writes the event to the Firestore collection `groupingEvents`.
+
+When the next teacher opens the group creation dialog, `CreateGroupDialog` calls `GroupingAnalyticsService.recommend()` with the current subject and class size. The service fetches up to 200 remote events with `GET /analytics/grouping-events?subject=X`, merges them with the local list, filters by class-size tolerance, computes the automatic-vs-manual ratio, and returns the majority method with its confidence.
+
+The `GroupingMethodSelector` widget pre-selects the recommended method and shows a green "Recomendado · 75 %" badge when at least three similar events exist. If there are fewer, no badge is shown and the default is automatic.
+
+This Flutter path keeps events in memory and in Firestore. It does not use a local database or background sync.
+
+
 
 [↑ Back to top](#table-of-contents)
 
@@ -701,10 +720,16 @@ Factory Method keeps activity creation separate from the shared planning and ana
 | Factory Method | Design pattern | `ActivityCreator` creates library or custom activities through one planning flow | Samuel Charry |
 | Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
 | Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
+| Strategy | Design pattern | `GroupingAnalyticsService.recommend()` selects between automatic and manual grouping based on historical event data, with configurable class-size tolerance thresholds | Juan Triviño |
+| Service Layer | Design pattern | `GroupingAnalyticsService` and `GroupService` encapsulate all HTTP calls to Cloud Functions; ViewModels never do network I/O directly | Juan Triviño |
+| Singleton | Design pattern | `AuthTokenStore` uses Dart's factory-constructor singleton to hold the session token and uid, shared by all services | Juan Triviño |
 
 #### 3.4.3 Shared backend (both clients)
 
-**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints. Responsible: _TODO_.
+**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints. 
+
+Responsible: Flutter team and backend team (middleware implemented in `functions/estudiantes/auth.js`, used by all modules including `analitica/index.js`).
+
 
 ```mermaid
 classDiagram
@@ -733,6 +758,12 @@ Handler --> Firestore
 ```
 
 [↑ Back to top](#table-of-contents)
+
+
+| Name | Kind | Where it appears | Responsible |
+| --- | --- | --- | --- |
+| Middleware / Chain of Responsibility | Design pattern | Each Express module chains `autenticar` → route handlers → `manejarErrores`; the analytics module (`analitica/index.js`) follows the same pattern | Juan Triviño (analytics module), Santiago Quiroz (auth middleware) |
+| Module Pattern | Design pattern | Each domain is an independent Express app exported from its own folder and registered as a separate Cloud Function in `functions/index.js` | Juan Triviño (analytics module), all backend contributors |
 
 ---
 
@@ -828,9 +859,7 @@ Handler --> Firestore
 * **Features Santiago Quiroz**
   * [Feature 1 — Santiago Quiroz]()
   * [Feature 2 — Santiago Quiroz]()
-* **Features Samuel Charry**
-  * [Authentication](Samuel-Charry-Patterns) 
-  * [Activity Planning and Usage](Sprint-2#bq-4-type-2--samuel-charry).
+Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Sprint-2#bq-4-type-2--samuel-charry).
 * **Features Isabela Mantilla**
   * [Feature 1 — Isabela Mantilla]()
   * [Feature 2 — Isabela Mantilla]()
@@ -883,7 +912,8 @@ Handler --> Firestore
 ### Juan Triviño
 * **MS6**:
 * **MS7**:
-* **Sprint 2**:
+* **Sprint 2**: BQ #14 Type 5 (smart grouping recommendation). Backend: analytics Cloud Function (`analitica/index.js`) with POST and GET `/grouping-events` endpoints storing events in Firestore. Flutter: `GroupingAnalyticsService` (event tracking and recommendation algorithm), `GroupingMethodSelector` widget with recommendation badge, `CreateGroupDialog` integration, `GroupService` and `AuthTokenStore` (singleton) services. Design patterns: Strategy, Service Layer, Singleton (Flutter), Middleware and Module Pattern (backend). Wiki: BQ #14 detail, analytics pipeline entry, design patterns documentation.
+
 
 ### Samuel Charry
 * **MS6**: The [high-fidelity prototype](https://samuelcharry.github.io/Enad-movil-final/) is linked in the MS6 page.
