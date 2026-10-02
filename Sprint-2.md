@@ -83,11 +83,13 @@ Short working summary of the types used in this wiki (replace with the course de
 
 Question: What percentage of teachers use the activity library versus creating their own activities?
 
-This is a Type 2 question because the answer appears in the teacher's Activities view. The teacher can see whether they plan more activities from the library or create more of their own.
+This is a Type 2 question because the answer appears in the teacher's Activities view. The teacher can see which source they use more often.
 
-The answer helps the teacher choose their next activity. It can also show the team whether the library is useful.
+The answer helps the teacher choose the next activity. It can also show the team whether the library is useful.
 
-The current view counts planned activities for the signed-in teacher. It does not calculate the percentage of teachers across the app. [BQ #4 implementation and pipeline](Samuel-Charry-BQ4) explain this scope.
+The current view counts planned activities for the signed-in teacher. It does not calculate the percentage of teachers across the app. The period is the full event history available to the app.
+
+The implementation is in [ActivityCreator](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/factories/activity_creator.dart), [AnalyticsService](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/analytics_service.dart), [ActivitiesViewModel](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/activities_viewmodel.dart), and [ActivitiesView](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/activities_view.dart).
 
 ---
 
@@ -184,6 +186,14 @@ Type 2 answers are shown inside the app, as cards in the screen where the teache
 | BQ #9 | How long does it take to clasify 25 students? | Type 3 | _TODO_ | _TODO_ | Mateo Cante |
 | BQ #11 | What is most used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
 | BQ #14 | Base on a teacher's subject and class size. Which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | _TODO_ | _TODO_ | Juan Triviño |
+
+#### BQ #4 pipeline — Samuel Charry
+
+When the teacher plans an activity, `ActivityCreator` records an `activity_selected` event. Its `source` is `library` or `custom`. `AnalyticsService` saves the event in Firestore with the teacher ID and also sends it to Firebase Analytics.
+
+`ActivitiesViewModel` asks Firestore for both counts for the signed-in teacher. It divides each count by the total and shows the rounded percentages in the Activities view. When the total is zero, both percentages are zero.
+
+This Flutter path needs a connection to write and read Firestore events. It does not use a local outbox.
 
 [↑ Back to top](#table-of-contents)
 
@@ -774,7 +784,7 @@ Handler --> Firestore
 
 * [BQ #2 · Type 1 — Sebastian Rodriguez]()
 * [BQ #6 · Type 2 — Santiago Quiroz]()
-* [BQ #4 · Type 2 — Samuel Charry](Samuel-Charry-BQ4)
+* [BQ #4 · Type 2 — Samuel Charry](Sprint-2#bq-4-type-2--samuel-charry)
 * [BQ #11 · Type 4 — Isabela Mantilla]()
 * [BQ #14 · Type 5 — Juan Triviño]()
 * [BQ #9 · Type 3 — Mateo Cante]()
@@ -783,7 +793,7 @@ Handler --> Firestore
 
 * [Analytics pipeline · BQ #2 · Type 1 — Sebastian Rodriguez]()
 * [Analytics pipeline · BQ #6 · Type 2 — Santiago Quiroz]()
-* [Analytics pipeline · BQ #4 · Type 2 — Samuel Charry](Samuel-Charry-BQ4)
+* [Analytics pipeline · BQ #4 · Type 2 — Samuel Charry](Sprint-2#bq-4-pipeline--samuel-charry)
 * [Analytics pipeline · BQ #11 · Type 4 — Isabela Mantilla]()
 * [Analytics pipeline · BQ #14 · Type 5 — Juan Triviño]()
 * [Analytics pipeline · BQ #9 · Type 3 — Mateo Cante]()
@@ -818,7 +828,7 @@ Handler --> Firestore
 * **Features Santiago Quiroz**
   * [Feature 1 — Santiago Quiroz]()
   * [Feature 2 — Santiago Quiroz]()
-Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Samuel-Charry-BQ4).
+Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Sprint-2#bq-4-type-2--samuel-charry).
 * **Features Isabela Mantilla**
   * [Feature 1 — Isabela Mantilla]()
   * [Feature 2 — Isabela Mantilla]()
