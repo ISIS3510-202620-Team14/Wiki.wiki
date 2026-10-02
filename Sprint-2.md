@@ -33,7 +33,7 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
 * ### [7. Milestones](#7-milestones)
 * ### [8. Contributions](#8-contributions)
 
-## Micro Sprints
+## **Micro Sprints**
 
 | Micro Sprint | Page | Dates |
 | --- | --- | --- |
@@ -42,22 +42,22 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
 
 ---
 
-## 1. Business Questions
+## **1. Business Questions**
 
 Every member implemented at least one business question (BQ), and all of them come from the list submitted in the Sprint 1 deliverable. Each BQ states its type, who implemented it, a short rationale and the view of the app where its answer can be seen.
 
-### 1.1 Summary table
+### **1.1 Summary table**
 
 | BQ # | Business Question | Type | Rationale | View where it is implemented | Contributor |
 | --- | --- | --- | --- | --- | --- |
 | BQ #2 | How many grouping sessions are created by teachers each week? | Type 1 | _TODO_ | _TODO_ | Sebastian Rodriguez |
-| BQ #4 | What percentage use the activity librarys vs create their own? | Type 2 | _TODO_ | _TODO_ | Samuel Charry |
-| BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Shows each teacher how many times they opened the app this week and reminds them to come back while they are below two opens, so a habit metric becomes feedback they see in daily use. | Today tab of the teacher home screen (weekly usage card) | Santiago Quiroz |
-| BQ #9 | How long does it take to clasify 25 students? | Type 3 | _TODO_ | _TODO_ | Mateo Cante |
-| BQ #11 | What is most used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
-| BQ #14 | Base on a teacher's subject and class size. Which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | _TODO_ | _TODO_ | Juan Triviño |
+| BQ #4 | What percentage of teachers use the activity library versus creating their own activities? | Type 2 | _TODO_ | _TODO_ | Samuel Charry |
+| BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Shows each teacher how many times they opened the app this week and reminds them to come back while they are below two opens, turning a habit metric into feedback they see in daily use. | Today tab of the teacher home screen (weekly usage card) | Santiago Quiroz |
+| BQ #9 | How long does it take to classify 25 students? | Type 3 | _TODO_ | _TODO_ | Mateo Cante |
+| BQ #11 | What is the most-used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
+| BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | _TODO_ | _TODO_ | Juan Triviño |
 
-### 1.2 Question types
+### **1.2 Question types**
 
 Short working summary of the types used in this wiki (replace with the course definitions if they differ):
 
@@ -67,9 +67,9 @@ Short working summary of the types used in this wiki (replace with the course de
 * **Type 4:** insights aimed at third parties.
 * **Type 5:** _TODO: copy the course definition._
 
-### 1.3 Detail of each BQ
+### **1.3 Detail of Each BQ**
 
-#### BQ #2 (Type 1) — Sebastian Rodriguez
+#### **BQ #2 (Type 1) — Sebastian Rodriguez**
 
 **Question:** How many grouping sessions are created by teachers each week?
 
@@ -77,46 +77,56 @@ Short working summary of the types used in this wiki (replace with the course de
 
 **Expected usage of the answer:** _TODO_
 
-#### BQ #4 (Type 2) — Samuel Charry
+---
 
-**Question:** What percentage use the activity librarys vs create their own?
+#### **BQ #4 (Type 2) — Samuel Charry**
+
+**Question:** What percentage of teachers use the activity library versus creating their own activities?
 
 **Why this is a Type 2 question:** _TODO_
 
 **Expected usage of the answer:** _TODO_
 
-#### BQ #6 (Type 2) — Santiago Quiroz
+---
+
+#### **BQ #6 (Type 2) — Santiago Quiroz**
 
 **Question:** How many times has the teacher opened the app this week?
 
 **Why this is a Type 2 question:**
 
-* It focuses on one teacher and their own use of the app.
-* The answer is shown to that teacher inside the app, in the weekly usage card of the Today tab, and not only to the team.
-* It relies on measurable internal data: the app opens recorded since Monday of the current week, ignoring opens that happen less than five minutes after the previous one.
-* The count is read from the local database, so it is available even without connectivity.
+- It focuses on one teacher and their own use of the app.
+- The answer is shown to that teacher inside the app, in the weekly usage card of the Today tab, and not only to the team.
+- It relies on measurable internal data: the app opens recorded since Monday of the current week, ignoring opens that happen less than five minutes after the previous one.
+- The count is read from the local database, so it is available even without connectivity.
 
-**Expected usage of the answer:** the teacher sees how close they are to the weekly goal of two opens. While they are below it, the app reminds them to come back and keep their students' progress up to date. The team-level count (how many teachers opened the app more than once in a week) is available as an admin report and complements this question, but it is not the question itself.
+**Expected usage of the answer:** The teacher sees how close they are to the weekly goal of two opens. While they are below it, the app reminds them to come back and keep their students' progress up to date. The team-level count (how many teachers opened the app more than once in a week) is available as an admin report and complements this question, but it is not the question itself.
 
-#### BQ #9 (Type 3) — Mateo Cante
+---
 
-**Question:** How long does it take to clasify 25 students?
+#### **BQ #9 (Type 3) — Mateo Cante**
+
+**Question:** How long does it take to classify 25 students?
 
 **Why this is a Type 3 question:** _TODO_
 
 **Expected usage of the answer:** _TODO_
 
-#### BQ #11 (Type 4) — Isabela Mantilla
+---
 
-**Question:** What is most used activity for kids?
+#### **BQ #11 (Type 4) — Isabela Mantilla**
+
+**Question:** What is the most-used activity for kids?
 
 **Why this is a Type 4 question:** _TODO_
 
 **Expected usage of the answer:** _TODO_
 
-#### BQ #14 (Type 5) — Juan Triviño
+---
 
-**Question:** Base on a teacher's subject and class size. Which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption?
+#### **BQ #14 (Type 5) — Juan Triviño**
+
+**Question:** Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption?
 
 **Why this is a Type 5 question:** _TODO_
 
