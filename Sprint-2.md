@@ -668,8 +668,8 @@ Handler --> Firestore
 
 ### Isabela Mantilla
 * **MS6**: Navigation Patterns and Wiki organization
-* **MS7**:
-* **Sprint 2**:
+* **MS7**: Sub-group Flutter Subjects Screens and Prototype video edition
+* **Sprint 2**: BQ #11, Overall Architecture Diagram, Analytics pipeline Dashboard/Hoy, Implementation Subjects features front and back, Implementation special feature type 2 BQs and editing ethics video.
 
 ### Juan Triviño
 * **MS6**:
