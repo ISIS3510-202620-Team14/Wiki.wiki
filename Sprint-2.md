@@ -338,6 +338,9 @@ Better visualization: [Component Interaction Diagram - Kotlin](https://drive.goo
 
 The Flutter client uses an MVVM-style separation: widgets display the interface, `ChangeNotifier` ViewModels hold screen state and handle user actions, and services or factories handle authentication, analytics, activity creation and on-device scanning. The authentication flow calls the shared `register` and `login` Cloud Functions and opens a Firebase Auth session. Activity planning records events in Firestore and Firebase Analytics. The scanner uses the phone camera and on-device ML Kit OCR.
 
+<img width="335" height="40" alt="image" src="https://github.com/user-attachments/assets/77f492ef-af62-4161-a460-46f2d38eec17" />
+
+
 Separating screen state from service calls keeps the interface simple. The scanner can read a photographed list on the phone without a network connection. Authentication and analytics need a connection. The Flutter client does not yet have a local database or a background sync process.
 
 | Architectural pattern | Where it appears | Responsible |
@@ -677,6 +680,9 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 [Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
 The linked Factory Method diagram documents Samuel Charry's implemented design pattern. Other Flutter patterns should be added with their own code-backed diagrams by the responsible members.
+
+<img width="260" height="84" alt="image" src="https://github.com/user-attachments/assets/0e6456be-ca94-4d6a-8e5d-388a4cc3d015" />
+
 
 Factory Method keeps activity creation separate from the shared planning and analytics flow. `ChangeNotifier` updates the screen when ViewModel state changes. Service calls use `async` and `await` so the interface stays responsive. Local caching and background retries are not implemented in this Flutter client.
 
