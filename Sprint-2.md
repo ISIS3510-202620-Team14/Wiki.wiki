@@ -237,8 +237,8 @@ Better visualization: [Architectural Patterns Diagram - Kotlin](https://drive.go
 
 | Architectural pattern | Where it appears | Responsible |
 | --- | --- | --- |
-| MVVM | View → ViewModel (UI state) → repositories / model | All team members |
-| Offline-first with outbox | Local database first, sync worker uploads pending rows | Santiago Quiroz |
+| MVVM | Composable screen --> ViewModel (`StateFlow` of a UI state) --> repository --> Room / Cloud Functions | All team members |
+| Offline-first with outbox | Room first (`syncStatus = PENDING`), `SyncWorker` uploads pending rows through the repositories | Santiago Quiroz |
 
 The diagrams below use the app opens feature (BQ #6) as the example.
 
@@ -249,26 +249,40 @@ The screen only observes a UI state exposed by its ViewModel, and the ViewModel 
 ```mermaid
 classDiagram
 direction LR
-class TodayScreen {
+class RegistrarAperturaEffect {
   <<Composable>>
-  +TodayScreen(viewModel)
+  ON_START → registrar()
 }
-class TodayViewModel {
-  -repository: AppOpenRepository
-  +uiState: StateFlow~TodayUiState~
-  +onScreenOpened()
+class TeacherHomeScreen {
+  <<Composable>>
+  viewModel() + collectAsStateWithLifecycle()
 }
-class TodayUiState {
-  +opensThisWeek: Int
-  +weeklyGoal: Int
-  +showReminder: Boolean
+class AperturasSemanaCard {
+  <<Composable>>
+  +AperturasSemanaCard(state)
 }
-class AppOpenRepository {
+class AperturasViewModel {
+  <<AndroidViewModel>>
+  -repo: AperturasRepository
+  +uiState: StateFlow~AperturasUiState~
+}
+class AperturasUiState {
+  <<data class>>
+  +aperturas: Int
+  +meta: Int = 2
+  +mostrarRecordatorio: Boolean
+}
+class AperturasRepository {
   <<Model>>
+  +registrar()
+  +observarSemana() Flow~Int~
+  +sincronizarPendientes() Boolean
 }
-TodayScreen --> TodayViewModel : observes uiState
-TodayViewModel --> TodayUiState : exposes
-TodayViewModel --> AppOpenRepository : requests data
+TeacherHomeScreen --> AperturasViewModel : observes uiState
+TeacherHomeScreen --> AperturasSemanaCard : passes state
+AperturasViewModel --> AperturasUiState : exposes
+AperturasViewModel --> AperturasRepository : observarSemana()
+RegistrarAperturaEffect ..> AperturasRepository : registrar()
 ```
 
 ###### Offline-first with outbox — Santiago Quiroz
@@ -326,7 +340,7 @@ The Flutter client uses an MVVM-style separation: widgets display the interface,
 
 | Architectural pattern | Where it appears | Responsible |
 | --- | --- | --- |
-| MVVM-style separation | Widgets → `ChangeNotifier` ViewModels → services, factories and models | Flutter team |
+| MVVM-style separation | Widgets --> `ChangeNotifier` ViewModels --> services, factories and models | Flutter team |
 
 ##### Component Interaction Diagram - Flutter
 
@@ -448,12 +462,13 @@ This section documents the **design patterns** and **architectural tactics** cur
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| Repository | Design pattern | One repository per area of data (attendance, groupings, app opens, …) | _TODO_ |
-| Singleton | Design pattern | Single instance of the Room database | Santiago Quiroz |
-| Observer | Design pattern | `Flow` / `StateFlow` observed by the screens | _TODO_ |
-| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | Sebastian Rodriguez - Santiago Quiroz |
-| Local cache and retries | Availability tactic | Local database as buffer; sync worker retries failed uploads | Kotlin Sub-group |
-| Asynchronous I/O | Performance tactic | Database and network work off the main thread | Kotlin Sub-group |
+| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository` | _TODO_ |
+| Singleton | Design pattern | `AppDatabase.obtener()` (single Room instance with `@Volatile` and double-checked locking) and the Kotlin `object`s `FirebaseModule`, `CloudFunctionsApi` and `SyncScheduler` | Santiago Quiroz |
+| Observer | Design pattern | `Flow` from the DAO → `StateFlow` in the ViewModel → `collectAsStateWithLifecycle()` in the screen | _TODO_ |
+| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (`EstudianteDao`, `AsistenciaDao`, `SesionAgrupacionDao`, `AperturaDao`) that hide the SQL from the repositories | Sebastian Rodriguez - Santiago Quiroz |
+| Local cache and retries | Availability tactic | Room as buffer with `PENDING` / `SYNCED` / `FAILED`; `SyncWorker` retries with WorkManager backoff | Kotlin Sub-group |
+| Asynchronous I/O | Performance tactic | Room `suspend` functions and `Flow`, network calls wrapped in `withContext(Dispatchers.IO)`, background work in WorkManager | Kotlin Sub-group |
+| Schema migrations | Maintainability tactic | `AppDatabase` version 3 with `MIGRACION_1_2` and `MIGRACION_2_3` | Kotlin Sub-group |
 
 ##### Singleton — Santiago Quiroz
 
@@ -467,17 +482,36 @@ class RoomDatabase {
 }
 class AppDatabase {
   <<Singleton>>
-  -INSTANCE: AppDatabase
-  +getInstance(context) AppDatabase
-  +appOpenDao() AppOpenDao
-  +attendanceDao() AttendanceDao
-  +groupingDao() GroupingDao
+  -instancia: AppDatabase
+  +obtener(context) AppDatabase
+  +estudianteDao() EstudianteDao
+  +asistenciaDao() AsistenciaDao
+  +sesionAgrupacionDao() SesionAgrupacionDao
+  +aperturaDao() AperturaDao
 }
-class AppOpenRepositoryImpl
-class AttendanceRepositoryImpl
+class EnadDatabase {
+  <<Singleton>>
+  -instancia: EnadDatabase
+  +obtener(context) EnadDatabase
+  +gruposDao() GruposDao
+}
+class FirebaseModule {
+  <<Singleton object>>
+  +auth: FirebaseAuth
+  +firestore: FirebaseFirestore
+}
+class AsistenciaRepository
+class SesionAgrupacionRepository
+class AperturasRepository
+class AuthRepository
+class GruposViewModel
 AppDatabase --|> RoomDatabase
-AppOpenRepositoryImpl ..> AppDatabase : getInstance()
-AttendanceRepositoryImpl ..> AppDatabase : getInstance()
+EnadDatabase --|> RoomDatabase
+AsistenciaRepository ..> AppDatabase : obtener()
+SesionAgrupacionRepository ..> AppDatabase : obtener()
+AperturasRepository ..> AppDatabase : obtener()
+GruposViewModel ..> EnadDatabase : obtener()
+AuthRepository ..> FirebaseModule : auth, firestore
 ```
 
 ##### Repository — _TODO_
@@ -487,26 +521,33 @@ The ViewModel depends on a repository interface. The implementation decides whet
 ```mermaid
 classDiagram
 direction TB
-class TodayViewModel
-class AppOpenRepository {
-  <<interface>>
-  +observeWeeklyOpens() Flow~Int~
-  +recordOpen()
+class AperturasViewModel
+class RegistrarAperturaEffect
+class SyncWorker
+class AperturasRepository {
+  -aperturas: AperturaDao
+  -auth: AuthRepository
+  +registrar()
+  +observarSemana() Flow~Int~
+  +sincronizarPendientes() Boolean
 }
-class AppOpenRepositoryImpl {
-  -dao: AppOpenDao
-  -api: AppOpensApi
-}
-class AppOpenDao {
+class AperturaDao {
   <<Local data source>>
 }
-class AppOpensApi {
-  <<Remote data source>>
+class CloudFunctionsApi {
+  <<Remote data source, object>>
+  +enviarAperturas(token, aperturas)
 }
-TodayViewModel --> AppOpenRepository : depends on interface
-AppOpenRepositoryImpl ..|> AppOpenRepository
-AppOpenRepositoryImpl --> AppOpenDao
-AppOpenRepositoryImpl --> AppOpensApi
+class AuthRepository {
+  +uidActual() String
+  +obtenerToken() String
+}
+AperturasViewModel --> AperturasRepository : observarSemana()
+RegistrarAperturaEffect --> AperturasRepository : registrar()
+SyncWorker --> AperturasRepository : sincronizarPendientes()
+AperturasRepository --> AperturaDao
+AperturasRepository --> CloudFunctionsApi
+AperturasRepository --> AuthRepository
 ```
 
 ##### Observer — _TODO_
@@ -516,20 +557,28 @@ The DAO emits a new value every time the table changes, the ViewModel republishe
 ```mermaid
 classDiagram
 direction LR
-class AppOpenDao {
+class AperturaDao {
   <<Subject>>
-  +observeOpensSince(weekStart) Flow~Int~
+  +observarDeLaSemana(uid, semana) Flow~Int~
 }
-class TodayViewModel {
+class AperturasRepository {
+  +observarSemana() Flow~Int~
+}
+class AperturasViewModel {
   <<Observer>>
-  +uiState: StateFlow~TodayUiState~
+  +uiState: StateFlow~AperturasUiState~
 }
-class TodayScreen {
+class TeacherHomeScreen {
   <<Observer>>
-  +collectAsState()
+  +collectAsStateWithLifecycle()
 }
-AppOpenDao ..> TodayViewModel : emits on every change
-TodayViewModel ..> TodayScreen : emits new UI state, recomposes
+class AperturasSemanaCard {
+  <<Composable>>
+}
+AperturaDao ..> AperturasRepository : emits on every change
+AperturasRepository ..> AperturasViewModel : same Flow, map + stateIn
+AperturasViewModel ..> TeacherHomeScreen : emits new UI state
+TeacherHomeScreen ..> AperturasSemanaCard : recomposes with state
 ```
 
 ##### DAO — _TODO_
@@ -539,27 +588,31 @@ Each DAO is an interface with annotated methods. Room generates the SQL code, so
 ```mermaid
 classDiagram
 direction LR
-class AppOpenRepositoryImpl
-class AppOpenDao {
+class AperturasRepository
+class AperturaDao {
   <<Dao interface>>
-  +insert(open: AppOpenEntity)
-  +observeOpensSince(weekStart: String) Flow~Int~
-  +getPending() List~AppOpenEntity~
-  +markSynced(id: String)
+  +insertar(a: AperturaEntity)
+  +observarDeLaSemana(uid, semana) Flow~Int~
+  +ultimaApertura(uid) Long
+  +pendientes(uid) List~AperturaEntity~
+  +marcar(ids, estado: SyncStatus)
 }
-class AppOpenEntity {
-  <<Entity>>
+class AperturaEntity {
+  <<Entity: aperturas>>
   +id: String
-  +weekStart: String
-  +openedAt: Long
-  +syncStatus: String
+  +docenteUid: String
+  +abiertaEn: Long
+  +semana: String
+  +platform: String
+  +appVersion: String
+  +syncStatus: SyncStatus
 }
 class AppDatabase {
   <<Singleton>>
 }
-AppOpenRepositoryImpl --> AppOpenDao : calls methods, no SQL
-AppOpenDao ..> AppOpenEntity : reads and writes
-AppDatabase --> AppOpenDao : provides
+AperturasRepository --> AperturaDao : calls methods, no SQL
+AperturaDao ..> AperturaEntity : reads and writes
+AppDatabase --> AperturaDao : aperturaDao()
 ```
 
 ##### Architectural tactics (Kotlin)
@@ -571,25 +624,52 @@ AppDatabase --> AppOpenDao : provides
 **Schema migrations (maintainability).** Each schema change ships with a Room `Migration`, so existing teacher data survives app updates.
 
 ```mermaid
+stateDiagram-v2
+direction LR
+[*] --> PENDING : insertar() in Room
+PENDING --> SYNCED : upload accepted by the backend
+PENDING --> PENDING : transient error (5xx, 429, 408, 401, no network), WorkManager retries
+PENDING --> FAILED : non-transient error (e.g. 400)
+SYNCED --> [*]
+```
+
+**Asynchronous I/O (performance).** Room queries are `suspend` functions or `Flow`, so they run off the main thread; `CloudFunctionsApi` wraps every HTTP call in `withContext(Dispatchers.IO)`; `RegistrarAperturaEffect` launches the write on `Dispatchers.IO`; and the upload runs in a `CoroutineWorker` managed by WorkManager. The main thread only draws the UI.
+
+```mermaid
 classDiagram
 direction LR
 class AppDatabase {
   <<Singleton>>
-  +version: Int
+  +version: Int = 3
 }
-class Migration_1_2 {
+class MIGRACION_1_2 {
+  <<Migration>>
+  +migrate(db)
+}
+class MIGRACION_2_3 {
   <<Migration>>
   +migrate(db)
 }
 class SchemaV1 {
   <<Old schema>>
+  estudiantes
+  asistencias
 }
 class SchemaV2 {
-  <<New schema>>
+  <<Schema>>
+  + sesiones_agrupacion
 }
-SchemaV1 --> Migration_1_2 : existing data
-Migration_1_2 --> SchemaV2 : data preserved
-AppDatabase ..> Migration_1_2 : addMigrations()
+class SchemaV3 {
+  <<Current schema>>
+  + aperturas
+  + index docenteUid, semana
+}
+SchemaV1 --> MIGRACION_1_2 : existing data
+MIGRACION_1_2 --> SchemaV2 : data preserved
+SchemaV2 --> MIGRACION_2_3 : existing data
+MIGRACION_2_3 --> SchemaV3 : data preserved
+AppDatabase ..> MIGRACION_1_2 : addMigrations()
+AppDatabase ..> MIGRACION_2_3 : addMigrations()
 ```
 
 #### 3.4.2 Flutter client
