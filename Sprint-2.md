@@ -320,20 +320,123 @@ Better visualization: [Component Interaction Diagram - Kotlin](https://drive.goo
 
 [MVVM authentication diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
-**Rationale:** _TODO: describe the architectural patterns of the Flutter client and why they fit the connectivity of rural schools._
+The Flutter client uses an MVVM-style separation: widgets display the interface, `ChangeNotifier` ViewModels hold screen state and handle user actions, and services or factories handle authentication, analytics, activity creation and on-device scanning. The authentication flow calls the shared `register` and `login` Cloud Functions and opens a Firebase Auth session. Activity planning records events in Firestore and Firebase Analytics. The scanner uses the phone camera and on-device ML Kit OCR.
+
+**Rationale:** separating screen state from service calls keeps the interface simple and responsive. On-device OCR can read a photographed list without a network connection, which helps in rural schools. Authentication and analytics still require connectivity. Student, group and hours screens currently use in-memory or demonstration data; the Flutter client does **not** yet implement a local database, background synchronization or an offline-first outbox. Those capabilities should only be documented here after they are implemented.
 
 | Architectural pattern | Where it appears | Responsible |
 | --- | --- | --- |
-| MVVM | Widgets → ViewModel with `ChangeNotifier` → repositories / model | All team members |
-| Offline-first with outbox | sqflite first, `workmanager` uploads pending rows | _TODO_ |
-
-_TODO: keep only the patterns that are really implemented in the Flutter client._
+| MVVM-style separation | Widgets → `ChangeNotifier` ViewModels → services, factories and models | Flutter team |
 
 ##### Component Interaction Diagram - Flutter
 
-_TODO: add the diagram._
+```mermaid
+classDiagram
+direction LR
+class AuthGate {
+  <<Widget>>
+}
+class LoginView {
+  <<View>>
+}
+class LoginViewModel {
+  <<ChangeNotifier>>
+}
+class AuthApi {
+  <<Service>>
+}
+class CloudFunctions {
+  <<Backend: register and login>>
+}
+class FirebaseAuth {
+  <<Firebase SDK>>
+}
+class HomeShell {
+  <<Widget>>
+}
+class HoyView {
+  <<View>>
+}
+class HomeViewModel {
+  <<ChangeNotifier>>
+}
+class StudentsViewModel {
+  <<In-memory state>>
+}
+class GruposView {
+  <<View>>
+}
+class GruposViewModel {
+  <<In-memory state>>
+}
+class HorasView {
+  <<View>>
+}
+class HorasViewModel {
+  <<In-memory state>>
+}
+class ActivitiesView {
+  <<View>>
+}
+class ActivitiesViewModel {
+  <<ChangeNotifier>>
+}
+class ActivityCreator {
+  <<Factory Method>>
+}
+class AnalyticsService {
+  <<Service>>
+}
+class FirebaseFirestore {
+  <<Firebase SDK>>
+}
+class FirebaseAnalytics {
+  <<Firebase SDK>>
+}
+class ScannerView {
+  <<View>>
+}
+class ScannerViewModel {
+  <<ChangeNotifier>>
+}
+class StudentListScanner {
+  <<Service>>
+}
+class ImagePicker {
+  <<Camera plugin>>
+}
+class TextRecognizer {
+  <<On-device ML Kit>>
+}
+AuthGate --> AuthApi : observes auth state
+AuthGate --> LoginView : signed out
+AuthGate --> HomeShell : signed in
+LoginView --> LoginViewModel : observes state
+LoginViewModel --> AuthApi : login
+AuthApi --> CloudFunctions : HTTP request
+AuthApi --> FirebaseAuth : custom token
+HomeShell --> HoyView : main tab
+HomeShell --> GruposView : groups tab
+HomeShell --> HorasView : hours tab
+HoyView --> HomeViewModel : observes state
+HomeViewModel --> StudentsViewModel : student data
+GruposView --> GruposViewModel : observes state
+HorasView --> HorasViewModel : observes state
+HoyView --> ActivitiesView : opens
+ActivitiesView --> ActivitiesViewModel : observes state
+ActivitiesViewModel --> ActivityCreator : plans activity
+ActivityCreator --> AnalyticsService : records selection
+ActivitiesViewModel --> AnalyticsService : reads counts
+AnalyticsService --> FirebaseFirestore : event counts
+AnalyticsService --> FirebaseAnalytics : logs events
+HoyView --> ScannerView : opens
+ScannerView --> ScannerViewModel : observes state
+ScannerViewModel --> StudentListScanner : scans list
+StudentListScanner --> ImagePicker : takes photo
+StudentListScanner --> TextRecognizer : reads text on phone
+```
 
-**Rationale:** _TODO_
+**Rationale:** the diagram follows actual calls in the Flutter code. Views observe their ViewModels, which delegate work to services or factories. Authentication reaches Cloud Functions and Firebase Auth; activity analytics reaches Firestore and Firebase Analytics; the scanner reaches the camera and on-device OCR. The group, hours and student ViewModels keep their current demonstration data in memory, so the diagram does not imply that those screens persist or synchronize data yet.
 
 ### 3.4 Design patterns and architectural tactics
 
