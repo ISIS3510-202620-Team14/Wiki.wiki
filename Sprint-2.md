@@ -168,7 +168,7 @@ Better visualization: [Analytics Pipeline Diagram]()
 * **Sprint 2**: 
 
 ### **Isabela Mantilla**
-* **MS6**: 
+* **MS6**: Navigation Patterns and Wiki organization
 * **MS7**: 
 * **Sprint 2**: 
 
