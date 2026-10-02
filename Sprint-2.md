@@ -82,7 +82,7 @@ Better visualization: [Analytics Pipeline Diagram]()
 
 ## **5. Implementation**
 ### **BQs Implementation**
-####Business Question Implementation in the backend: 
+#### **Business Question Implementation in the backend:** 
   * [BQ Sebastian Rodriguez]()
   * [BQ Santiago Quiroz]()
   * [BQ Samuel Charry]()
@@ -91,9 +91,59 @@ Better visualization: [Analytics Pipeline Diagram]()
   * [BQ Mateo Cante]()
 
 ### **Analytics pipeline Implementation**
+  * [Analytics pipeline Sebastian Rodriguez]()
+  * [Analytics pipeline Santiago Quiroz]()
+  * [Analytics pipeline Samuel Charry]()
+  * [Analytics pipeline Isabela Mantilla]()
+  * [Analytics pipeline Juan Triviño]()
+  * [Analytics pipeline Mateo Cante]()
+
 ### **Proposed Architecture Implementation**
+#### **Architecture Pattern Implementation:**
+  * [Architecture Pattern Sebastian Rodriguez]()
+  * [Architecture Patter Santiago Quiroz]()
+  * [Architecture Patter Samuel Charry]()
+  * [Architecture Patter Isabela Mantilla]()
+  * [Architecture Patter Juan Triviño]()
+  * [Architecture Patter Mateo Cante]()
+
+#### **Design Pattern Implementation:** 
+  * [Design Pattern Sebastian Rodriguez]()
+  * [Design Pattern Santiago Quiroz]()
+  * [Design Pattern Samuel Charry]()
+  * [Design Pattern Isabela Mantilla]()
+  * [Design Pattern Juan Triviño]()
+  * [Design Pattern Mateo Cante]()
+
 ### **Features and functionalities Implementation**
+#### **Features Implementation:** 
+
+  * **Features Sebastian Rodriguez**
+      - [Feature 1 Sebastian Rodriguez]()
+      - [Feature 2 Sebastian Rodriguez]()
+  * **Features Santiago Quiroz**
+      - [Feature 1 Santiago Quiroz]()
+      - [Feature 2 Santiago Quiroz]()
+  * **Features Samuel Charry**
+      - [Feature 1 Samuel Charry]()
+      - [Feature 2 Samuel Charry]()
+  * **Features Isabela Mantilla**
+      - [Feature 1 Isabela Mantilla]()
+      - [Feature 2 Isabela Mantilla]()
+  * **Features Juan Triviño**
+      - [Feature 1 Juan Triviño]()
+      - [Feature 2 Juan Triviño]()
+  * **Features Mateo Cante**
+      - [Feature 1 Mateo Cante]()
+      - [Feature 2 Mateo Cante]()
+
 ### **Special Features Implementation**
+  * [Special Feature Sebastian Rodriguez]()
+  * [Special Feature Santiago Quiroz]()
+  * [Special Feature Samuel Charry]()
+  * [Special Feature Isabela Mantilla]()
+  * [Special Feature Juan Triviño]()
+  * [Special Feature Mateo Cante]()
 
 ## **6. Ethics Video**
 ### **Ethics Video Link**
