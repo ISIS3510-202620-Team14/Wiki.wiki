@@ -7,7 +7,7 @@
 | Micro Sprint | Page | Dates |
 | --- | --- | --- |
 | MS6 | [MS6](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS6) | September 12th, 2026 |
-| MS7 | [MS2](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS2) | Septembre 19th, 2026 |
+| MS7 | [MS7](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/MS7) | Septembre 19th, 2026 |
 
 
 # _Deliverables — Quick Links_
