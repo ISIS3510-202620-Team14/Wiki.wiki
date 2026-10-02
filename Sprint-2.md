@@ -843,7 +843,7 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 
 * [Special Feature — Sebastian Rodriguez]()
 * [Special Feature — Santiago Quiroz]()
-Special Feature — Samuel Charry: [student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
+* [Special Feature — Samuel Charry: student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
 * [Special Feature — Isabela Mantilla]()
 * [Special Feature — Juan Triviño]()
 * [Special Feature — Mateo Cante]()
@@ -884,12 +884,9 @@ Special Feature — Samuel Charry: [student list scanning with the phone camera]
 * **Sprint 2**:
 
 ### Samuel Charry
-
-MS6: The [high-fidelity prototype](https://samuelcharry.github.io/Enad-movil-final/) is linked in the MS6 page.
-
-MS7: No individual contribution is recorded in the current wiki.
-
-Sprint 2: Flutter authentication, activity planning, the BQ #4 usage card, camera-based student list scanning, and the related diagrams and documentation.
+* **MS6**: The [high-fidelity prototype](https://samuelcharry.github.io/Enad-movil-final/) is linked in the MS6 page.
+* **MS7**: No individual contribution is recorded in the current wiki.
+* **Sprint 2**: Flutter authentication, activity planning, the BQ #4 usage card, camera-based student list scanning, and the related diagrams and documentation.
 
 ### Santiago Quiroz
 * **MS6**: High fidelity prototype (Login screen), Value Proposition of the SolutioN
