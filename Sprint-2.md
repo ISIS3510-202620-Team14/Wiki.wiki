@@ -216,7 +216,7 @@ The app has two independent clients (Kotlin and Flutter) that share one Firebase
 
 #### 3.3.1 Kotlin client
 
-##### Patterns Diagram - Kotlin
+##### Architecture Patterns Diagram - Kotlin
 
 <img width="900" height="582" alt="ENAd-Movil-diagrams-VF-Pattern Diagram - Kotlin" src="https://github.com/user-attachments/assets/f4118049-79e9-4a0a-9dcb-982dc3b4fd25" />
 
