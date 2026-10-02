@@ -197,8 +197,8 @@ The architecture of the system is described with several diagrams. Each diagram 
 | --- | --- | --- |
 | User interface | Jetpack Compose screens | Flutter widgets |
 | State and presentation logic | ViewModel with StateFlow | ViewModel with ChangeNotifier |
-| Local storage | Room over SQLite | sqflite over SQLite |
-| Background sync | WorkManager | workmanager |
+| Local storage | Room over SQLite | In-memory demonstration state; analytics events in Firestore |
+| Background sync | WorkManager | Not implemented in Flutter yet |
 
 Both clients share the same backend on Google Cloud (Firebase project `enad-movil`, region `us-central1`): Firebase Authentication (email and password), Cloud Firestore, and Cloud Functions (2nd generation, Node.js 22 with Express) exposing the REST endpoints used by the apps.
 
@@ -440,7 +440,7 @@ StudentListScanner --> TextRecognizer : reads text on phone
 
 ### 3.4 Design patterns and architectural tactics
 
-This section documents the **design patterns** and the **architectural tactics** of each client. The architectural patterns (MVVM and offline-first with outbox) are in section 3.3. The tactics of the shared backend appear in 3.4.3, because they apply to both clients. The diagrams use the app opens feature (BQ #6) as the example.
+This section documents the **design patterns** and **architectural tactics** currently implemented in each client. Section 3.3 shows MVVM in both clients and offline-first with an outbox in Kotlin. The tactics of the shared backend appear in 3.4.3 because they apply to both clients.
 
 #### 3.4.1 Kotlin client
 
@@ -596,19 +596,15 @@ AppDatabase ..> Migration_1_2 : addMigrations()
 
 [Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
-_TODO: add the design patterns and tactics diagram of the Flutter client._
+The linked Factory Method diagram documents Samuel Charry's implemented design pattern. Other Flutter patterns should be added with their own code-backed diagrams by the responsible members.
 
-**Rationale:** _TODO: explain why these patterns and tactics were chosen for the Flutter client._
+**Rationale:** Factory Method keeps activity creation separate from the shared planning and analytics flow. `ChangeNotifier` lets widgets react to ViewModel state changes, while asynchronous service calls avoid blocking the interface. Local caching, background retries and schema migrations are not implemented in this Flutter client yet.
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
 | Factory Method | Design pattern | `ActivityCreator` creates library or custom activities through one planning flow | Samuel Charry |
-| Observer | Design pattern | `ChangeNotifier` notifies the widgets that listen to it | _TODO_ |
-| Local cache and retries | Availability tactic | sqflite as buffer; `workmanager` retries failed uploads | _TODO_ |
-| Asynchronous I/O | Performance tactic | Dart `async` / `await` keeps database and network work off the UI flow | _TODO_ |
-| Schema migrations | Maintainability tactic | sqflite `onUpgrade` keeps existing data when the schema changes | _TODO_ |
-
-_TODO: keep only the patterns and tactics that are really implemented in the Flutter client, and add a diagram for each one._
+| Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
+| Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
 
 #### 3.4.3 Shared backend (both clients)
 
