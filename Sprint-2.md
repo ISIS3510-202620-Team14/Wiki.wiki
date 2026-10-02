@@ -199,9 +199,9 @@ Better visualization: [Deployment Diagram](https://drive.google.com/file/d/1j3wh
 
 #### Domain Model
 
-![Domain Model](<img width="900" height="387" alt="ENAd-Movil-diagrams-VF-Domain model" src="https://github.com/user-attachments/assets/59a44938-2cc7-434c-bf0b-69303da2b405" />)
+<img width="900" height="387" alt="ENAd-Movil-diagrams-VF-Domain model" src="https://github.com/user-attachments/assets/59a44938-2cc7-434c-bf0b-69303da2b405" />
 
-Better visualization: [Domain Model]()
+Better visualization: [Domain Model](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
 **Rationale:** a Region contains Schools, and each School has Students and Users (teachers and administrators). A User leads StudentGroups, each one for a subject (math or reading) with a target level, and a Student can belong to at most one group per subject. Evaluations (baseline, midline, endline or specific) link a Student, a User and a level taken from the math or reading level scales, and the current level of the student is derived from them. AttendanceRecord stores presence per student and day, and SessionDay stores the planned and actual hours logged by a User. Keeping groups, evaluations and attendance as separate entities lets each feature evolve without changing the others.
 
