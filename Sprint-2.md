@@ -336,10 +336,9 @@ This section documents the **design patterns** and the **architectural tactics**
 | Repository | Design pattern | One repository per area of data (attendance, groupings, app opens, …) | _TODO_ |
 | Singleton | Design pattern | Single instance of the Room database | Santiago Quiroz |
 | Observer | Design pattern | `Flow` / `StateFlow` observed by the screens | _TODO_ |
-| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | _TODO_ |
-| Local cache and retries | Availability tactic | Local database as buffer; sync worker retries failed uploads | _TODO_ |
-| Asynchronous I/O | Performance tactic | Database and network work off the main thread | _TODO_ |
-| Schema migrations | Maintainability tactic | Room migrations keep existing data when the schema changes | _TODO_ |
+| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | Sebastian Rodriguez - Santiago Quiroz |
+| Local cache and retries | Availability tactic | Local database as buffer; sync worker retries failed uploads | Kotlin Sub-group |
+| Asynchronous I/O | Performance tactic | Database and network work off the main thread | Kotlin Sub-group |
 
 ##### Singleton — Santiago Quiroz
 
