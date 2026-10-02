@@ -318,6 +318,7 @@ Better visualization: [Component Interaction Diagram - Kotlin](https://drive.goo
 
 #### 3.3.2 Flutter client
 
+[MVVM authentication diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
 **Rationale:** _TODO: describe the architectural patterns of the Flutter client and why they fit the connectivity of rural schools._
 
@@ -490,12 +491,15 @@ AppDatabase ..> Migration_1_2 : addMigrations()
 
 #### 3.4.2 Flutter client
 
+[Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
+
 _TODO: add the design patterns and tactics diagram of the Flutter client._
 
 **Rationale:** _TODO: explain why these patterns and tactics were chosen for the Flutter client._
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
+| Factory Method | Design pattern | `ActivityCreator` creates library or custom activities through one planning flow | Samuel Charry |
 | Observer | Design pattern | `ChangeNotifier` notifies the widgets that listen to it | _TODO_ |
 | Local cache and retries | Availability tactic | sqflite as buffer; `workmanager` retries failed uploads | _TODO_ |
 | Asynchronous I/O | Performance tactic | Dart `async` / `await` keeps database and network work off the UI flow | _TODO_ |
@@ -605,7 +609,7 @@ Handler --> Firestore
 
 * [Architecture Pattern — Sebastian Rodriguez]()
 * [Architecture Pattern — Santiago Quiroz]()
-* [Architecture Pattern — Samuel Charry]()
+* [Architecture Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Architecture Pattern — Isabela Mantilla]()
 * [Architecture Pattern — Juan Triviño]()
 * [Architecture Pattern — Mateo Cante]()
@@ -614,7 +618,7 @@ Handler --> Firestore
 
 * [Design Pattern — Sebastian Rodriguez]()
 * [Design Pattern — Santiago Quiroz]()
-* [Design Pattern — Samuel Charry]()
+* [Design Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Design Pattern — Isabela Mantilla]()
 * [Design Pattern — Juan Triviño]()
 * [Design Pattern — Mateo Cante]()
