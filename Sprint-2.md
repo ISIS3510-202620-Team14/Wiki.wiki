@@ -211,7 +211,7 @@ Better visualization: [Domain Model](https://drive.google.com/file/d/1j3whZOFTTd
 
 #### Architectural Patterns Diagram
 
-<img width="680" height="440" alt="ENAd-Movil-diagrams-VF-Pattern Diagram - Kotlin" src="https://github.com/user-attachments/assets/f4118049-79e9-4a0a-9dcb-982dc3b4fd25" />
+<img width="900" height="582" alt="ENAd-Movil-diagrams-VF-Pattern Diagram - Kotlin" src="https://github.com/user-attachments/assets/f4118049-79e9-4a0a-9dcb-982dc3b4fd25" />
 Better visualization: [Component Interaction Diagram](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
 
