@@ -53,7 +53,7 @@ Every member implemented at least one business question (BQ), and all of them co
 | BQ #2 | How many grouping sessions are created by teachers each week? | Type 1 | _TODO_ | _TODO_ | Sebastian Rodriguez |
 | BQ #4 | What percentage of teachers use the activity library versus creating their own activities? | Type 2 | _TODO_ | _TODO_ | Samuel Charry |
 | BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Shows each teacher how many times they opened the app this week and reminds them to come back while they are below two opens, turning a habit metric into feedback they see in daily use. | Today tab of the teacher home screen (weekly usage card) | Santiago Quiroz |
-| BQ #9 | How long does it take to classify 25 students? | Type 3 | _TODO_ | _TODO_ | Mateo Cante |
+| BQ #9 | How long does it take to classify 25 students? | Type 3 | It shows us the time that each teacher spends on average classifying students within an institution, and so we can see if the classification helps the process or slows it down, rather than replacing or improving it. | In the "Home" view of the app, the teacher will first see different cards, which are the student classification module. In each card, it shows a complete list of the institution's students and the process of classifying them. | Mateo Cante |
 | BQ #11 | What is the most-used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
 | BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | _TODO_ | _TODO_ | Juan Triviño |
 
