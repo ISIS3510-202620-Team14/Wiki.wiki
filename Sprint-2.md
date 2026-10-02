@@ -108,9 +108,9 @@ Short working summary of the types used in this wiki (replace with the course de
 
 **Question:** How long does it take to classify 25 students?
 
-**Why this is a Type 3 question:** _TODO_
+**Why this is a Type 3 question:**It is about how teachers actually use a specific feature of the app, the student classification module, rather than about app performance (Type 1) or information shown back to the teacher to support a daily decision (Type 2). The answer comes from telemetry collected silently while teachers classify. It is used by the ENAd team to judge whether the feature is worth keeping as it is, improving, or redesigning.
 
-**Expected usage of the answer:** _TODO_
+**Expected usage of the answer:** For each institution, the admin report shows the average minutes each teacher needs to classify 25 students, plus the per-teacher breakdown. The foundation can compare this time with the paper-based process the app replaces. If it is shorter or similar, the module helps the process. If it is longer, the module slows teachers down and the team should simplify it (for example fewer taps per student, or bulk classification). Large differences between teachers or institutions point to where extra training or connectivity support is needed.
 
 ---
 
