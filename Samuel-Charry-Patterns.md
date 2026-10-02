@@ -54,9 +54,9 @@ AuthGate --> LoginView : signed out
 AuthGate --> HomeShell : signed in
 ```
 
-**Rationale:** the UI does not implement HTTP or token handling. Form behavior stays in each ViewModel, while the shared service manages authentication. This keeps the screens simple and makes the login and registration flows easier to change independently.
+The screens do not handle HTTP requests or tokens. Each ViewModel manages its form. AuthApi manages the shared login flow. This keeps the screens simple.
 
-**Implementation:** [`login_view.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/login_view.dart), [`register_view.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/register_view.dart), [`login_viewmodel.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/login_viewmodel.dart), [`register_viewmodel.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/register_viewmodel.dart), [`auth_api.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/auth_api.dart), and [`auth_gate.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/auth_gate.dart).
+The implementation is in [`login_view.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/login_view.dart), [`register_view.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/register_view.dart), [`login_viewmodel.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/login_viewmodel.dart), [`register_viewmodel.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/register_viewmodel.dart), [`auth_api.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/auth_api.dart), and [`auth_gate.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/auth_gate.dart).
 
 ## Design pattern: Factory Method for planned activities
 
@@ -110,8 +110,8 @@ ActivitiesViewModel --> ActivityCreator : calls plan()
 ActivityCreator --> AnalyticsService : logs activity_selected
 ```
 
-**Rationale:** library and custom activities share the same planning and event-recording flow, while each creator handles its own construction details. A new activity source can provide another creator without duplicating the shared flow.
+Both activity types use the same planning and event flow. Each creator only handles how its activity is built. This avoids repeating the event code.
 
-**Implementation:** [`activity_creator.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/factories/activity_creator.dart), [`activity.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/models/activity.dart), [`activities_viewmodel.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/activities_viewmodel.dart), and [`analytics_service.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/analytics_service.dart).
+The implementation is in [`activity_creator.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/factories/activity_creator.dart), [`activity.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/models/activity.dart), [`activities_viewmodel.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/activities_viewmodel.dart), and [`analytics_service.dart`](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/analytics_service.dart).
 
-**Responsible:** Samuel Charry.
+Responsible: Samuel Charry.

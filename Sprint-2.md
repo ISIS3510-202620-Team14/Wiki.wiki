@@ -51,7 +51,7 @@ Every member implemented at least one business question (BQ), and all of them co
 | BQ # | Business Question | Type | Rationale | View where it is implemented | Contributor |
 | --- | --- | --- | --- | --- | --- |
 | BQ #2 | How many grouping sessions are created by teachers each week? | Type 1 | _TODO_ | _TODO_ | Sebastian Rodriguez |
-| BQ #4 | What percentage of teachers use the activity library versus creating their own activities? | Type 2 | _TODO_ | _TODO_ | Samuel Charry |
+| BQ #4 | What percentage of teachers use the activity library versus creating their own activities? | Type 2 | Shows the share of a teacher's planned activities from the library and from their own creations. The current measure counts activities, not teachers. | Activities view, usage card | Samuel Charry |
 | BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Shows each teacher how many times they opened the app this week and reminds them to come back while they are below two opens, turning a habit metric into feedback they see in daily use. | Today tab of the teacher home screen (weekly usage card) | Santiago Quiroz |
 | BQ #9 | How long does it take to classify 25 students? | Type 3 | It shows us the time that each teacher spends on average classifying students within an institution, and so we can see if the classification helps the process or slows it down, rather than replacing or improving it. | In the "Home" view of the app, the teacher will first see different cards, which are the student classification module. In each card, it shows a complete list of the institution's students and the process of classifying them. | Mateo Cante |
 | BQ #11 | What is the most-used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
@@ -79,13 +79,15 @@ Short working summary of the types used in this wiki (replace with the course de
 
 ---
 
-#### **BQ #4 (Type 2) — Samuel Charry**
+#### BQ #4 (Type 2) — Samuel Charry
 
-**Question:** What percentage of teachers use the activity library versus creating their own activities?
+Question: What percentage of teachers use the activity library versus creating their own activities?
 
-**Why this is a Type 2 question:** _TODO_
+This is a Type 2 question because the answer appears in the teacher's Activities view. The teacher can see whether they plan more activities from the library or create more of their own.
 
-**Expected usage of the answer:** _TODO_
+The answer helps the teacher choose their next activity. It can also show the team whether the library is useful.
+
+The current view counts planned activities for the signed-in teacher. It does not calculate the percentage of teachers across the app. [BQ #4 implementation and pipeline](Samuel-Charry-BQ4) explain this scope.
 
 ---
 
@@ -177,7 +179,7 @@ Type 2 answers are shown inside the app, as cards in the screen where the teache
 | BQ # | Business Question | Type | Transformation / Queries | Implemented visualization | Contributor |
 | --- | --- | --- | --- | --- | --- |
 | BQ #2 | How many grouping sessions are created by teachers each week? | Type 1 | _TODO_ | _TODO_ | Sebastian Rodriguez |
-| BQ #4 | What percentage use the activity librarys vs create their own? | Type 2 | _TODO_ | _TODO_ | Samuel Charry |
+| BQ #4 | What share of planned activities comes from the library or the teacher? | Type 2 | Count `activity_selected` events for the signed-in teacher by `source` (`library` or `custom`). Divide each count by the total. | Activities view usage card with counts and percentages | Samuel Charry |
 | BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Each open is stored locally with the Monday date of its week and a sync status. The count of the current week is a local query. Pending opens are uploaded to the `appOpens` Cloud Function and stored in Firestore (`app_opens`). The team-level count of teachers with more than one open comes from the admin report endpoint of the same function. | Weekly usage card in the Today tab: opens out of the goal of two, plus a reminder while the teacher is below it. | Santiago Quiroz |
 | BQ #9 | How long does it take to clasify 25 students? | Type 3 | _TODO_ | _TODO_ | Mateo Cante |
 | BQ #11 | What is most used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
@@ -336,7 +338,7 @@ Better visualization: [Component Interaction Diagram - Kotlin](https://drive.goo
 
 The Flutter client uses an MVVM-style separation: widgets display the interface, `ChangeNotifier` ViewModels hold screen state and handle user actions, and services or factories handle authentication, analytics, activity creation and on-device scanning. The authentication flow calls the shared `register` and `login` Cloud Functions and opens a Firebase Auth session. Activity planning records events in Firestore and Firebase Analytics. The scanner uses the phone camera and on-device ML Kit OCR.
 
-**Rationale:** separating screen state from service calls keeps the interface simple and responsive. On-device OCR can read a photographed list without a network connection, which helps in rural schools. Authentication and analytics still require connectivity. Student, group and hours screens currently use in-memory or demonstration data; the Flutter client does **not** yet implement a local database, background synchronization or an offline-first outbox. Those capabilities should only be documented here after they are implemented.
+Separating screen state from service calls keeps the interface simple. The scanner can read a photographed list on the phone without a network connection. Authentication and analytics need a connection. The Flutter client does not yet have a local database or a background sync process.
 
 | Architectural pattern | Where it appears | Responsible |
 | --- | --- | --- |
@@ -676,7 +678,7 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 
 The linked Factory Method diagram documents Samuel Charry's implemented design pattern. Other Flutter patterns should be added with their own code-backed diagrams by the responsible members.
 
-**Rationale:** Factory Method keeps activity creation separate from the shared planning and analytics flow. `ChangeNotifier` lets widgets react to ViewModel state changes, while asynchronous service calls avoid blocking the interface. Local caching, background retries and schema migrations are not implemented in this Flutter client yet.
+Factory Method keeps activity creation separate from the shared planning and analytics flow. `ChangeNotifier` updates the screen when ViewModel state changes. Service calls use `async` and `await` so the interface stays responsive. Local caching and background retries are not implemented in this Flutter client.
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
@@ -766,7 +768,7 @@ Handler --> Firestore
 
 * [BQ #2 · Type 1 — Sebastian Rodriguez]()
 * [BQ #6 · Type 2 — Santiago Quiroz]()
-* [BQ #4 · Type 2 — Samuel Charry]()
+* [BQ #4 · Type 2 — Samuel Charry](Samuel-Charry-BQ4)
 * [BQ #11 · Type 4 — Isabela Mantilla]()
 * [BQ #14 · Type 5 — Juan Triviño]()
 * [BQ #9 · Type 3 — Mateo Cante]()
@@ -775,7 +777,7 @@ Handler --> Firestore
 
 * [Analytics pipeline · BQ #2 · Type 1 — Sebastian Rodriguez]()
 * [Analytics pipeline · BQ #6 · Type 2 — Santiago Quiroz]()
-* [Analytics pipeline · BQ #4 · Type 2 — Samuel Charry]()
+* [Analytics pipeline · BQ #4 · Type 2 — Samuel Charry](Samuel-Charry-BQ4)
 * [Analytics pipeline · BQ #11 · Type 4 — Isabela Mantilla]()
 * [Analytics pipeline · BQ #14 · Type 5 — Juan Triviño]()
 * [Analytics pipeline · BQ #9 · Type 3 — Mateo Cante]()
@@ -810,9 +812,7 @@ Handler --> Firestore
 * **Features Santiago Quiroz**
   * [Feature 1 — Santiago Quiroz]()
   * [Feature 2 — Santiago Quiroz]()
-* **Features Samuel Charry**
-  * [Feature 1 — Samuel Charry]()
-  * [Feature 2 — Samuel Charry]()
+Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Samuel-Charry-BQ4).
 * **Features Isabela Mantilla**
   * [Feature 1 — Isabela Mantilla]()
   * [Feature 2 — Isabela Mantilla]()
@@ -827,7 +827,7 @@ Handler --> Firestore
 
 * [Special Feature — Sebastian Rodriguez]()
 * [Special Feature — Santiago Quiroz]()
-* [Special Feature — Samuel Charry]()
+Special Feature — Samuel Charry: [student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
 * [Special Feature — Isabela Mantilla]()
 * [Special Feature — Juan Triviño]()
 * [Special Feature — Mateo Cante]()
@@ -868,9 +868,12 @@ Handler --> Firestore
 * **Sprint 2**:
 
 ### Samuel Charry
-* **MS6**:
-* **MS7**:
-* **Sprint 2**:
+
+MS6: The [high-fidelity prototype](https://samuelcharry.github.io/Enad-movil-final/) is linked in the MS6 page.
+
+MS7: No individual contribution is recorded in the current wiki.
+
+Sprint 2: Flutter authentication, activity planning, the BQ #4 usage card, camera-based student list scanning, and the related diagrams and documentation.
 
 ### Santiago Quiroz
 * **MS6**: High fidelity prototype (Login screen), Value Proposition of the SolutioN
