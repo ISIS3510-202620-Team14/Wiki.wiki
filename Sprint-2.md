@@ -239,9 +239,8 @@ Better visualization: [Design patterns and architectural tactics Diagram]()
 | Offline-first with outbox | Architectural pattern | Kotlin, Flutter | Local database first, sync worker uploads pending rows | _TODO_ |
 | Repository | Design pattern | Kotlin | One repository per area of data (attendance, groupings, app opens, …) | _TODO_ |
 | Singleton | Design pattern | Kotlin | Single instance of the Room database | _TODO_ |
-| Observer | Design pattern | Kotlin, Flutter | Flow / StateFlow observed by the screens; ChangeNotifier in Flutter | _TODO_ |
-| Local cache and retries | Availability tactic | Kotlin, Flutter | Local database as buffer; sync worker retries failed uploads | _TODO_ |
-| Idempotent uploads | Reliability tactic | Kotlin, Flutter | Id generated on the device so retried uploads do not duplicate data | _TODO_ |
+| Observer | Design pattern | Kotlin | Flow / StateFlow observed by the screens; ChangeNotifier in Flutter | _TODO_ |
+| Local cache and retries | Availability tactic | Kotlin | Local database as buffer; sync worker retries failed uploads | _TODO_ |
 | Authenticate and authorize actors | Security tactic | Backend | Firebase ID token verified by Cloud Functions; role checks for admin endpoints | _TODO_ |
 | Asynchronous I/O | Performance tactic | Kotlin | Database and network work off the main thread | _TODO_ |
 | Schema migrations | Maintainability tactic | Kotlin | Room migrations keep existing data when the schema changes | _TODO_ |
