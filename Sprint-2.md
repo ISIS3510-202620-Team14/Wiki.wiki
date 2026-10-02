@@ -249,6 +249,236 @@ Better visualization: [Design patterns and architectural tactics Diagram]()
 
 _TODO: keep only the patterns and tactics the team really implemented, and assign each one to a member._
 
+
+The screen only observes a UI state exposed by its ViewModel, and the ViewModel asks the repository for data, so the UI never touches storage or the network.
+
+```mermaid
+classDiagram
+direction LR
+class TodayScreen {
+  <<Composable>>
+  +TodayScreen(viewModel)
+}
+class TodayViewModel {
+  -repository: AppOpenRepository
+  +uiState: StateFlow~TodayUiState~
+  +onScreenOpened()
+}
+class TodayUiState {
+  +opensThisWeek: Int
+  +weeklyGoal: Int
+  +showReminder: Boolean
+}
+class AppOpenRepository {
+  <<Model>>
+}
+TodayScreen --> TodayViewModel : observes uiState
+TodayViewModel --> TodayUiState : exposes
+TodayViewModel --> AppOpenRepository : requests data
+```
+
+#### Offline-first with outbox — Santiago Quiroz
+
+Every event is saved first in the local database as a pending row. The sync worker uploads the pending rows when there is connectivity and the backend confirms them.
+
+```mermaid
+classDiagram
+direction LR
+class AppOpenRepository {
+  +recordOpen()
+}
+class AppOpenEntity {
+  <<Outbox row>>
+  +id: String
+  +weekStart: String
+  +openedAt: Long
+  +syncStatus: String
+}
+class AppOpenDao {
+  +insert(open)
+  +getPending() List~AppOpenEntity~
+  +markSynced(id)
+}
+class SyncWorker {
+  <<WorkManager>>
+  +doWork() Result
+}
+class AppOpensApi {
+  <<Cloud Functions>>
+  +uploadOpens(list)
+}
+AppOpenRepository ..> AppOpenDao : 1. save as PENDING
+SyncWorker ..> AppOpenDao : 2. read pending rows
+SyncWorker ..> AppOpensApi : 3. upload over HTTPS
+AppOpensApi ..> AppOpenDao : 4. mark SYNCED
+AppOpenDao --> AppOpenEntity
+```
+
+#### Repository — Samuel Charry
+
+The ViewModel depends on a repository interface. The implementation decides whether the data comes from the local database or from the remote API.
+
+```mermaid
+classDiagram
+direction TB
+class TodayViewModel
+class AppOpenRepository {
+  <<interface>>
+  +observeWeeklyOpens() Flow~Int~
+  +recordOpen()
+}
+class AppOpenRepositoryImpl {
+  -dao: AppOpenDao
+  -api: AppOpensApi
+}
+class AppOpenDao {
+  <<Local data source>>
+}
+class AppOpensApi {
+  <<Remote data source>>
+}
+TodayViewModel --> AppOpenRepository : depends on interface
+AppOpenRepositoryImpl ..|> AppOpenRepository
+AppOpenRepositoryImpl --> AppOpenDao
+AppOpenRepositoryImpl --> AppOpensApi
+```
+
+#### Singleton — Mateo Cante
+
+A single Room database instance is shared by all repositories, which avoids several open connections to the same file.
+
+```mermaid
+classDiagram
+direction TB
+class RoomDatabase {
+  <<abstract>>
+}
+class AppDatabase {
+  <<Singleton>>
+  -INSTANCE: AppDatabase
+  +getInstance(context) AppDatabase
+  +appOpenDao() AppOpenDao
+  +attendanceDao() AttendanceDao
+  +groupingDao() GroupingDao
+}
+class AppOpenRepositoryImpl
+class AttendanceRepositoryImpl
+AppDatabase --|> RoomDatabase
+AppOpenRepositoryImpl ..> AppDatabase : getInstance()
+AttendanceRepositoryImpl ..> AppDatabase : getInstance()
+```
+
+#### Observer — Isabela Mantilla
+
+The DAO emits a new value every time the table changes, the ViewModel republishes it as UI state, and the screen recomposes without any manual refresh.
+
+```mermaid
+classDiagram
+direction LR
+class AppOpenDao {
+  <<Subject>>
+  +observeOpensSince(weekStart) Flow~Int~
+}
+class TodayViewModel {
+  <<Observer>>
+  +uiState: StateFlow~TodayUiState~
+}
+class TodayScreen {
+  <<Observer>>
+  +collectAsState()
+}
+AppOpenDao ..> TodayViewModel : emits on every change
+TodayViewModel ..> TodayScreen : emits new UI state, recomposes
+```
+
+#### DAO — Juan Triviño
+
+Each DAO is an interface with annotated methods. Room generates the SQL code, so the repositories call plain methods and never write queries.
+
+```mermaid
+classDiagram
+direction LR
+class AppOpenRepositoryImpl
+class AppOpenDao {
+  <<Dao interface>>
+  +insert(open: AppOpenEntity)
+  +observeOpensSince(weekStart: String) Flow~Int~
+  +getPending() List~AppOpenEntity~
+  +markSynced(id: String)
+}
+class AppOpenEntity {
+  <<Entity>>
+  +id: String
+  +weekStart: String
+  +openedAt: Long
+  +syncStatus: String
+}
+class AppDatabase {
+  <<Singleton>>
+}
+AppOpenRepositoryImpl --> AppOpenDao : calls methods, no SQL
+AppOpenDao ..> AppOpenEntity : reads and writes
+AppDatabase --> AppOpenDao : provides
+```
+
+#### Architectural tactics
+
+**Local cache and retries (availability).** The local database buffers every write, and the sync worker retries failed uploads until the backend confirms them.
+
+**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore.
+
+```mermaid
+classDiagram
+direction LR
+class ClientRequest {
+  +Authorization: Bearer idToken
+}
+class VerifyToken {
+  <<Middleware>>
+  +verifyIdToken()
+}
+class RequireAdmin {
+  <<Middleware>>
+  +checkRole()
+}
+class Handler {
+  <<Cloud Function>>
+}
+class Firestore {
+  <<External service>>
+}
+ClientRequest --> VerifyToken
+VerifyToken --> RequireAdmin : valid token
+RequireAdmin --> Handler : admin role (admin endpoints)
+Handler --> Firestore
+```
+
+**Asynchronous I/O (performance).** Database and network calls run in coroutines on the IO dispatcher, so the main thread only draws the UI.
+
+**Schema migrations (maintainability).** Each schema change ships with a Room `Migration`, so existing teacher data survives app updates.
+
+```mermaid
+classDiagram
+direction LR
+class AppDatabase {
+  <<Singleton>>
+  +version: Int
+}
+class Migration_1_2 {
+  <<Migration>>
+  +migrate(db)
+}
+class SchemaV1 {
+  <<Old schema>>
+}
+class SchemaV2 {
+  <<New schema>>
+}
+SchemaV1 --> Migration_1_2 : existing data
+Migration_1_2 --> SchemaV2 : data preserved
+AppDatabase ..> Migration_1_2 : addMigrations()
+```
+
 [↑ Back to top](#table-of-contents)
 
 ---
