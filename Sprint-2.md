@@ -619,8 +619,6 @@ AppDatabase --> AperturaDao : aperturaDao()
 
 **Local cache and retries (availability).** The local database buffers every write, and the sync worker retries failed uploads until the backend confirms them.
 
-**Asynchronous I/O (performance).** Database and network calls run in coroutines on the IO dispatcher, so the main thread only draws the UI.
-
 **Schema migrations (maintainability).** Each schema change ships with a Room `Migration`, so existing teacher data survives app updates.
 
 ```mermaid
