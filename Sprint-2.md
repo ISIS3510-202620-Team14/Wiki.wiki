@@ -219,8 +219,9 @@ Better visualization: [Architectural Patterns Diagram]()
 
 #### Component Interaction Diagram
 
-![Component Interaction Diagram (Kotlin)](images/component-diagram-kotlin.png)
-<img width="900" height="873" alt="repository_pattern_class_diagram_aperturas" src="https://github.com/user-attachments/assets/20b3daac-be68-45b3-9da9-19498cb5d4f3" />
+<img width="900" height="481" alt="Copia de ENAd-Movil-diagrams-VF-Component – Kotlin" src="https://github.com/user-attachments/assets/f965535e-92f5-4427-9ad4-e9a9e8d1bbb3" />
+
+
 
 Better visualization: [Component Interaction Diagram]()
 
