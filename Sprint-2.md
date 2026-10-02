@@ -212,7 +212,7 @@ Better visualization: [Domain Model](https://drive.google.com/file/d/1j3whZOFTTd
 
 ### 3.3 Architecture design
 
-The app has two independent clients (Kotlin and Flutter) that share one Firebase backend, so there is no single general architecture. Each client is documented in its own subsection, with its architectural patterns diagram and its component interaction diagram.
+The app has two independent clients (Kotlin and Flutter) that share one Firebase backend, so there is no single general architecture. This section documents the **architectural patterns** and the component structure of each client. The design patterns and tactics are documented in section 3.4.
 
 #### 3.3.1 Kotlin client
 
@@ -224,53 +224,14 @@ Better visualization: [Architectural Patterns Diagram - Kotlin](https://drive.go
 
 **Rationale:** the Kotlin client follows MVVM as its structure: Jetpack Compose screens observe a UI state exposed by a ViewModel, and the ViewModel reaches the data through repositories. On top of it, the client is offline-first with an outbox: every write lands in Room first and the sync worker uploads it to the serverless Cloud Functions backend when there is connectivity. Both choices fit rural schools with intermittent 4G and Wi-Fi, because the teacher can keep working without a connection and nothing is lost when the network drops.
 
-##### Component Interaction Diagram - Kotlin
+| Architectural pattern | Where it appears | Responsible |
+| --- | --- | --- |
+| MVVM | View → ViewModel (UI state) → repositories / model | All team members |
+| Offline-first with outbox | Local database first, sync worker uploads pending rows | Santiago Quiroz |
 
-<img width="900" height="481" alt="Copia de ENAd-Movil-diagrams-VF-Component – Kotlin" src="https://github.com/user-attachments/assets/f965535e-92f5-4427-9ad4-e9a9e8d1bbb3" />
+The diagrams below use the app opens feature (BQ #6) as the example.
 
-Better visualization: [Component Interaction Diagram - Kotlin](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
-
-**Rationale:** the Kotlin client is organized in four layers: View, ViewModel, Model and Firebase. Each screen has its own ViewModel that exposes a UI state, and the ViewModels reach the data through repositories using interfaces, so screens never touch Room or the network directly. The repositories read and write the local data source (Room, DAOs and the outbox), call the Cloud Functions API over HTTPS, and use the Firebase module for sign-in. The sync worker is triggered when pending data appears and uploads it when there is connectivity. Dependencies only point downward, which makes each layer replaceable and testable on its own.
-
-#### 3.3.2 Flutter client
-
-##### Architectural Patterns Diagram - Flutter
-
-_TODO: add the diagram._
-
-**Rationale:** _TODO: describe the architectural patterns of the Flutter client (MVVM with ChangeNotifier, offline-first with outbox in sqflite and workmanager) and why they fit the connectivity of rural schools._
-
-##### Component Interaction Diagram - Flutter
-
-_TODO: add the diagram._
-
-**Rationale:** _TODO_
-
-### 3.4 Design patterns and architectural tactics
-
-Patterns and tactics are documented per client. The tactics of the shared backend appear in their own subsection (3.4.3), because they apply to both clients. The diagrams use the app opens feature (BQ #6) as the example.
-
-#### 3.4.1 Kotlin client
-
-![Design patterns and architectural tactics (Kotlin client)](images/patterns-and-tactics.png)
-
-Better visualization: [Design patterns and architectural tactics Diagram]()
-
-**Rationale:** the target schools have intermittent connectivity, so *Offline-first with outbox* and *Local cache and retries* guarantee that no record is lost when the network drops. *MVVM*, *Repository* and *DAO* separate screens, business logic and storage, so each layer can change or be tested on its own. The *Singleton* database avoids opening several Room instances, and the *Observer* (Flow / StateFlow) keeps the screens in sync with the local data without manual refreshes. *Asynchronous I/O* keeps the UI responsive on low-end devices, and *Schema migrations* preserve teachers' data when the database changes between versions.
-
-| Name | Kind | Where it appears | Responsible |
-| --- | --- | --- | --- |
-| MVVM | Architectural pattern | View → ViewModel (UI state) → repositories / model | All team members |
-| Offline-first with outbox | Architectural pattern | Local database first, sync worker uploads pending rows | Santiago Quiroz |
-| Repository | Design pattern | One repository per area of data (attendance, groupings, app opens, …) | _TODO_ |
-| Singleton | Design pattern | Single instance of the Room database | Santiago Quiroz |
-| Observer | Design pattern | `Flow` / `StateFlow` observed by the screens | _TODO_ |
-| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | _TODO_ |
-| Local cache and retries | Availability tactic | Local database as buffer; sync worker retries failed uploads | _TODO_ |
-| Asynchronous I/O | Performance tactic | Database and network work off the main thread | _TODO_ |
-| Schema migrations | Maintainability tactic | Room migrations keep existing data when the schema changes | _TODO_ |
-
-##### MVVM — All team members
+###### MVVM — All team members
 
 The screen only observes a UI state exposed by its ViewModel, and the ViewModel asks the repository for data, so the UI never touches storage or the network. Every member applies it in the screens and ViewModels of their own features.
 
@@ -299,7 +260,7 @@ TodayViewModel --> TodayUiState : exposes
 TodayViewModel --> AppOpenRepository : requests data
 ```
 
-##### Offline-first with outbox — Santiago Quiroz
+###### Offline-first with outbox — Santiago Quiroz
 
 Every event is saved first in the local database as a pending row. The sync worker uploads the pending rows when there is connectivity and the backend confirms them.
 
@@ -335,6 +296,57 @@ SyncWorker ..> AppOpensApi : 3. upload over HTTPS
 AppOpensApi ..> AppOpenDao : 4. mark SYNCED
 AppOpenDao --> AppOpenEntity
 ```
+
+##### Component Interaction Diagram - Kotlin
+
+<img width="900" height="481" alt="Copia de ENAd-Movil-diagrams-VF-Component – Kotlin" src="https://github.com/user-attachments/assets/f965535e-92f5-4427-9ad4-e9a9e8d1bbb3" />
+
+Better visualization: [Component Interaction Diagram - Kotlin](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
+
+**Rationale:** the Kotlin client is organized in four layers: View, ViewModel, Model and Firebase. Each screen has its own ViewModel that exposes a UI state, and the ViewModels reach the data through repositories using interfaces, so screens never touch Room or the network directly. The repositories read and write the local data source (Room, DAOs and the outbox), call the Cloud Functions API over HTTPS, and use the Firebase module for sign-in. The sync worker is triggered when pending data appears and uploads it when there is connectivity. Dependencies only point downward, which makes each layer replaceable and testable on its own.
+
+#### 3.3.2 Flutter client
+
+##### Architectural Patterns Diagram - Flutter
+
+_TODO: add the diagram._
+
+**Rationale:** _TODO: describe the architectural patterns of the Flutter client and why they fit the connectivity of rural schools._
+
+| Architectural pattern | Where it appears | Responsible |
+| --- | --- | --- |
+| MVVM | Widgets → ViewModel with `ChangeNotifier` → repositories / model | All team members |
+| Offline-first with outbox | sqflite first, `workmanager` uploads pending rows | _TODO_ |
+
+_TODO: keep only the patterns that are really implemented in the Flutter client._
+
+##### Component Interaction Diagram - Flutter
+
+_TODO: add the diagram._
+
+**Rationale:** _TODO_
+
+### 3.4 Design patterns and architectural tactics
+
+This section documents the **design patterns** and the **architectural tactics** of each client. The architectural patterns (MVVM and offline-first with outbox) are in section 3.3. The tactics of the shared backend appear in 3.4.3, because they apply to both clients. The diagrams use the app opens feature (BQ #6) as the example.
+
+#### 3.4.1 Kotlin client
+
+![Design patterns and architectural tactics (Kotlin client)](images/patterns-and-tactics.png)
+
+Better visualization: [Design patterns and architectural tactics Diagram]()
+
+**Rationale:** *Repository* and *DAO* separate the business logic from the storage, so each layer can change or be tested on its own. The *Singleton* database avoids opening several Room instances, and the *Observer* (Flow / StateFlow) keeps the screens in sync with the local data without manual refreshes. As tactics, *Local cache and retries* keep the data safe when the network drops, *Asynchronous I/O* keeps the UI responsive on low-end devices, and *Schema migrations* preserve teachers' data when the database changes between versions.
+
+| Name | Kind | Where it appears | Responsible |
+| --- | --- | --- | --- |
+| Repository | Design pattern | One repository per area of data (attendance, groupings, app opens, …) | _TODO_ |
+| Singleton | Design pattern | Single instance of the Room database | Santiago Quiroz |
+| Observer | Design pattern | `Flow` / `StateFlow` observed by the screens | _TODO_ |
+| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (attendance, groupings, app opens, …) that hide the SQL queries from the repositories and expose results as `Flow` | _TODO_ |
+| Local cache and retries | Availability tactic | Local database as buffer; sync worker retries failed uploads | _TODO_ |
+| Asynchronous I/O | Performance tactic | Database and network work off the main thread | _TODO_ |
+| Schema migrations | Maintainability tactic | Room migrations keep existing data when the schema changes | _TODO_ |
 
 ##### Singleton — Santiago Quiroz
 
@@ -475,14 +487,12 @@ AppDatabase ..> Migration_1_2 : addMigrations()
 
 #### 3.4.2 Flutter client
 
-_TODO: add the patterns and tactics diagram of the Flutter client._
+_TODO: add the design patterns and tactics diagram of the Flutter client._
 
 **Rationale:** _TODO: explain why these patterns and tactics were chosen for the Flutter client._
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| MVVM | Architectural pattern | Widgets → ViewModel with `ChangeNotifier` → repositories / model | All team members |
-| Offline-first with outbox | Architectural pattern | sqflite first, `workmanager` uploads pending rows | _TODO_ |
 | Observer | Design pattern | `ChangeNotifier` notifies the widgets that listen to it | _TODO_ |
 | Local cache and retries | Availability tactic | sqflite as buffer; `workmanager` retries failed uploads | _TODO_ |
 | Asynchronous I/O | Performance tactic | Dart `async` / `await` keeps database and network work off the UI flow | _TODO_ |
