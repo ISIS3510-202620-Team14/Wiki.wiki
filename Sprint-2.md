@@ -332,10 +332,6 @@ This section documents the **design patterns** and the **architectural tactics**
 
 #### 3.4.1 Kotlin client
 
-![Design patterns and architectural tactics (Kotlin client)](images/patterns-and-tactics.png)
-
-Better visualization: [Design patterns and architectural tactics Diagram]()
-
 **Rationale:** *Repository* and *DAO* separate the business logic from the storage, so each layer can change or be tested on its own. The *Singleton* database avoids opening several Room instances, and the *Observer* (Flow / StateFlow) keeps the screens in sync with the local data without manual refreshes. As tactics, *Local cache and retries* keep the data safe when the network drops, *Asynchronous I/O* keeps the UI responsive on low-end devices, and *Schema migrations* preserve teachers' data when the database changes between versions.
 
 | Name | Kind | Where it appears | Responsible |
