@@ -191,10 +191,10 @@ Both clients share the same backend on Google Cloud (Firebase project `enad-movi
 
 #### Architecture Diagram (deployment view)
 
-[DeploymentDiagram](<img width="900" height="428" alt="ENAd-Movil-diagrams-VF-Deployment" src="https://github.com/user-attachments/assets/613d95a2-66e7-4f5d-95ee-48a400c4f9c5" />)
+(<img width="900" height="428" alt="ENAd-Movil-diagrams-VF-Deployment" src="https://github.com/user-attachments/assets/613d95a2-66e7-4f5d-95ee-48a400c4f9c5" />)
  />
 
-Better visualization: [Deployment Diagram]()
+Better visualization: [Deployment Diagram](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
 **Rationale:** the system has two clients that share one Firebase backend. Both run the same MVVM structure and keep a local SQLite database, because the target schools have intermittent connectivity: every write lands in the device first and waits in the outbox until the sync worker can reach Cloud Functions. Authentication goes through Firebase Authentication and its ID token is sent as bearer to Cloud Functions, which validate it before touching Firestore. Using Firebase managed services keeps the operational load of the team low, and having two clients on the same endpoints avoids duplicating business logic on the server.
 
