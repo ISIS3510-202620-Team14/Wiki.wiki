@@ -229,9 +229,6 @@ _TODO: add the Flutter component diagram and its rationale._
 
 ### 3.4 Design patterns and architectural tactics
 
-> [!NOTE]
-> **Scope:** the patterns and tactics documented in this section are implemented in the **Kotlin client** and in the shared backend. Only *MVVM* and *Offline-first with outbox* are also present in the Flutter client, and the table below shows the Flutter equivalent of each one. The diagrams use the app opens feature (BQ #6) as the example, and the class names are those of the Kotlin code.
-
 ![Design patterns and architectural tactics (Kotlin client)](images/patterns-and-tactics.png)
 
 Better visualization: [Design patterns and architectural tactics Diagram]()
