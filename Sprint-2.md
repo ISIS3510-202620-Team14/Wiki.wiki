@@ -199,7 +199,7 @@ Better visualization: [Deployment Diagram](https://drive.google.com/file/d/1j3wh
 
 #### Domain Model
 
-![Domain Model](images/domain-model.png)
+![Domain Model](<img width="900" height="387" alt="ENAd-Movil-diagrams-VF-Domain model" src="https://github.com/user-attachments/assets/59a44938-2cc7-434c-bf0b-69303da2b405" />)
 
 Better visualization: [Domain Model]()
 
