@@ -613,11 +613,7 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 | Service Layer | Design pattern | `GroupingAnalyticsService` and `GroupService` encapsulate all HTTP calls to Cloud Functions; ViewModels never do network I/O directly | Juan Triviño |
 | Singleton | Design pattern | `AuthTokenStore` uses Dart's factory-constructor singleton to hold the session token and uid, shared by all services | Juan Triviño |
 | Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
-| Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flu
-[2-service-layer.pdf](https://github.com/user-attachments/files/32985667/2-service-layer.
-<img width="1793" height="1037" alt="5-singleton-authtoken" src="https://github.com/user-attachments/assets/fe03a4d5-38a9-42a0-a2df-62353d1909fe" />
-pdf)
-tter team |
+| Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
 
 ##### Factory Method — Samuel Charry
 
@@ -638,6 +634,8 @@ tter team |
 ##### Singleton — Juan Triviño
 
 `AuthTokenStore` uses Dart's factory-constructor singleton pattern: a single private instance is created once and returned by every `AuthTokenStore()` call. It holds the session token and uid after login, and all services read `authHeaders` from it.
+
+<img width="900" alt="Singleton pattern diagram" src="https://github.com/user-attachments/assets/fe03a4d5-38a9-42a0-a2df-62353d1909fe" />
 
 #### 3.4.3 Shared backend (both clients)
 
