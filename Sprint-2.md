@@ -605,31 +605,88 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 
 [Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
-The linked Factory Method diagram documents Samuel Charry's implemented design pattern. Other Flutter patterns should be added with their own code-backed diagrams by the responsible members.
-
-<img width="260" height="84" alt="image" src="https://github.com/user-attachments/assets/0e6456be-ca94-4d6a-8e5d-388a4cc3d015" />
-
-
-Factory Method keeps activity creation separate from the shared planning and analytics flow. `ChangeNotifier` updates the screen when ViewModel state changes. Service calls use `async` and `await` so the interface stays responsive. Local caching and background retries are not implemented in this Flutter client.
+**Rationale:** *Factory Method* keeps activity creation separate from the shared planning and analytics flow. *Strategy* lets the recommendation algorithm swap between grouping methods based on historical data without changing the dialog or the widget. *Service Layer* isolates every HTTP call behind dedicated service classes, so ViewModels never touch the network directly. *Singleton* ensures a single `AuthTokenStore` instance holds the session token for all services. *Observer* (`ChangeNotifier` + `ListenableBuilder`) keeps every screen in sync with its ViewModel state without manual refreshes. As a tactic, *Asynchronous I/O* (`async` / `await`) prevents service calls from blocking the interface. Local caching and background retries are not implemented in this Flutter client.
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
 | Factory Method | Design pattern | `ActivityCreator` creates library or custom activities through one planning flow | Samuel Charry |
-| Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
-| Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
 | Strategy | Design pattern | `GroupingAnalyticsService.recommend()` selects between automatic and manual grouping based on historical event data, with configurable class-size tolerance thresholds | Juan Triviño |
 | Service Layer | Design pattern | `GroupingAnalyticsService` and `GroupService` encapsulate all HTTP calls to Cloud Functions; ViewModels never do network I/O directly | Juan Triviño |
 | Singleton | Design pattern | `AuthTokenStore` uses Dart's factory-constructor singleton to hold the session token and uid, shared by all services | Juan Triviño |
+| Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
+| Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
+
+##### Factory Method — Samuel Charry
+
+<img width="260" height="84" alt="image" src="https://github.com/user-attachments/assets/0e6456be-ca94-4d6a-8e5d-388a4cc3d015" />
+
+`ActivityCreator` decides whether to build a library activity or a custom activity through a single planning flow. The ViewModel calls the creator without knowing which concrete type will be returned.
+
+##### Strategy — Juan Triviño
+
+`GroupingAnalyticsService.recommend()` collects historical grouping events and selects the method (automatic or manual) that teachers adopted most often for a given subject and class size. The tolerance threshold changes with the class size (±3 if ≤10, ±5 if ≤25, ±8 if >25), so the algorithm adapts without changing the widget or the dialog.
+
+<img width="900" alt="Strategy pattern diagram" src="https://github.com/user-attachments/assets/1ae5dd8e-b085-490a-99a5-b090257e7e19" />
+
+##### Service Layer — Juan Triviño
+
+`GroupService` and `GroupingAnalyticsService` encapsulate every HTTP call to Cloud Functions. ViewModels delegate all network I/O to these services and never build requests or parse responses directly. Both services get their authorization headers from the shared `AuthTokenStore` singleton.
+
+##### Singleton — Juan Triviño
+
+`AuthTokenStore` uses Dart's factory-constructor singleton pattern: a single private instance is created once and returned by every `AuthTokenStore()` call. It holds the session token and uid after login, and all services read `authHeaders` from it.
 
 #### 3.4.3 Shared backend (both clients)
 
-**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints. 
-
+**Rationale:** *Middleware / Chain of Responsibility* ensures that every request passes through authentication and role checking before reaching the business logic, and that every error is caught and formatted consistently. *Module Pattern* keeps each domain (students, groups, analytics, etc.) in its own Express app, so modules can evolve independently without affecting each other. *Authenticate and authorize actors* is the security tactic that protects student data: the Firebase ID token is verified and the user's role is checked before any Firestore operation.
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
+| Authenticate and authorize actors | Security tactic | Each request carries the Firebase ID token; `autenticar` middleware verifies it and checks the role before touching Firestore | Flutter team and backend team |
 | Middleware / Chain of Responsibility | Design pattern | Each Express module chains `autenticar` → route handlers → `manejarErrores`; the analytics module (`analitica/index.js`) follows the same pattern | Juan Triviño (analytics module), Santiago Quiroz (auth middleware) |
 | Module Pattern | Design pattern | Each domain is an independent Express app exported from its own folder and registered as a separate Cloud Function in `functions/index.js` | Juan Triviño (analytics module), all backend contributors |
+
+##### Authenticate and authorize actors (security)
+
+Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints.
+
+```mermaid
+classDiagram
+direction LR
+class ClientRequest {
+  +Authorization: Bearer idToken
+}
+class VerifyToken {
+  <<Middleware>>
+  +verifyIdToken()
+}
+class RequireAdmin {
+  <<Middleware>>
+  +checkRole()
+}
+class Handler {
+  <<Cloud Function>>
+}
+class Firestore {
+  <<External service>>
+}
+ClientRequest --> VerifyToken
+VerifyToken --> RequireAdmin : valid token
+RequireAdmin --> Handler : admin role (admin endpoints)
+Handler --> Firestore
+```
+
+##### Middleware / Chain of Responsibility — Juan Triviño, Santiago Quiroz
+
+Each Express module chains three stages: `autenticar` verifies the token and enriches `req.usuario`, the route handler validates the payload and executes the business logic, and `manejarErrores` catches any `ErrorApi` or unexpected error and returns a consistent JSON response. The analytics module (`analitica/index.js`) follows the same chain as the other modules.
+
+<img width="900" alt="Middleware Chain of Responsibility diagram" src="https://github.com/user-attachments/assets/b8fb7e34-19f6-4786-96cd-63fd9064391a" />
+
+##### Module Pattern — Juan Triviño, all backend contributors
+
+Each domain is an independent Express app in its own folder (`estudiantes/`, `grupos/`, `profesores/`, `analitica/`, etc.). Each one exports an `app` that is registered as a separate Cloud Function in `functions/index.js` with its own memory, timeout and instance limits. Adding a new domain means creating a new folder and one line in `index.js`, without touching existing modules.
+
+[↑ Back to top](#table-of-contents)
 
 ---
 
