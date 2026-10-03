@@ -1192,8 +1192,12 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 * **Sprint 2**: Develop (scan feature, BQ #6 Type 2 refine and implement: weekly app opens card in the "Hoy" screen with local storage and sync, `appOpens` function and other functions in Firebase, Auth feature connection with Kotlin repo), architectural patterns diagram (Kotlin), Repository design pattern diagram, wiki development.
 
 ### Mateo Cante
-* **MS6**:
-* **MS7**:
-* **Sprint 2**:
+Mateo Cante
 
+* MS6: Icons and imagen
+* MS7: Classification screens of the Kotlin client: Reading and Math classification views, student lists with filter by group, unexpected student list, classification per student and navigation between the screens (branch `lect_mate_classification`).
+* Sprint 2:
+   * Backend: groups CRUD (create, list, detail, edit, delete, and add or remove students), teacher routes (list, create, detail and by school), registration with the teacher role, active field and several institutions with their campuses, schools with automatic id and school validation for students, welcome email on registration through the external Brevo API (email client and template), BQ #9 (`classificationSessions` function: session upload and the admin report of minutes per 25 students) with its tests, and a script to seed the Firebase emulators with test data.
+   * Front end (Kotlin): registration with institutions and campuses and the welcome email notice, classification screen with real students filtered by the teacher's institutions and by grade, BQ #9 (classification timer, sessions sent with WorkManager and the admin "Clasificación" report), debug mode against the local Firebase emulators, and the Repository (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`) and Facade (`AuthFacade`) design patterns.
+   * Wiki: BQ #9 detail and analytics pipeline entry, Repository and Facade patterns, and the email API in the deployment diagram.
 [↑ Back to top](#table-of-contents)
