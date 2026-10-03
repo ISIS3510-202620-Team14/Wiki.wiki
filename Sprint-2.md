@@ -329,6 +329,18 @@ AperturasViewModel --> AperturasRepository : observarSemana()
 RegistrarAperturaEffect ..> AperturasRepository : registrar()
 ```
 
+###### MVVM — Sebastian Rodriguez
+
+The Kotlin app follows MVVM. The View only draws the state and sends events. The ViewModel holds the state and decides what to do with each event. The Model (repositories, DAOs and entities) reads and writes the data. In the features below, a ViewModel never touches Room or the network directly, and a screen never calls a repository.
+
+**Context-aware suggestion (Today screen).** [Teacherhomescreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/Teacherhomescreen.kt) is the View. It asks for the location permission, reads `ContextoHoyViewModel.uiState` with `collectAsStateWithLifecycle()` and draws [ContextoSesionCard](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ContextoSesionCard.kt), which only receives the state and the callbacks `onAceptar`, `onCambiar` and `onElegir`. [ContextoHoyViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ContextoHoyViewModel.kt) keeps the state in a `MutableStateFlow<ContextoHoyUiState>` and exposes it as a read-only `StateFlow`. It calls [ContextoRepository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/ContextoRepository.kt) to download the catalog, register the presence at the campus, suggest the group of the day and save the teacher's confirmation. The card has no logic: the choice between suggestion, manual list and confirmed group is made in the ViewModel.
+
+**Worked hours (Hours screen).** [HorasScreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/horas/HorasScreen.kt) and [RegistrarHorasSheet](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/horas/RegistrarHorasSheet.kt) are the View. [HorasViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/horas/HorasViewModel.kt) combines the days that come from Room with the day being edited into a single `HorasUiState`, and offers `abrirDia`, `cambiarHoras`, `cambiarMotivo`, `guardar` and `cerrar`. The rules that depend on the data live in the Model: [HorasRepository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/HorasRepository.kt) decides if there is a suggestion (presence at the campus and attendance recorded, capped by the time at the campus). The rules that depend on what the teacher typed live in `RegistroDiaUi`: whether the reason is required and whether the Save button is enabled. When the teacher edits the value, the ViewModel marks it as manual.
+
+**Grouping sessions (BQ #2).** Creating a group in the Groups tab goes through `GruposViewModel.agregarGrupo()`, which calls `SesionAgrupacionRepository.registrar()`. The admin report follows the same path: `ReporteSincronizacionSection` (View), `ReporteSincronizacionViewModel` (ViewModel), and `CloudFunctionsApi.reporteSesionesAgrupacion()` (Model).
+
+**Model.** Room entities and DAOs ([ContextoEntities](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/local/entity/ContextoEntities.kt), [ContextoDao](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/local/dao/ContextoDao.kt)), repositories, the location data source and the domain models ([ContextoSesion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/domain/model/ContextoSesion.kt)). Because the state always flows from the Model to the View, the screens keep working offline: the data comes from Room, and the network only refreshes it.
+
 ###### Offline-first with outbox — Santiago Quiroz
 
 Every event is saved first in the local database as a pending row. The sync worker uploads the pending rows when there is connectivity and the backend confirms them.
@@ -405,13 +417,13 @@ This section documents the **design patterns** and **architectural tactics** cur
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository`. And Contexto Repository y Horas Repository | Sebastian Rodriguez |
+| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository`, plus `ContextoRepository` and `HorasRepository` for the context-aware feature | Sebastian Rodriguez |
 | Singleton | Design pattern | `AppDatabase.obtener()` (single Room instance with `@Volatile` and double-checked locking) and the Kotlin `object`s `FirebaseModule`, `CloudFunctionsApi` and `SyncScheduler` | Santiago Quiroz |
-| Observer | Design pattern | `Flow` from the DAO → `StateFlow` in the ViewModel → `collectAsStateWithLifecycle()` in the screen. And in HorasView Model, the DAO flow goes to combine and StateIn until a StateFlow | Sebastian Rodriguez |
-| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (`EstudianteDao`, `AsistenciaDao`, `SesionAgrupacionDao`, `AperturaDao`) that hide the SQL from the repositories. Also in COntexto DAO and SesionAgrupacionDAO| Sebastian Rodriguez - Santiago Quiroz |
+| Observer | Design pattern | `Flow` from the DAO → `StateFlow` in the ViewModel → `collectAsStateWithLifecycle()` in the screen. In `HorasViewModel`, the DAO flow goes through `combine` and `stateIn` until it becomes a `StateFlow` | Sebastian Rodriguez |
+| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (`EstudianteDao`, `AsistenciaDao`, `SesionAgrupacionDao`, `AperturaDao`) that hide the SQL from the repositories. Also `ContextoDao` and `SesionAgrupacionDao` | Sebastian Rodriguez - Santiago Quiroz |
 | Local cache and retries | Availability tactic | Room as buffer with `PENDING` / `SYNCED` / `FAILED`; `SyncWorker` retries with WorkManager backoff | Kotlin Sub-group |
 | Asynchronous I/O | Performance tactic | Room `suspend` functions and `Flow`, network calls wrapped in `withContext(Dispatchers.IO)`, background work in WorkManager | Kotlin Sub-group |
-| Schema migrations | Maintainability tactic | `AppDatabase` version 3 with `MIGRACION_1_2` and `MIGRACION_2_3` | Kotlin Sub-group |
+| Schema migrations | Maintainability tactic | `AppDatabase` version 5 with `MIGRACION_1_2`, `MIGRACION_2_3`, `MIGRACION_3_4` and `MIGRACION_4_5` | Kotlin Sub-group |
 
 ##### Singleton — Santiago Quiroz
 
@@ -1082,20 +1094,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 #### Architecture Pattern Implementation
 
-#### Architecture Pattern — Sebastian Rodriguez
-
-The Kotlin app follows MVVM. The View only draws the state and sends events. The ViewModel holds the state and decides what to do with each event. The Model (repositories, DAOs and entities) reads and writes the data. In the features below, a ViewModel never touches Room or the network directly, and a screen never calls a repository.
-
-**Context-aware suggestion (Today screen).** [Teacherhomescreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/Teacherhomescreen.kt) is the View. It asks for the location permission, reads `ContextoHoyViewModel.uiState` with `collectAsStateWithLifecycle()` and draws [ContextoSesionCard](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ContextoSesionCard.kt), which only receives the state and the callbacks `onAceptar`, `onCambiar` and `onElegir`. [ContextoHoyViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ContextoHoyViewModel.kt) keeps the state in a `MutableStateFlow<ContextoHoyUiState>` and exposes it as a read-only `StateFlow`. It calls [ContextoRepository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/ContextoRepository.kt) to download the catalog, register the presence at the campus, suggest the group of the day and save the teacher's confirmation. The card has no logic: the choice between suggestion, manual list and confirmed group is made in the ViewModel.
-
-**Worked hours (Hours screen).** [HorasScreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/horas/HorasScreen.kt) and [RegistrarHorasSheet](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/mainnadmovil/feature/horas/RegistrarHorasSheet.kt) are the View. [HorasViewModel](https://gb.com/ISIS3510-20262b/main/app/src/main/java/com/enad/enadmovil/feature/horas/HorasViewModel.kt) combines tdays that come from d into a single`HorasUiState`, and offers `abrirDia`, `cambiarHoras`,            `cambiarMotivo`, `gus that depend on thedata live in the Model: [HorasRepository](https://github.com/ISIS3202620-Team14/front_main/java/com/enad/enadmovil/data/repository/HorasRepository.kt) decides if there is a suggestion (presence recorded, capped bythe time at the campus). The rules that depend on what the teacher typed live in `Regis is required andwhether the Save button is enabled. When the teacher edits the value,
-the ViewModel marks
-
-**Grouping sessions n the Groups tab goes through `GruposViewModel.agregarGrupo()`, which calls
-`SesionAgrupacionRepin report follows the same path: `ReporteSincronizacionSection` (View),
-`ReporteSincronizaci`CloudFunctionsApi.reporteSesionesAgrupacion()` (Model).
-
-**Model.** Room entities and DAOs ([ContextoEntities](https://github.com/ISIS3510-202620-Tain/app/src/main/java/com/enad/enadmovil/data/local/entity/ContextoEntities.kt), [ContextoDao](https:Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/local/dao/ContextoDao.kt)), repositce and the domainmodels ([ContextoSesion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/md/enadmovil/domain/model/ContextoSesion.kt)). Because the state always flows from the Model to the View, the scre data comes fromRoom, and the network only refreshes it.
+* [Architecture Pattern — Sebastian Rodriguez](Sprint-2#mvvm--sebastian-rodriguez)
 * [Architecture Pattern — Santiago Quiroz]()
 * [Architecture Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Architecture Pattern — Isabela Mantilla]()
@@ -1104,7 +1103,7 @@ the ViewModel marks
 
 #### Design Pattern Implementation
 
-* [Design Pattern — Sebastian Rodriguez]()
+* [Design Pattern — Sebastian Rodriguez](Sprint-2#repository--sebastian-rodriguez)
 * [Design Pattern — Santiago Quiroz]()
 * [Design Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Design Pattern — Isabela Mantilla]()
@@ -1116,7 +1115,7 @@ the ViewModel marks
 #### Features Implementation
 
 * **Features Sebastian Rodriguez**
-  * [Feature 1 — Sebastian Rodriguez]()
+  * [Feature 1 — Sebastian Rodriguez](Sprint-2#features-and-associated-functionalities)
   * [Feature 2 — Sebastian Rodriguez]()
 * **Features Santiago Quiroz**
   * [Feature 1 — Santiago Quiroz]()
@@ -1134,7 +1133,7 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 
 ### 5.6 Special Features Implementation
 
-* [Special Feature — Sebastian Rodriguez]()
+* [Special Feature — Sebastian Rodriguez](Sprint-2#special-features-and-associated-functionalities)
 * [Special Feature — Santiago Quiroz]()
 * [Special Feature — Samuel Charry: student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
 * [Special Feature — Isabela Mantilla]()
@@ -1164,7 +1163,7 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 ### Sebastian Rodriguez
 * **MS6**:
 * **MS7**:
-* **Sprint 2**:
+* **Sprint 2**: BQ #2 (grouping sessions sync and admin report) front and back, special feature of context-aware session suggestion by location and schedule (campus coordinates, group schedules, worked hours endpoint), Repository, DAO and Observer patterns, MVVM, and the BQ #2 analytics pipeline.
 
 ### Isabela Mantilla
 * **MS6**: Navigation Patterns and Wiki organization
