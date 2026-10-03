@@ -405,10 +405,10 @@ This section documents the **design patterns** and **architectural tactics** cur
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository` | _TODO_ |
+| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository`. And Contexto Repository y Horas Repository | Sebastian Rodriguez |
 | Singleton | Design pattern | `AppDatabase.obtener()` (single Room instance with `@Volatile` and double-checked locking) and the Kotlin `object`s `FirebaseModule`, `CloudFunctionsApi` and `SyncScheduler` | Santiago Quiroz |
-| Observer | Design pattern | `Flow` from the DAO → `StateFlow` in the ViewModel → `collectAsStateWithLifecycle()` in the screen | _TODO_ |
-| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (`EstudianteDao`, `AsistenciaDao`, `SesionAgrupacionDao`, `AperturaDao`) that hide the SQL from the repositories | Sebastian Rodriguez - Santiago Quiroz |
+| Observer | Design pattern | `Flow` from the DAO → `StateFlow` in the ViewModel → `collectAsStateWithLifecycle()` in the screen. And in HorasView Model, the DAO flow goes to combine and StateIn until a StateFlow | Sebastian Rodriguez |
+| DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (`EstudianteDao`, `AsistenciaDao`, `SesionAgrupacionDao`, `AperturaDao`) that hide the SQL from the repositories. Also in COntexto DAO and SesionAgrupacionDAO| Sebastian Rodriguez - Santiago Quiroz |
 | Local cache and retries | Availability tactic | Room as buffer with `PENDING` / `SYNCED` / `FAILED`; `SyncWorker` retries with WorkManager backoff | Kotlin Sub-group |
 | Asynchronous I/O | Performance tactic | Room `suspend` functions and `Flow`, network calls wrapped in `withContext(Dispatchers.IO)`, background work in WorkManager | Kotlin Sub-group |
 | Schema migrations | Maintainability tactic | `AppDatabase` version 3 with `MIGRACION_1_2` and `MIGRACION_2_3` | Kotlin Sub-group |
