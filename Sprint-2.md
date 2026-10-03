@@ -272,7 +272,9 @@ Both clients share the same backend on Google Cloud (Firebase project `enad-movi
 
 #### **Overall Architecture Diagram**
 <img width="452" height="272" alt="ENAd-Movil-diagrams-VF-Overall Architecture drawio" src="https://github.com/user-attachments/assets/9f49c901-0ec9-4490-bb42-a8e02cf1b054" />
+
 This is a Diagram that describes the technology in a graphic way
+
 Better visualization: [Overal Diagram](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22YkdKzVdIeFTxds5z4Sds%22%7D)
 
 ### 3.2 Architecture
@@ -1008,7 +1010,8 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 | Singleton | Design pattern | `AuthTokenStore` uses Dart's factory-constructor singleton to hold the session token and uid, shared by all services | Juan Triviño |
 | Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
 | Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
-
+| Repository | Design pattern | `StudentsRepository` hides the HTTP calls behind methods named for the domain (`setLevel`, `withdraw`, `fetchStudents`), so `ClassificationViewModel` never builds a request or sees raw JSON | Isabela Mantilla|
+| Adapter | Design pattern | StudentApiAdapter.toDomain() translates the backend's vocabulary into the Student format.| Isabela Mantilla|
 
 ##### Factory Method — Samuel Charry
 [Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
@@ -1036,6 +1039,7 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 <img width="900" alt="Singleton pattern diagram" src="https://github.com/user-attachments/assets/fe03a4d5-38a9-42a0-a2df-62353d1909fe" />
 
 Repository — Isabela Mantilla
+
 <img width="522" height="62" alt="ENAd-Movil-diagrams-VF-Repository Flutter drawio" src="https://github.com/user-attachments/assets/fa7bd36d-3d04-4d3e-8ab0-83d7e0fc4b40" />
 
 We use Repository in a similar way to Kotlin, to keep the architecture uniform across both clients, but ours is not as robust: it has no DAO, because there is no local database (Room) behind it yet. StudentsRepository only talks to the Cloud Function directly, if the backend changes, only this class changes, but unlike Kotlin's repositories, there is no local cache to fall back on if the request fails.
@@ -1043,6 +1047,7 @@ We use Repository in a similar way to Kotlin, to keep the architecture uniform a
 Better visualization: [Repository Design Pattern Diagram - Flutter](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22di1KO9kqfF7-qSjY2RIW%22%7D)
 
 Adapter — Isabela Mantilla
+
 
 <img width="522" height="62" alt="ENAd-Movil-diagrams-VF-Adapter Flutter drawio" src="https://github.com/user-attachments/assets/d531341e-5e47-4666-85d1-898d5db7b142" />
 
