@@ -378,111 +378,8 @@ Separating screen state from service calls keeps the interface simple. The scann
 
 ##### Component Interaction Diagram - Flutter
 
-```mermaid
-classDiagram
-direction LR
-class AuthGate {
-  <<Widget>>
-}
-class LoginView {
-  <<View>>
-}
-class LoginViewModel {
-  <<ChangeNotifier>>
-}
-class AuthApi {
-  <<Service>>
-}
-class CloudFunctions {
-  <<Backend: register and login>>
-}
-class FirebaseAuth {
-  <<Firebase SDK>>
-}
-class HomeShell {
-  <<Widget>>
-}
-class HoyView {
-  <<View>>
-}
-class HomeViewModel {
-  <<ChangeNotifier>>
-}
-class StudentsViewModel {
-  <<In-memory state>>
-}
-class GruposView {
-  <<View>>
-}
-class GruposViewModel {
-  <<In-memory state>>
-}
-class HorasView {
-  <<View>>
-}
-class HorasViewModel {
-  <<In-memory state>>
-}
-class ActivitiesView {
-  <<View>>
-}
-class ActivitiesViewModel {
-  <<ChangeNotifier>>
-}
-class ActivityCreator {
-  <<Factory Method>>
-}
-class AnalyticsService {
-  <<Service>>
-}
-class FirebaseFirestore {
-  <<Firebase SDK>>
-}
-class FirebaseAnalytics {
-  <<Firebase SDK>>
-}
-class ScannerView {
-  <<View>>
-}
-class ScannerViewModel {
-  <<ChangeNotifier>>
-}
-class StudentListScanner {
-  <<Service>>
-}
-class ImagePicker {
-  <<Camera plugin>>
-}
-class TextRecognizer {
-  <<On-device ML Kit>>
-}
-AuthGate --> AuthApi : observes auth state
-AuthGate --> LoginView : signed out
-AuthGate --> HomeShell : signed in
-LoginView --> LoginViewModel : observes state
-LoginViewModel --> AuthApi : login
-AuthApi --> CloudFunctions : HTTP request
-AuthApi --> FirebaseAuth : custom token
-HomeShell --> HoyView : main tab
-HomeShell --> GruposView : groups tab
-HomeShell --> HorasView : hours tab
-HoyView --> HomeViewModel : observes state
-HomeViewModel --> StudentsViewModel : student data
-GruposView --> GruposViewModel : observes state
-HorasView --> HorasViewModel : observes state
-HoyView --> ActivitiesView : opens
-ActivitiesView --> ActivitiesViewModel : observes state
-ActivitiesViewModel --> ActivityCreator : plans activity
-ActivityCreator --> AnalyticsService : records selection
-ActivitiesViewModel --> AnalyticsService : reads counts
-AnalyticsService --> FirebaseFirestore : event counts
-AnalyticsService --> FirebaseAnalytics : logs events
-HoyView --> ScannerView : opens
-ScannerView --> ScannerViewModel : observes state
-ScannerViewModel --> StudentListScanner : scans list
-StudentListScanner --> ImagePicker : takes photo
-StudentListScanner --> TextRecognizer : reads text on phone
-```
+<img width="839" height="447" alt="image" src="https://github.com/user-attachments/assets/c618acd5-3090-4fa5-8011-e561deb91f53" />
+
 
 **Rationale:** the diagram follows actual calls in the Flutter code. Views observe their ViewModels, which delegate work to services or factories. Authentication reaches Cloud Functions and Firebase Auth; activity analytics reaches Firestore and Firebase Analytics; the scanner reaches the camera and on-device OCR. The group, hours and student ViewModels keep their current demonstration data in memory, so the diagram does not imply that those screens persist or synchronize data yet.
 
@@ -727,37 +624,6 @@ Factory Method keeps activity creation separate from the shared planning and ana
 #### 3.4.3 Shared backend (both clients)
 
 **Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints. 
-
-Responsible: Flutter team and backend team (middleware implemented in `functions/estudiantes/auth.js`, used by all modules including `analitica/index.js`).
-
-
-```mermaid
-classDiagram
-direction LR
-class ClientRequest {
-  +Authorization: Bearer idToken
-}
-class VerifyToken {
-  <<Middleware>>
-  +verifyIdToken()
-}
-class RequireAdmin {
-  <<Middleware>>
-  +checkRole()
-}
-class Handler {
-  <<Cloud Function>>
-}
-class Firestore {
-  <<External service>>
-}
-ClientRequest --> VerifyToken
-VerifyToken --> RequireAdmin : valid token
-RequireAdmin --> Handler : admin role (admin endpoints)
-Handler --> Firestore
-```
-
-[↑ Back to top](#table-of-contents)
 
 
 | Name | Kind | Where it appears | Responsible |
