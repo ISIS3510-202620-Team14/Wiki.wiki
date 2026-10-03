@@ -1189,7 +1189,7 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 ### Santiago Quiroz
 * **MS6**: High fidelity prototype (Login screen), Value Proposition of the SolutioN
 * **MS7**: Enhanced Value Proposition - Screen "Hoy" Teacher Menu - Screen reports foundations - Screen Login - Kotlin Video
-## **Sprint 2**
+#### **Sprint 2**
 
 * **Front end (Kotlin):** scan feature, BQ #6 Type 2 refinement and implementation through the weekly app-opens card in the "Hoy" screen with local persistence and synchronization, Login/Auth feature implementation and connection with the Kotlin repository and Firebase backend, BQ #4 implementation for activity usage analytics (library vs. teacher-created activities) with Firestore event tracking, persistent history and usage percentages, activities screen and integration with the teacher home, and integration and debugging of the Kotlin application with Firebase services.
 
