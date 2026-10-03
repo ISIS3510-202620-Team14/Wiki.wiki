@@ -67,16 +67,15 @@ Short working summary of the types used in this wiki (replace with the course de
 * **Type 4:** insights aimed at third parties.
  * **Type 5:** smart feature driven by collected data. The app uses historical records to make a prediction or recommendation that changes its own behavior for the user, adapting the interface automatically instead of just displaying a metric.
 
-### **1.3 Detail of Each BQ**
+**Question:** Each week, what percentage of grouping sessions created on a device are not synced with the backend within 24 hours (or end in an error), by platform (Kotlin/Flutter), app version and connectivity at creation (online/offline)?
 
-#### **BQ #2 (Type 1) — Sebastian Rodriguez**
+**Why this is a Type 1 question:** The answer cannot be calculated on a single phone. A session is created on the teacher's device, and it only counts as late when the backend receives it more than 24 hours after it was created. So the metric needs the sessions of all teachers in one place, and it is read by the admin, not by the teacher who created them.
 
-**Question:** How many grouping sessions are created by teachers each week?
+**Expected usage of the answer:** ENAd works in rural schools where connectivity is intermittent, so grouping sessions are often created offline and uploaded later. The admin and the team use the weekly percentage to see whether offline-first sync is reliable. They also use the breakdown to see whether late or failed sessions concentrate on one platform, one app version or sessions created offline, and fix that first.
 
-**Why this is a Type 1 question:** _TODO_
+The current report is available only to admins and starts from the first week with data. The current week is marked as provisional because its sessions still have time to sync. The week starts on Monday in Colombia time. A session counts as late when the time between its creation on the device and its arrival at the backend is more than 24 hours. A session the backend rejected counts as an error.
 
-**Expected usage of the answer:** _TODO_
-
+The implementation is in [GruposViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/grupos/GruposViewModel.kt), [SesionAgrupacionRepository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/SesionAgrupacionRepository.kt), [SyncWorker](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/sync/SyncWorker.kt), [ReporteSincronizacionViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/admin/ReporteSincronizacionViewModel.kt), [ReporteSincronizacion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/admin/ReporteSincronizacion.kt), and the backend function [agrupaciones](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/agrupaciones/index.js).
 ---
 
 #### BQ #4 (Type 2) — Samuel Charry
