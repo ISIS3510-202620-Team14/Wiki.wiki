@@ -4,12 +4,12 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
 
 ## Table of contents
 
-* ### [Micro Sprints](#micro-sprints)
-* ### [1. Business Questions](#1-business-questions)
+* **[Micro Sprints](#micro-sprints)**
+* **[1. Business Questions](#1-business-questions)**
   * [**1.1 Summary table**](#11-summary-table)
   * [**1.2 Question types**](#12-question-types)
   * [**1.3 Detail of each BQ**](#13-detail-of-each-bq)
-* ### [2. Analytics Pipeline](#2-analytics-pipeline)
+* **[2. Analytics Pipeline](#2-analytics-pipeline)**
   * [**2.1 Data Source**](#21-data-source)
   * [**2.2 Data Ingestion**](#22-data-ingestion)
   * [**2.3 Data Integration**](#23-data-integration)
@@ -17,7 +17,7 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
   * [**2.5 Data Computation**](#25-data-computation)
   * [**2.6 Data Visualization**](#26-data-visualization)
   * [**2.7 BQs in the analytics pipeline**](#27-bqs-in-the-analytics-pipeline)
-* ### [3. Architectural Design](#3-architectural-design)
+* **[3. Architectural Design](#3-architectural-design)**
   * [**3.1 Technology stack overview**](#31-technology-stack-overview-and-general-architecture-diagram)
   * [**3.2 Architecture**](#32-architecture)
   * [**3.3 Architecture design**](#33-architecture-design)
@@ -27,11 +27,11 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
     * [**3.4.1 Kotlin client**](#341-kotlin-client)
     * [**3.4.2 Flutter client**](#342-flutter-client)
     * [**3.4.3 Shared backend (both clients)**](#343-shared-backend-both-clients)
-* ### [4. Functionalities and Features](#4-list-of-functionalities-and-features)
-* ### [5. Implementation](#5-implementation)
-* ### [6. Ethics Video](#6-ethics-video)
-* ### [7. Milestones](#7-milestones)
-* ### [8. Contributions](#8-contributions)
+* **[4. Functionalities and Features](#4-list-of-functionalities-and-features)**
+* **[5. Implementation](#5-implementation)**
+* **[6. Ethics Video](#6-ethics-video)**
+* **[7. Milestones](#7-milestones)**
+* **[8. Contributions](#8-contributions)**
 
 ## Micro Sprints
 
