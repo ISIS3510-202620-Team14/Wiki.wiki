@@ -1179,6 +1179,11 @@ The classification screen times how long the teacher takes to classify students 
 
 ### 5.1 Repositories
 
+#### Releases
+* [Kotlin Release](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/releases/tag/v.1.1.1)
+* [Flutter Release](https://github.com/ISIS3510-202620-Team14/front_end_flutter/releases/tag/FrontFlutterV.2.0)
+* [Firebase Backend Release](https://github.com/ISIS3510-202620-Team14/firebase_backend/releases/tag/BackendV.0.0)
+#### Repositories
 * [Kotlin client repository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin)
 * [Flutter client repository](https://github.com/ISIS3510-202620-Team14/front_end_flutter)
 * [Backend repository (Firebase Cloud Functions)](https://github.com/ISIS3510-202620-Team14/firebase_backend)
