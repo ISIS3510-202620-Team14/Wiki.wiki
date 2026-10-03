@@ -639,43 +639,14 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 
 #### 3.4.3 Shared backend (both clients)
 
-**Rationale:** *Middleware / Chain of Responsibility* ensures that every request passes through authentication and role checking before reaching the business logic, and that every error is caught and formatted consistently. *Module Pattern* keeps each domain (students, groups, analytics, etc.) in its own Express app, so modules can evolve independently without affecting each other. *Authenticate and authorize actors* is the security tactic that protects student data: the Firebase ID token is verified and the user's role is checked before any Firestore operation.
+**Authenticate and authorize actors (security).** Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints.
+
+**Rationale:** *Middleware / Chain of Responsibility* ensures that every request passes through authentication and role checking before reaching the business logic, and that every error is caught and formatted consistently. *Module Pattern* keeps each domain (students, groups, analytics, etc.) in its own Express app, so modules can evolve independently without affecting each other.
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| Authenticate and authorize actors | Security tactic | Each request carries the Firebase ID token; `autenticar` middleware verifies it and checks the role before touching Firestore | Juan Triviño (analytics module), Santiago Quiroz (auth middleware) |
 | Middleware / Chain of Responsibility | Design pattern | Each Express module chains `autenticar` → route handlers → `manejarErrores`; the analytics module (`analitica/index.js`) follows the same pattern | Juan Triviño (analytics module), Santiago Quiroz (auth middleware) |
 | Module Pattern | Design pattern | Each domain is an independent Express app exported from its own folder and registered as a separate Cloud Function in `functions/index.js` | Juan Triviño (analytics module), all backend contributors |
-
-##### Authenticate and authorize actors — Juan Triviño, Santiago Quiroz
-
-Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints.
-
-```mermaid
-classDiagram
-direction LR
-class ClientRequest {
-  +Authorization: Bearer idToken
-}
-class VerifyToken {
-  <<Middleware>>
-  +verifyIdToken()
-}
-class RequireAdmin {
-  <<Middleware>>
-  +checkRole()
-}
-class Handler {
-  <<Cloud Function>>
-}
-class Firestore {
-  <<External service>>
-}
-ClientRequest --> VerifyToken
-VerifyToken --> RequireAdmin : valid token
-RequireAdmin --> Handler : admin role (admin endpoints)
-Handler --> Firestore
-```
 
 ##### Middleware / Chain of Responsibility — Juan Triviño, Santiago Quiroz
 
