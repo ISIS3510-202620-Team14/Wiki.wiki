@@ -77,6 +77,7 @@ Short working summary of the types used in this wiki (replace with the course de
 The current report is available only to admins and starts from the first week with data. The current week is marked as provisional because its sessions still have time to sync. The week starts on Monday in Colombia time. A session counts as late when the time between its creation on the device and its arrival at the backend is more than 24 hours. A session the backend rejected counts as an error.
 
 The implementation is in [GruposViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/grupos/GruposViewModel.kt), [SesionAgrupacionRepository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/SesionAgrupacionRepository.kt), [SyncWorker](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/sync/SyncWorker.kt), [ReporteSincronizacionViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/admin/ReporteSincronizacionViewModel.kt), [ReporteSincronizacion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/admin/ReporteSincronizacion.kt), and the backend function [agrupaciones](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/agrupaciones/index.js).
+
 ---
 
 #### BQ #4 (Type 2) — Samuel Charry
