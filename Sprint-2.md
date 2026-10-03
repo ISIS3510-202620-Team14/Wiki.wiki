@@ -1054,12 +1054,15 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 | Feature # | Feature | Functionality # | Functionality | View | Requirement(s) met | Rationale | Contributor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | F #1 | Grouping sessions sync and report (BQ #2) | F1.1 | When a teacher creates a group, the app records a grouping session on the device and uploads it in the background when there is a connection. An admin sees each week the percentage of sessions that did not reach the backend within 24 hours or ended in an error, by platform, app version and connectivity at creation. | Teacher: Groups tab, create group. Admin: Reports tab, "Sincronización de agrupaciones". | Local storage (Room as an outbox with PENDING / SYNCED / FAILED), eventual connectivity (WorkManager sync with retries, safe to retry without duplicates), asynchronous work (coroutines and background worker). | Rural schools have intermittent connectivity, so sessions are created offline and uploaded days later. The report tells the admin how reliable that offline-first sync is and where it fails, so the team can fix it. | Sebastian Rodriguez |
-| F #2 | Student classification and classification time (BQ #9) | F2.1 | The teacher classifies their students by level in Reading or Math with real data: the app shows only the institutions the teacher belongs to, then their students filtered by grade (or all), with their current level, sex and age. | Teacher: Home, "Lectura" / "Matemáticas" cards (Classification screen). | Security (the backend only returns students of the teacher's own institutions and rejects others with 403), Repository layer (the ViewModel never calls the API directly), fast filtering (grade filter applied in memory, no new request per chip). | Teachers work in several rural schools, so they need to see only their own students, grouped the way they teach them. | Mateo Cante |
-| F #2 | | F2.2 | While the teacher classifies, the app measures the active time of each pass over an institution's list (only in the foreground, until the last classification) and uploads the session in the background. An admin sees the average minutes per 25 students for each teacher and each institution, filtered by subject. | Teacher: Classification screen (silent timing). Admin: Reports tab, "Clasificación". | Eventual connectivity (sessions queued with WorkManager and sent when there is a connection, safe to retry without duplicates), validation (the backend checks the school belongs to the teacher and that the active time is possible), privacy (only times and counts are stored, no data about each child). | It shows whether the classification module speeds up the process or slows it down compared with paper, so the foundation can decide whether to improve it. | Mateo Cante || F #3 | | F3.1 | | | | | |
-| F #4 | | F4.1 | | | | | |
+| F #1 | | F1.2 | Groups are created on the device first and then synced with the backend: new groups are created through the groups API when there is a connection, deleted groups disappear at once and are removed from the backend later, and the groups the teacher already has in the backend are imported. | Teacher: Groups tab (list, create, view and edit group). | Local storage (Room, with a migration that adds the remote id, the sync state and a soft delete), eventual connectivity (the sync worker uploads pending creations and deletions), external backend (REST API of the groups function). | The teacher can organize groups in the classroom without a connection, and the groups are not lost when the phone is changed. | Sebastian Rodriguez |
+| F #2 | Weekly app opens card (BQ #6) | F2.1 | The Today screen shows how many times the teacher opened the app this week out of a goal of two, and reminds them to come back while they are below it. Each open is saved on the device and uploaded in the background, and opens less than 5 minutes apart count as one. | Teacher: Today tab, "Uso de la app esta semana" card. | Answers a Type 2 question (BQ #6), local storage (Room, the count is a local query that also works offline), eventual connectivity (WorkManager uploads pending opens in batches), asynchronous work (the card updates from a Room `Flow` without refreshing). | It turns a habit metric into feedback the teacher sees in daily use, without needing a connection. | Santiago Quiroz |
+| F #2 | | F2.2 | The teacher signs in with email and password, and the app opens the screen of their role (teacher or admin). The Firebase session is kept on the device and its ID token is sent to every backend request. Accounts with a role that has no screen yet are not let in, and the app says why. | Login screen (login mode). | Authentication (login through the backend and sign-in to Firebase Authentication with a custom token), security (the ID token is checked by the backend on every request), local storage (the Firebase Auth session is kept on the device). | Student data is private, so every request is tied to a verified teacher. The role decides which screens the person can reach. | Santiago Quiroz |
+| F #3 | | F3.1 | | | | | |
+| F #4 | Subject screens and classification by level (Flutter) | F4.1 | For each subject (Matemáticas and Lectura) the teacher sees the students grouped by level, can filter by grade, and sees how many students of the class are active. Students without a level appear in "Sin evaluar" and withdrawn students in "Fuera del colegio". | Teacher (Flutter): Matemáticas and Lectura screens. | Local state and ViewModel shared between both screens (`StudentsViewModel`), subject-specific level scales (6 levels for math and 6 for reading). | The teacher can see at a glance at which level each student is in each subject, which is the base to form the groups. | Isabela Mantilla |
+| F #4 | | F4.2 | The admin sees the most-used activities ranked from most to least used, with how many times each one was planned and its share of the total (BQ #11). | Flutter: "Actividades más usadas" screen (admin). | Answers a Type 4 question (BQ #11), external backend (`GET /analytics/top-activities`, admin only). | It tells third parties which activities the teachers really use with the children. | Isabela Mantilla |
 | F #5 | | F5.1 | | | | | |
 | F #5 | | F5.2 | | | | | |
-| F #6 | | F6.1 | | | | | |
+| F #6 | Classification time (BQ #9) | F6.1 | The classification screen times how long the teacher takes to classify students (only while the app is in the foreground). When the teacher finishes, the session is uploaded in the background, and the admin sees the average minutes needed to classify 25 students for each teacher and institution. | Teacher: Classification screen. Admin: Reports tab, "Clasificación". | Answers a Type 3 question (BQ #9), eventual connectivity (WorkManager job with retries, no duplicates), asynchronous work. | It shows whether classifying students with the app helps or slows down the teacher's process. | Mateo Cante |
 
 ### Special Features and associated functionalities
 
@@ -1068,8 +1071,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 | SF #1 | Context-aware session suggestion by location and schedule | SF1.1 | When the teacher opens the app within 150 m of one of their campuses on a day with planned hours, the app suggests the campus and group of the day. The teacher confirms or changes it. The app also suggests the worked hours of the day only if the teacher was at the campus and recorded attendance, capped by the time spent at the campus. The teacher can edit the value and must give a reason if it is lower than planned. | Teacher: Today screen (suggestion card) and Hours screen (register hours). | Sensor (location with the fused provider, a single foreground reading, no background tracking), local storage (campuses, group schedules, presence, daily context and hours in Room), eventual connectivity (works offline from the downloaded catalog, hours are synced later), privacy (coordinates are never stored or sent, only the time at the campus). | It saves the teacher from setting up the session and reporting hours by hand, using context the app already has. The suggestion is only a proposal, the teacher always decides. | Sebastian Rodriguez |
 | SF #2 | Welcome email through an external email service (Brevo) | SF2.1 | When a teacher registers, the backend builds a welcome email with their name and the institutions and campuses they chose, and sends it through the Brevo transactional email API. If the email fails, the account is still created. | Teacher: registration (Login screen in register mode). | External service (Brevo REST API over HTTPS), security (the API key lives in Secret Manager, never in the app or the code), resilience (a failed email never breaks the registration), input safety (user names are escaped before going into the HTML). | It confirms to new teachers that their account and institutions were set up correctly, without adding any step for them. | Mateo Cante |
 | SF #2 | | SF2.2 | The registration response tells the app whether the email was sent, and the app shows the teacher a notice to check their inbox only when it really was sent. | Teacher: Login screen, right after registering. | External service feedback to the user, eventual connectivity (registration needs a connection; the app never claims an email was sent if it was not). | The teacher knows what to expect, so a missing email is not confused with a failed registration. | Mateo Cante |
-| SF #2 | | SF2.1 | | | | | |
-| SF #3 | | SF3.1 | | | | | |
+| SF #3 | Attendance roster import with the camera and offline OCR (Kotlin) | SF3.1 | In the attendance screen the teacher takes a photo of the paper roster. The app reads it on the phone with ML Kit text recognition, rebuilds each row (name, code, grade and age) and shows the detected students so the teacher can review them before importing. | Teacher: Attendance screen (camera and "Lista escaneada" dialog). | Sensor (camera with CameraX, the permission is explained before it is requested and detected again when the teacher grants it from Settings), smart feature (on-device text recognition plus a parser that groups the text fragments into rows and ignores headers), eventual connectivity (the model is embedded, so it works without internet). | Many rural schools keep the roster on paper. Importing it by photo saves typing the whole class, and the photo never leaves the phone. | Santiago Quiroz |
 | SF #4 | | SF4.1 | | | | | |
 | SF #5 | | SF5.1 | | | | | |
 | SF #6 | | SF6.1 | | | | | |
@@ -1084,36 +1086,36 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 ### 5.1 Repositories
 
-* [Kotlin client repository]()
-* [Flutter client repository]()
-* [Backend repository (Firebase Cloud Functions)]()
+* [Kotlin client repository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin)
+* [Flutter client repository](https://github.com/ISIS3510-202620-Team14/front_end_flutter)
+* [Backend repository (Firebase Cloud Functions)](https://github.com/ISIS3510-202620-Team14/firebase_backend)
 
 ### 5.2 BQs Implementation
 
 #### Business Question Implementation in the backend
 
 * [BQ #2 · Type 1 — Sebastian Rodriguez](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/agrupaciones/index.js)
-* [BQ #6 · Type 2 — Santiago Quiroz]()
+* [BQ #6 · Type 2 — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/appOpens/index.js)
 * [BQ #4 · Type 2 — Samuel Charry](Sprint-2#bq-4-type-2--samuel-charry)
-* [BQ #11 · Type 4 — Isabela Mantilla]()
+* [BQ #11 · Type 4 — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/analitica/index.js)
 * [BQ #14 · Type 5 — Juan Triviño]()
-* [BQ #9 · Type 3 — Mateo Cante]()
+* [BQ #9 · Type 3 — Mateo Cante](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/clasificaciones/index.js)
 
 ### 5.3 Analytics pipeline Implementation
 
 * [Analytics pipeline · BQ #2 · Type 1 — Sebastian Rodriguez](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/SesionAgrupacionRepository.kt)
-* [Analytics pipeline · BQ #6 · Type 2 — Santiago Quiroz]()
+* [Analytics pipeline · BQ #6 · Type 2 — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/AperturasRepository.kt)
 * [Analytics pipeline · BQ #4 · Type 2 — Samuel Charry](Sprint-2#bq-4-pipeline--samuel-charry)
-* [Analytics pipeline · BQ #11 · Type 4 — Isabela Mantilla]()
+* [Analytics pipeline · BQ #11 · Type 4 — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/top_activities_service.dart)
 * [Analytics pipeline · BQ #14 · Type 5 — Juan Triviño]()
-* [Analytics pipeline · BQ #9 · Type 3 — Mateo Cante]()
+* [Analytics pipeline · BQ #9 · Type 3 — Mateo Cante](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ClasificacionViewModel.kt)
 
 ### 5.4 Proposed Architecture Implementation
 
 #### Architecture Pattern Implementation
 
 * [Architecture Pattern — Sebastian Rodriguez](Sprint-2#mvvm--sebastian-rodriguez)
-* [Architecture Pattern — Santiago Quiroz]()
+* [Architecture Pattern — Santiago Quiroz](Sprint-2#offline-first-with-outbox--santiago-quiroz)
 * [Architecture Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Architecture Pattern — Isabela Mantilla]()
 * [Architecture Pattern — Juan Triviño]()
@@ -1122,11 +1124,11 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 #### Design Pattern Implementation
 
 * [Design Pattern — Sebastian Rodriguez](Sprint-2#repository--sebastian-rodriguez)
-* [Design Pattern — Santiago Quiroz]()
+* [Design Pattern — Santiago Quiroz](Sprint-2#singleton--santiago-quiroz)
 * [Design Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Design Pattern — Isabela Mantilla]()
 * [Design Pattern — Juan Triviño]()
-* [Design Pattern — Mateo Cante]()
+* [Design Pattern — Mateo Cante](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/auth/AuthFacade.kt): Facade (`AuthFacade`) and Repository (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`).
 
 ### 5.5 Features and functionalities Implementation
 
@@ -1134,13 +1136,14 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 * **Features Sebastian Rodriguez**
   * [Feature 1 — Sebastian Rodriguez](Sprint-2#features-and-associated-functionalities): implementation of BQ #2. Grouping sessions are saved on the device and uploaded in the background, and the admin sees each week the percentage that did not sync within 24 hours.
+  * [Feature 2 — Sebastian Rodriguez](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/GruposRemotosRepository.kt): groups created on the device first and synced with the backend (create, delete and import).
 * **Features Santiago Quiroz**
-  * [Feature 1 — Santiago Quiroz]()
-  * [Feature 2 — Santiago Quiroz]()
-Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Sprint-2#bq-4-type-2--samuel-charry).
+  * [Feature 1 — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/AperturasSemanaCard.kt): implementation of BQ #6. The Today screen shows the weekly app-opens card with the goal of two opens and a reminder, backed by Room and uploaded in the background.
+  * [Feature 2 — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/auth/Authviewmodel.kt): login connected to the backend and Firebase Authentication, with the role-based navigation and the session kept on the device.
+* **Features Samuel Charry**: [Authentication](Samuel-Charry-Patterns) and [activity planning and usage](Sprint-2#bq-4-type-2--samuel-charry).
 * **Features Isabela Mantilla**
-  * [Feature 1 — Isabela Mantilla]()
-  * [Feature 2 — Isabela Mantilla]()
+  * [Feature 1 — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/classification_view.dart): Matemáticas and Lectura screens with the students grouped by level and filtered by grade.
+  * [Feature 2 — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/top_activities_view.dart): implementation of BQ #11. Ranking of the most-used activities with count and percentage, read from the admin analytics endpoint.
 * **Features Juan Triviño**
   * [Feature 1 — Juan Triviño]()
   * [Feature 2 — Juan Triviño]()
@@ -1151,11 +1154,12 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 ### 5.6 Special Features Implementation
 
 * [Special Feature — Sebastian Rodriguez](Sprint-2#special-features-and-associated-functionalities): context-aware suggestion of the campus, group and worked hours from the teacher's location and schedule.
-* [Special Feature — Santiago Quiroz]()
+* [Special Feature — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/scan/ScanViewModel.kt): attendance roster import with the phone camera (CameraX) and on-device text recognition (ML Kit), with a parser that turns the text into students and a review dialog before importing.
 * [Special Feature — Samuel Charry: student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
 * [Special Feature — Isabela Mantilla]()
 * [Special Feature — Juan Triviño]()
 * [Special Feature — Mateo Cante: welcome email through the external Brevo API](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/correo/brevo.js): when a teacher registers, the backend sends a welcome email with their institutions and campuses, and the app shows whether it was sent.
+
 [↑ Back to top](#table-of-contents)
 
 ---
@@ -1181,19 +1185,18 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 * **MS7**: Teacher screens of the Kotlin client: Groups, Hours and My data (branches `pantalla-grupos-profesor`, `pantalla-horas-profesor` and `pantalla-misdatos-profesor`).
 * **Sprint 2**:
   * **Backend**: students CRUD with progress by subject and level, institutions CRUD, BQ #2 (`groupings` function: session upload with the sync delay and the admin weekly report), campus coordinates and group schedules with their validation for the context-aware feature, and the `workedHours` function (daily worked-hours reports and admin summary) with its tests and deployment.
-  * **Front end (Kotlin)**: BQ #2 (grouping sessions saved in Room and uploaded by WorkManager, admin sync report) and the special feature of context-aware suggestion: location data source, campus and group catalog cached in Room for offline use, presence at the campus, suggestion card on the Today screen, suggestion of worked hours with a reason when they are below the plan, sync of the hours to the backend, and the Room migrations 3 to 4 and 4 to 5. Verified end to end on the emulator, including offline.
+  * **Front end (Kotlin)**: BQ #2 (grouping sessions saved in Room and uploaded by WorkManager, admin sync report), sync of the groups with the backend (create, delete and import, EnadDatabase migration to version 2), BQ #14 in the Kotlin client (grouping events in Room, recommendation badge) and the special feature of context-aware suggestion: location data source, campus and group catalog cached in Room for offline use, presence at the campus, suggestion card on the Today screen, suggestion of worked hours with a reason when they are below the plan, sync of the hours to the backend, and the Room migrations 3 to 4 and 4 to 5. Verified end to end on the emulator, including offline.
   * **Wiki**: BQ #2 detail and analytics pipeline, deployment, domain model and component diagrams for the MVVM architecture, and the Repository, DAO, Observer and MVVM patterns.
 
 ### Isabela Mantilla
 * **MS6**: Navigation Patterns and Wiki organization
 * **MS7**: Sub-group Flutter Subjects Screens and Prototype video edition
-* **Sprint 2**: BQ #11, Overall Architecture Diagram, Analytics pipeline Dashboard/Hoy, Implementation Subjects features front and back, Implementation special feature type 2 BQs and editing ethics video.
+* **Sprint 2**: BQ #11 (admin endpoint `GET /analytics/top-activities`, the activity title added to the events, and the Flutter "Actividades más usadas" screen), Overall Architecture Diagram, Analytics pipeline Dashboard/Hoy, Matemáticas and Lectura screens with the students grouped by level, and editing the ethics video.
 
 ### Juan Triviño
 * **MS6**:
 * **MS7**:
 * **Sprint 2**: BQ #14 Type 5 (smart grouping recommendation). Backend: analytics Cloud Function (`analitica/index.js`) with POST and GET `/grouping-events` endpoints storing events in Firestore. Flutter: `GroupingAnalyticsService` (event tracking and recommendation algorithm), `GroupingMethodSelector` widget with recommendation badge, `CreateGroupDialog` integration, `GroupService` and `AuthTokenStore` (singleton) services. Design patterns: Strategy, Service Layer, Singleton (Flutter), Middleware and Module Pattern (backend). Wiki: BQ #14 detail, analytics pipeline entry, design patterns documentation.
-
 
 ### Samuel Charry
 * **MS6**: The [high-fidelity prototype](https://samuelcharry.github.io/Enad-movil-final/) is linked in the MS6 page.
@@ -1203,22 +1206,17 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 ### Santiago Quiroz
 * **MS6**: High fidelity prototype (Login screen), Value Proposition of the SolutioN
 * **MS7**: Enhanced Value Proposition - Screen "Hoy" Teacher Menu - Screen reports foundations - Screen Login - Kotlin Video
-#### **Sprint 2**
-
-* **Front end (Kotlin):** scan feature, BQ #6 Type 2 refinement and implementation through the weekly app-opens card in the "Hoy" screen with local persistence and synchronization, Login/Auth feature implementation and connection with the Kotlin repository and Firebase backend, BQ #4 implementation for activity usage analytics (library vs. teacher-created activities) with Firestore event tracking, persistent history and usage percentages, activities screen and integration with the teacher home, and integration and debugging of the Kotlin application with Firebase services.
-
-* **Backend / Firebase integration:** integration and validation of the Kotlin application with the existing Firebase Cloud Functions and Firestore services, including authentication, app-opens analytics, grouping analytics and activity analytics data flows, as well as the Firestore security rules required for BQ #4 analytics events.
-
-* **Architecture / documentation:** architectural patterns diagram for the Kotlin application, Repository design pattern diagram, analysis and documentation of the application's architecture, and Wiki development and maintenance, including documentation of implemented BQs, analytics flows, architectural patterns, and Kotlin implementation details.
-
+* **Sprint 2**:
+  * **Front end (Kotlin):** attendance roster import with the camera and offline OCR (CameraX, ML Kit and the list parser), BQ #6 Type 2 refinement and implementation through the weekly app-opens card in the "Hoy" screen with local persistence and synchronization, Login/Auth feature implementation and connection with the Kotlin repository and Firebase backend, BQ #4 implementation for activity usage analytics (library vs. teacher-created activities) with Firestore event tracking, persistent history and usage percentages, activities screen and integration with the teacher home, and integration and debugging of the Kotlin application with Firebase services.
+  * **Backend / Firebase integration:** integration and validation of the Kotlin application with the existing Firebase Cloud Functions and Firestore services, including authentication, app-opens analytics, grouping analytics and activity analytics data flows, as well as the Firestore security rules required for BQ #4 analytics events.
+  * **Architecture / documentation:** architectural patterns diagram for the Kotlin application, Repository design pattern diagram, analysis and documentation of the application's architecture, and Wiki development and maintenance, including documentation of implemented BQs, analytics flows, architectural patterns, and Kotlin implementation details.
 
 ### Mateo Cante
-Mateo Cante
+* **MS6**: Icons and imagen
+* **MS7**: Classification screens of the Kotlin client: Reading and Math classification views, student lists with filter by group, unexpected student list, classification per student and navigation between the screens (branch `lect_mate_classification`).
+* **Sprint 2**:
+  * Backend: groups CRUD (create, list, detail, edit, delete, and add or remove students), teacher routes (list, create, detail and by school), registration with the teacher role, active field and several institutions with their campuses, schools with automatic id and school validation for students, welcome email on registration through the external Brevo API (email client and template), BQ #9 (`classificationSessions` function: session upload and the admin report of minutes per 25 students) with its tests, and a script to seed the Firebase emulators with test data.
+  * Front end (Kotlin): registration with institutions and campuses and the welcome email notice, classification screen with real students filtered by the teacher's institutions and by grade, BQ #9 (classification timer, sessions sent with WorkManager and the admin "Clasificación" report), debug mode against the local Firebase emulators, and the Repository (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`) and Facade (`AuthFacade`) design patterns.
+  * Wiki: BQ #9 detail and analytics pipeline entry, Repository and Facade patterns, and the email API in the deployment diagram.
 
-* MS6: Icons and imagen
-* MS7: Classification screens of the Kotlin client: Reading and Math classification views, student lists with filter by group, unexpected student list, classification per student and navigation between the screens (branch `lect_mate_classification`).
-* Sprint 2:
-   * Backend: groups CRUD (create, list, detail, edit, delete, and add or remove students), teacher routes (list, create, detail and by school), registration with the teacher role, active field and several institutions with their campuses, schools with automatic id and school validation for students, welcome email on registration through the external Brevo API (email client and template), BQ #9 (`classificationSessions` function: session upload and the admin report of minutes per 25 students) with its tests, and a script to seed the Firebase emulators with test data.
-   * Front end (Kotlin): registration with institutions and campuses and the welcome email notice, classification screen with real students filtered by the teacher's institutions and by grade, BQ #9 (classification timer, sessions sent with WorkManager and the admin "Clasificación" report), debug mode against the local Firebase emulators, and the Repository (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`) and Facade (`AuthFacade`) design patterns.
-   * Wiki: BQ #9 detail and analytics pipeline entry, Repository and Facade patterns, and the email API in the deployment diagram.
 [↑ Back to top](#table-of-contents)
