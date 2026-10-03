@@ -697,7 +697,113 @@ AperturasViewModel ..> TeacherHomeScreen : emits new UI state
 TeacherHomeScreen ..> AperturasSemanaCard : recomposes with state
 ```
 
-##### DAO — _TODO_
+##### DAO — Sebastian Rodriguez
+```mermaid
+classDiagram
+    class ContextoRepository {
+        <<Repository>>
+    }
+    class HorasRepository {
+        <<Repository>>
+    }
+    class SesionAgrupacionRepository {
+        <<Repository>>
+    }
+
+    class AppDatabase {
+        <<Singleton>>
+        +contextoDao() ContextoDao
+        +sesionAgrupacionDao() SesionAgrupacionDao
+    }
+
+    class ContextoDao {
+        <<DAO>>
+        +guardarSedes(sedes)
+        +sedesUbicadas() List~SedeEntity~
+        +sede(id) SedeEntity
+        +guardarGrupos(grupos)
+        +grupos(uid) List~GrupoHorarioEntity~
+        +grupo(id) GrupoHorarioEntity
+        +presencia(uid, fecha, sedeId) PresenciaSedeEntity
+        +presenciasDelDia(uid, fecha) List~PresenciaSedeEntity~
+        +guardarPresencia(presencia)
+        +contexto(uid, fecha) ContextoDiaEntity
+        +guardarContexto(contexto)
+        +guardarReporte(reporte)
+        +observarReportes(uid, desde, hasta) Flow~List~ReporteHorasEntity~~
+        +reporte(uid, fecha) ReporteHorasEntity
+        +reportesPendientes(uid) List~ReporteHorasEntity~
+        +sumarIntentoReporte(uid, fecha, guardadoEn)
+        +marcarReporte(uid, fecha, guardadoEn, estado, error)
+        +asistenciasDelDia(uid, fecha) Int
+    }
+
+    class SesionAgrupacionDao {
+        <<DAO>>
+        +insertar(sesion)
+        +pendientes(uid) List~SesionAgrupacionEntity~
+        +sumarIntento(id)
+        +marcar(id, estado, cuando, error)
+    }
+
+    class SedeEntity {
+        <<Entity sedes>>
+        +id
+        +lat
+        +lng
+    }
+    class GrupoHorarioEntity {
+        <<Entity grupos_horario>>
+        +id
+        +campusId
+        +horario
+    }
+    class PresenciaSedeEntity {
+        <<Entity presencia_sede>>
+        +fecha
+        +sedeId
+        +primeraVez
+        +ultimaVez
+    }
+    class ContextoDiaEntity {
+        <<Entity contexto_dia>>
+        +fecha
+        +grupoId
+        +origen
+    }
+    class ReporteHorasEntity {
+        <<Entity reportes_horas>>
+        +fecha
+        +horasRealizadas
+        +syncStatus
+    }
+    class SesionAgrupacionEntity {
+        <<Entity sesiones_agrupacion>>
+        +id
+        +creadaEn
+        +syncStatus
+    }
+
+    class RoomDatabase {
+        <<abstract>>
+    }
+
+    ContextoRepository ..> ContextoDao : consulta y guarda
+    HorasRepository ..> ContextoDao : consulta y guarda
+    SesionAgrupacionRepository ..> SesionAgrupacionDao : consulta y guarda
+
+    AppDatabase ..> ContextoDao : contextoDao()
+    AppDatabase ..> SesionAgrupacionDao : sesionAgrupacionDao()
+    AppDatabase --|> RoomDatabase
+
+    ContextoDao ..> SedeEntity : Query y Upsert
+    ContextoDao ..> GrupoHorarioEntity : Query y Upsert
+    ContextoDao ..> PresenciaSedeEntity : Query y Upsert
+    ContextoDao ..> ContextoDiaEntity : Query y Upsert
+    ContextoDao ..> ReporteHorasEntity : Query y Upsert
+    SesionAgrupacionDao ..> SesionAgrupacionEntity : Query e Insert
+```
+
 
 Each DAO is an interface with annotated methods. Room generates the SQL code, so the repositories call plain methods and never write queries.
 
