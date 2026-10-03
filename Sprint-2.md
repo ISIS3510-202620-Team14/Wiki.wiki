@@ -1062,7 +1062,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 #### Business Question Implementation in the backend
 
-* [BQ #2 · Type 1 — Sebastian Rodriguez]()
+* [BQ #2 · Type 1 — Sebastian Rodriguez](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/agrupaciones/index.js)
 * [BQ #6 · Type 2 — Santiago Quiroz]()
 * [BQ #4 · Type 2 — Samuel Charry](Sprint-2#bq-4-type-2--samuel-charry)
 * [BQ #11 · Type 4 — Isabela Mantilla]()
@@ -1071,7 +1071,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 ### 5.3 Analytics pipeline Implementation
 
-* [Analytics pipeline · BQ #2 · Type 1 — Sebastian Rodriguez]()
+* [Analytics pipeline · BQ #2 · Type 1 — Sebastian Rodriguez](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/SesionAgrupacionRepository.kt)
 * [Analytics pipeline · BQ #6 · Type 2 — Santiago Quiroz]()
 * [Analytics pipeline · BQ #4 · Type 2 — Samuel Charry](Sprint-2#bq-4-pipeline--samuel-charry)
 * [Analytics pipeline · BQ #11 · Type 4 — Isabela Mantilla]()
@@ -1082,7 +1082,20 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 #### Architecture Pattern Implementation
 
-* [Architecture Pattern — Sebastian Rodriguez]()
+#### Architecture Pattern — Sebastian Rodriguez
+
+The Kotlin app follows MVVM. The View only draws the state and sends events. The ViewModel holds the state and decides what to do with each event. The Model (repositories, DAOs and entities) reads and writes the data. In the features below, a ViewModel never touches Room or the network directly, and a screen never calls a repository.
+
+**Context-aware suggestion (Today screen).** [Teacherhomescreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/Teacherhomescreen.kt) is the View. It asks for the location permission, reads `ContextoHoyViewModel.uiState` with `collectAsStateWithLifecycle()` and draws [ContextoSesionCard](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ContextoSesionCard.kt), which only receives the state and the callbacks `onAceptar`, `onCambiar` and `onElegir`. [ContextoHoyViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ContextoHoyViewModel.kt) keeps the state in a `MutableStateFlow<ContextoHoyUiState>` and exposes it as a read-only `StateFlow`. It calls [ContextoRepository](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/repository/ContextoRepository.kt) to download the catalog, register the presence at the campus, suggest the group of the day and save the teacher's confirmation. The card has no logic: the choice between suggestion, manual list and confirmed group is made in the ViewModel.
+
+**Worked hours (Hours screen).** [HorasScreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/horas/HorasScreen.kt) and [RegistrarHorasSheet](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/mainnadmovil/feature/horas/RegistrarHorasSheet.kt) are the View. [HorasViewModel](https://gb.com/ISIS3510-20262b/main/app/src/main/java/com/enad/enadmovil/feature/horas/HorasViewModel.kt) combines tdays that come from d into a single`HorasUiState`, and offers `abrirDia`, `cambiarHoras`,            `cambiarMotivo`, `gus that depend on thedata live in the Model: [HorasRepository](https://github.com/ISIS3202620-Team14/front_main/java/com/enad/enadmovil/data/repository/HorasRepository.kt) decides if there is a suggestion (presence recorded, capped bythe time at the campus). The rules that depend on what the teacher typed live in `Regis is required andwhether the Save button is enabled. When the teacher edits the value,
+the ViewModel marks
+
+**Grouping sessions n the Groups tab goes through `GruposViewModel.agregarGrupo()`, which calls
+`SesionAgrupacionRepin report follows the same path: `ReporteSincronizacionSection` (View),
+`ReporteSincronizaci`CloudFunctionsApi.reporteSesionesAgrupacion()` (Model).
+
+**Model.** Room entities and DAOs ([ContextoEntities](https://github.com/ISIS3510-202620-Tain/app/src/main/java/com/enad/enadmovil/data/local/entity/ContextoEntities.kt), [ContextoDao](https:Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/local/dao/ContextoDao.kt)), repositce and the domainmodels ([ContextoSesion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/md/enadmovil/domain/model/ContextoSesion.kt)). Because the state always flows from the Model to the View, the scre data comes fromRoom, and the network only refreshes it.
 * [Architecture Pattern — Santiago Quiroz]()
 * [Architecture Pattern — Samuel Charry](Samuel-Charry-Patterns)
 * [Architecture Pattern — Isabela Mantilla]()
