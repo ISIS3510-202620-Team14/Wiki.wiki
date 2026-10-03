@@ -363,7 +363,6 @@ Better visualization: [Component Interaction Diagram - Kotlin](https://drive.goo
 
 #### 3.3.2 Flutter client
 
-[MVVM authentication diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
 The Flutter client uses an MVVM-style separation: widgets display the interface, `ChangeNotifier` ViewModels hold screen state and handle user actions, and services or factories handle authentication, analytics, activity creation and on-device scanning. The authentication flow calls the shared `register` and `login` Cloud Functions and opens a Firebase Auth session. Activity planning records events in Firestore and Firebase Analytics. The scanner uses the phone camera and on-device ML Kit OCR.
 
