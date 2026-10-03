@@ -256,33 +256,6 @@ Better visualization: [Deployment Diagram](https://drive.google.com/file/d/1j3wh
 
 **Rationale:** the system has two clients that share one Firebase backend. Both run the same MVVM structure and keep a local SQLite database, because the target schools have intermittent connectivity: every write lands in the device first and waits in the outbox until the sync worker can reach Cloud Functions. Authentication goes through Firebase Authentication and its ID token is sent as bearer to Cloud Functions, which validate it before touching Firestore. Using Firebase managed services keeps the operational load of the team low, and having two clients on the same endpoints avoids duplicating business logic on the server.
 
-##### Deployment view — context-aware feature and grouping sessions (Sebastian Rodriguez)
-
-```mermaid
-flowchart LR
-  subgraph Device["Android device"]
-    APP["ENAd Móvil (Jetpack Compose, ViewModel, repositories)"]
-    ROOM[("Room / SQLite: sedes, grupos_horario, presencia_sede, contexto_dia, reportes_horas, sesiones_agrupacion")]
-    WM["WorkManager (SyncWorker)"]
-    LOC["Google Play services: fused location"]
-  end
-  subgraph Cloud["Google Cloud: Firebase project enad-movil (us-central1)"]
-    AUTH["Firebase Authentication"]
-    FN["Cloud Functions 2nd gen (Node 22, Express): schools, groups, workedHours, groupings"]
-    FS[("Cloud Firestore")]
-  end
-  APP --> ROOM
-  WM --> ROOM
-  APP -->|"one foreground reading"| LOC
-  APP -->|"sign in"| AUTH
-  APP -->|"HTTPS + ID token: catalog and reports"| FN
-  WM -->|"HTTPS + ID token: pending sessions and hours"| FN
-  FN -->|"verifies token"| AUTH
-  FN --> FS
-```
-
-**Rationale:** the features of this section run on the device first. The campus and group catalog, the presence at the campus, the daily context and the hours live in Room, so the suggestion works without a connection. Only the sync worker and the catalog download talk to the Cloud Functions, always with the Firebase ID token. The location comes from Google Play services as a single foreground reading and never leaves the device: the backend only receives whether the teacher was at the campus.
-
 #### Domain Model
 
 <img width="900" height="387" alt="ENAd-Movil-diagrams-VF-Domain model" src="https://github.com/user-attachments/assets/59a44938-2cc7-434c-bf0b-69303da2b405" />
@@ -290,76 +263,6 @@ flowchart LR
 Better visualization: [Domain Model](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
 **Rationale:** a Region contains Schools, and each School has Students and Users (teachers and administrators). A User leads StudentGroups, each one for a subject (math or reading) with a target level, and a Student can belong to at most one group per subject. Evaluations (baseline, midline, endline or specific) link a Student, a User and a level taken from the math or reading level scales, and the current level of the student is derived from them. AttendanceRecord stores presence per student and day, and SessionDay stores the planned and actual hours logged by a User. Keeping groups, evaluations and attendance as separate entities lets each feature evolve without changing the others.
-
-##### Domain model — context-aware feature and grouping sessions (Sebastian Rodriguez)
-
-```mermaid
-classDiagram
-direction LR
-class School {
-  +id
-  +name
-}
-class Campus {
-  +id
-  +name
-  +lat
-  +lng
-}
-class Teacher {
-  +uid
-  +schoolIds
-}
-class StudentGroup {
-  +id
-  +name
-  +subject
-  +campusId
-}
-class ScheduleDay {
-  +day
-  +plannedHours
-}
-class DailyContext {
-  +date
-  +origin
-}
-class CampusPresence {
-  +date
-  +firstSeen
-  +lastSeen
-}
-class WorkedHoursReport {
-  +date
-  +plannedHours
-  +workedHours
-  +origin
-  +reason
-  +presentAtCampus
-  +syncStatus
-}
-class GroupingSession {
-  +subject
-  +groupName
-  +studentsCounted
-  +teachersCounted
-  +connectivity
-  +syncStatus
-}
-School "1" *-- "many" Campus
-School "1" o-- "many" Teacher
-Teacher "1" --> "many" StudentGroup : leads
-StudentGroup "many" --> "0..1" Campus : meets at
-StudentGroup "1" *-- "many" ScheduleDay
-Teacher "1" --> "many" DailyContext
-DailyContext "many" --> "1" StudentGroup : chosen group
-Teacher "1" --> "many" CampusPresence
-CampusPresence "many" --> "1" Campus
-Teacher "1" --> "many" WorkedHoursReport
-Teacher "1" --> "many" GroupingSession
-```
-
-**Rationale:** a School has Campuses with coordinates, and a StudentGroup meets at one campus and has a weekly schedule of planned hours. These two facts are what allow the app to suggest the group of the day. The DailyContext records which group the teacher chose and whether it was suggested or picked by hand. The CampusPresence keeps only the first and last time the teacher was seen at a campus, never coordinates. The WorkedHoursReport stores the hours of a day with their origin (suggested or manual), the reason when they are below the plan, and its sync state. The GroupingSession is the record behind BQ #2: it keeps the connectivity at creation and its sync state to measure the delay.
 
 ### 3.3 Architecture design
 
@@ -482,69 +385,6 @@ AppOpenDao --> AppOpenEntity
 Better visualization: [Component Interaction Diagram - Kotlin](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
 **Rationale:** the Kotlin client is organized in four layers: View, ViewModel, Model and Firebase. Each screen has its own ViewModel that exposes a UI state, and the ViewModels reach the data through repositories using interfaces, so screens never touch Room or the network directly. The repositories read and write the local data source (Room, DAOs and the outbox), call the Cloud Functions API over HTTPS, and use the Firebase module for sign-in. The sync worker is triggered when pending data appears and uploads it when there is connectivity. Dependencies only point downward, which makes each layer replaceable and testable on its own.
-
-###### Component interaction — MVVM layers of the context-aware feature and grouping sessions (Sebastian Rodriguez)
-
-```mermaid
-flowchart TB
-  subgraph View["View (Jetpack Compose)"]
-    THS["Teacherhomescreen"]
-    CSC["ContextoSesionCard"]
-    HS["HorasScreen"]
-    RHS["RegistrarHorasSheet"]
-    GS["GruposScreen"]
-    RSS["ReporteSincronizacionSection"]
-  end
-  subgraph VM["ViewModel (StateFlow of a UI state)"]
-    CHVM["ContextoHoyViewModel"]
-    HVM["HorasViewModel"]
-    GVM["GruposViewModel"]
-    RSVM["ReporteSincronizacionViewModel"]
-  end
-  subgraph Model["Model"]
-    CR["ContextoRepository"]
-    HR["HorasRepository"]
-    SAR["SesionAgrupacionRepository"]
-    AR["AuthRepository"]
-    LDS["LocationDataSource"]
-    DAO[("Room: ContextoDao, SesionAgrupacionDao")]
-    SW["SyncWorker"]
-    API["CloudFunctionsApi"]
-  end
-  subgraph Firebase["Firebase"]
-    AUTH["Firebase Authentication"]
-    FN["Cloud Functions: schools, groups, workedHours, groupings"]
-    FS[("Cloud Firestore")]
-  end
-  THS --> CSC
-  THS --> CHVM
-  HS --> RHS
-  HS --> HVM
-  GS --> GVM
-  RSS --> RSVM
-  CHVM --> CR
-  HVM --> HR
-  HVM --> CR
-  GVM --> SAR
-  RSVM --> API
-  CR --> DAO
-  CR --> LDS
-  CR --> API
-  HR --> DAO
-  HR --> API
-  SAR --> DAO
-  SAR --> API
-  SW --> HR
-  SW --> SAR
-  CR --> AR
-  HR --> AR
-  SAR --> AR
-  AR --> AUTH
-  API --> FN
-  FN --> FS
-```
-
-**Rationale:** each screen has its own ViewModel and the ViewModels never reach Room, the location or the network by themselves: they go through the repositories. The Today screen and the Hours screen share `ContextoRepository` and `HorasRepository`, so the rules of the suggestion live in one place. The `SyncWorker` uses the same repositories as the screens to upload what is pending, which is why the sync does not depend on any screen being open.
 
 #### 3.3.2 Flutter client
 
