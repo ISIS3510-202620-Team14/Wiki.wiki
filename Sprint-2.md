@@ -1197,9 +1197,6 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 
 * **Architecture / documentation:** architectural patterns diagram for the Kotlin application, Repository design pattern diagram, analysis and documentation of the application's architecture, and Wiki development and maintenance, including documentation of implemented BQs, analytics flows, architectural patterns, and Kotlin implementation details.
 
-[[↑ Back to top](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2#table-of-contents)](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2#table-of-contents)
-
-[[↑ Back to top](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2#table-of-contents)](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-2#table-of-contents)
 
 ### Mateo Cante
 Mateo Cante
