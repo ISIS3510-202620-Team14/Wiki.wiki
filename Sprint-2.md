@@ -269,9 +269,11 @@ The architecture of the system is described with several diagrams. Each diagram 
 
 Both clients share the same backend on Google Cloud (Firebase project `enad-movil`, region `us-central1`): Firebase Authentication (email and password), Cloud Firestore, and Cloud Functions (2nd generation, Node.js 22 with Express) exposing the REST endpoints used by the apps.
 
-#### **Overall Architecture Diagram**
 
-Better visualization: [Overal Diagram]()
+#### **Overall Architecture Diagram**
+<img width="452" height="272" alt="ENAd-Movil-diagrams-VF-Overall Architecture drawio" src="https://github.com/user-attachments/assets/9f49c901-0ec9-4490-bb42-a8e02cf1b054" />
+This is a Diagram that describes the technology in a graphic way
+Better visualization: [Overal Diagram](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22YkdKzVdIeFTxds5z4Sds%22%7D)
 
 ### 3.2 Architecture
 
@@ -303,7 +305,7 @@ The app has two independent clients (Kotlin and Flutter) that share one Firebase
 <img width="1000" height="1500" alt="image" src="https://github.com/user-attachments/assets/9ddebd19-5711-4aac-8f39-9d040cddfd66" />
 
 
-Better visualization: [Architectural Patterns Diagram - Kotlin](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
+Better visualization: [Architectural Patterns Diagram - Kotlin](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22LLmHTqkqRoIto7ynA_SL%22%7D)
 
 **Rationale:** the Kotlin client follows MVVM as its structure: Jetpack Compose screens observe a UI state exposed by a ViewModel, and the ViewModel reaches the data through repositories. On top of it, the client is offline-first with an outbox: every write lands in Room first and the sync worker uploads it to the serverless Cloud Functions backend when there is connectivity. Both choices fit rural schools with intermittent 4G and Wi-Fi, because the teacher can keep working without a connection and nothing is lost when the network drops.
 
@@ -411,7 +413,7 @@ AppOpenDao --> AppOpenEntity
 
 <img width="900" height="481" alt="Copia de ENAd-Movil-diagrams-VF-Component – Kotlin" src="https://github.com/user-attachments/assets/f965535e-92f5-4427-9ad4-e9a9e8d1bbb3" />
 
-Better visualization: [Component Interaction Diagram - Kotlin](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
+Better visualization: [Component Interaction Diagram - Kotlin](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22comp-kotlin%22%7D)
 
 **Rationale:** the Kotlin client is organized in four layers: View, ViewModel, Model and Firebase. Each screen has its own ViewModel that exposes a UI state, and the ViewModels reach the data through repositories using interfaces, so screens never touch Room or the network directly. The repositories read and write the local data source (Room, DAOs and the outbox), call the Cloud Functions API over HTTPS, and use the Firebase module for sign-in. The sync worker is triggered when pending data appears and uploads it when there is connectivity. Dependencies only point downward, which makes each layer replaceable and testable on its own.
 
@@ -998,10 +1000,6 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 
 #### 3.4.2 Flutter client
 
-[Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
-
-**Rationale:** *Factory Method* keeps activity creation separate from the shared planning and analytics flow. *Strategy* lets the recommendation algorithm swap between grouping methods based on historical data without changing the dialog or the widget. *Service Layer* isolates every HTTP call behind dedicated service classes, so ViewModels never touch the network directly. *Singleton* ensures a single `AuthTokenStore` instance holds the session token for all services. *Observer* (`ChangeNotifier` + `ListenableBuilder`) keeps every screen in sync with its ViewModel state without manual refreshes. As a tactic, *Asynchronous I/O* (`async` / `await`) prevents service calls from blocking the interface. Local caching and background retries are not implemented in this Flutter client.
-
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
 | Factory Method | Design pattern | `ActivityCreator` creates library or custom activities through one planning flow | Samuel Charry |
@@ -1011,7 +1009,11 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 | Observer | Design pattern | `ChangeNotifier` and `ListenableBuilder` refresh screens when ViewModel state changes | Flutter team |
 | Asynchronous I/O | Performance tactic | Dart `async` / `await` in authentication, analytics and scanning | Flutter team |
 
+
 ##### Factory Method — Samuel Charry
+[Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
+
+**Rationale:** *Factory Method* keeps activity creation separate from the shared planning and analytics flow. *Strategy* lets the recommendation algorithm swap between grouping methods based on historical data without changing the dialog or the widget. *Service Layer* isolates every HTTP call behind dedicated service classes, so ViewModels never touch the network directly. *Singleton* ensures a single `AuthTokenStore` instance holds the session token for all services. *Observer* (`ChangeNotifier` + `ListenableBuilder`) keeps every screen in sync with its ViewModel state without manual refreshes. As a tactic, *Asynchronous I/O* (`async` / `await`) prevents service calls from blocking the interface. Local caching and background retries are not implemented in this Flutter client.
 
 <img width="260" height="84" alt="image" src="https://github.com/user-attachments/assets/0e6456be-ca94-4d6a-8e5d-388a4cc3d015" />
 
@@ -1032,6 +1034,21 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 `AuthTokenStore` uses Dart's factory-constructor singleton pattern: a single private instance is created once and returned by every `AuthTokenStore()` call. It holds the session token and uid after login, and all services read `authHeaders` from it.
 
 <img width="900" alt="Singleton pattern diagram" src="https://github.com/user-attachments/assets/fe03a4d5-38a9-42a0-a2df-62353d1909fe" />
+
+Repository — Isabela Mantilla
+<img width="522" height="62" alt="ENAd-Movil-diagrams-VF-Repository Flutter drawio" src="https://github.com/user-attachments/assets/fa7bd36d-3d04-4d3e-8ab0-83d7e0fc4b40" />
+
+We use Repository in a similar way to Kotlin, to keep the architecture uniform across both clients, but ours is not as robust: it has no DAO, because there is no local database (Room) behind it yet. StudentsRepository only talks to the Cloud Function directly, if the backend changes, only this class changes, but unlike Kotlin's repositories, there is no local cache to fall back on if the request fails.
+
+Better visualization: [Repository Design Pattern Diagram - Flutter](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22di1KO9kqfF7-qSjY2RIW%22%7D)
+
+Adapter — Isabela Mantilla
+
+<img width="522" height="62" alt="ENAd-Movil-diagrams-VF-Adapter Flutter drawio" src="https://github.com/user-attachments/assets/d531341e-5e47-4666-85d1-898d5db7b142" />
+
+Unlike Kotlin, where the backend's data passes through a plain mapper function (GrupoMapper.kt), we use a dedicated Adapter class. Most of the student data from the backend cannot be used directly by the UI so StudentApiAdapter translates that vocabulary into the Student model the classification screens already expect.
+
+Better visualization: [Adapter Design Pattern Diagram - Flutter ](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22vprlW_JVSecFatvwZM0y%22%7D)
 
 #### 3.4.3 Shared backend (both clients)
 
@@ -1165,9 +1182,8 @@ The classification screen times how long the teacher takes to classify students 
 | SF #2 | Welcome email through an external email service (Brevo) | SF2.1 | When a teacher registers, the backend builds a welcome email with their name and the institutions and campuses they chose, and sends it through the Brevo transactional email API. If the email fails, the account is still created. | Teacher: registration (Login screen in register mode). | External service (Brevo REST API over HTTPS), security (the API key lives in Secret Manager, never in the app or the code), resilience (a failed email never breaks the registration), input safety (user names are escaped before going into the HTML). | It confirms to new teachers that their account and institutions were set up correctly, without adding any step for them. | Mateo Cante |
 | SF #2 | | SF2.2 | The registration response tells the app whether the email was sent, and the app shows the teacher a notice to check their inbox only when it really was sent. | Teacher: Login screen, right after registering. | External service feedback to the user, eventual connectivity (registration needs a connection; the app never claims an email was sent if it was not). | The teacher knows what to expect, so a missing email is not confused with a failed registration. | Mateo Cante |
 | SF #3 | Attendance roster import with the camera and offline OCR (Kotlin) | SF3.1 | In the attendance screen the teacher takes a photo of the paper roster. The app reads it on the phone with ML Kit text recognition, rebuilds each row (name, code, grade and age) and shows the detected students so the teacher can review them before importing. | Teacher: Attendance screen (camera and "Lista escaneada" dialog). | Sensor (camera with CameraX, the permission is explained before it is requested and detected again when the teacher grants it from Settings), smart feature (on-device text recognition plus a parser that groups the text fragments into rows and ignores headers), eventual connectivity (the model is embedded, so it works without internet). | Many rural schools keep the roster on paper. Importing it by photo saves typing the whole class, and the photo never leaves the phone. | Santiago Quiroz |
-| SF #4 | | SF4.1 | | | | | |
-| SF #5 | | SF5.1 | | | | | |
-| SF #6 | | SF6.1 | | | | | |
+| SF #4 | | SF4.1 | | | | | Isabela Mantilla Mora|
+
 
 "View" is the screen where the feature can be found. "Requirement(s) met" lists what the functionality satisfies (uses a sensor, uses an external service, answers a Type 2 question, is context-aware, is a smart feature, or handles authentication).
 
@@ -1215,7 +1231,7 @@ The classification screen times how long the teacher takes to classify students 
 * [Architecture Pattern — Sebastian Rodriguez](Sprint-2#mvvm--sebastian-rodriguez)
 * [Architecture Pattern — Santiago Quiroz](Sprint-2#offline-first-with-outbox--santiago-quiroz)
 * [Architecture Pattern — Samuel Charry](Samuel-Charry-Patterns)
-* [Architecture Pattern — Isabela Mantilla]()
+* [Architecture Pattern — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/views/classification_view.dart)
 * [Architecture Pattern — Juan Triviño]()
 * [Architecture Pattern — Mateo Cante]()
 
@@ -1224,7 +1240,7 @@ The classification screen times how long the teacher takes to classify students 
 * [Design Pattern — Sebastian Rodriguez](Sprint-2#repository--sebastian-rodriguez)
 * [Design Pattern — Santiago Quiroz](Sprint-2#singleton--santiago-quiroz)
 * [Design Pattern — Samuel Charry](Samuel-Charry-Patterns)
-* [Design Pattern — Isabela Mantilla]()
+* [Design Pattern — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/students_repository.dart)
 * [Design Pattern — Juan Triviño]()
 * [Design Pattern — Mateo Cante](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/auth/AuthFacade.kt): Facade (`AuthFacade`) and Repository (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`).
 
@@ -1254,7 +1270,7 @@ The classification screen times how long the teacher takes to classify students 
 * [Special Feature — Sebastian Rodriguez](Sprint-2#special-features-and-associated-functionalities): context-aware suggestion of the campus, group and worked hours from the teacher's location and schedule.
 * [Special Feature — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/scan/ScanViewModel.kt): attendance roster import with the phone camera (CameraX) and on-device text recognition (ML Kit), with a parser that turns the text into students and a review dialog before importing.
 * [Special Feature — Samuel Charry]:auth feature()
-* [Special Feature — Isabela Mantilla]()
+* [Special Feature — Isabela Mantilla](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/viewmodels/home_viewmodel.dart)
 * [Special Feature — Juan Triviño]()
 * [Special Feature — Mateo Cante: welcome email through the external Brevo API](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/correo/brevo.js): when a teacher registers, the backend sends a welcome email with their institutions and campuses, and the app shows whether it was sent.
 
@@ -1264,7 +1280,7 @@ The classification screen times how long the teacher takes to classify students 
 
 ## 6. Ethics Video
 
-#### [Ethics Video]()
+#### [Ethics Video](https://youtu.be/hC_B6m_j-jk)
 
 ---
 
