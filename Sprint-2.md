@@ -1022,7 +1022,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 | Feature # | Feature | Functionality # | Functionality | View | Requirement(s) met | Rationale | Contributor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| F #1 | | F1.1 | | | | | |
+| F #1 | Grouping sessions sync and report (BQ #2) | FX.1 | When a teacher creates a group, the app records a grouping session on the device and uploads it in the background when there is a connection. An admin sees each week the percentage of sessions that did not reach the backend within 24 hours or ended in an error, by platform, app version and connectivity at creation. | Teacher: Groups tab, create group. Admin: Reports tab, "Sincronización de agrupaciones". | Local storage (Room as an outbox with PENDING / SYNCED / FAILED), eventual connectivity (WorkManager sync with retries, safe to retry without duplicates), asynchronous work (coroutines and background worker). | Rural schools have intermittent connectivity, so sessions are created offline and uploaded days later. The report tells the admin how reliable that offline-first sync is and where it fails, so the team can fix it. | Sebastian Rodriguez |
 | F #1 | | F1.2 | | | | | |
 | F #2 | | F2.1 | | | | | |
 | F #2 | | F2.2 | | | | | |
