@@ -33,7 +33,7 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
 * ### [7. Milestones](#7-milestones)
 * ### [8. Contributions](#8-contributions)
 
-## **Micro Sprints**
+## Micro Sprints
 
 | Micro Sprint | Page | Dates |
 | --- | --- | --- |
@@ -42,11 +42,11 @@ Mobile app (Kotlin and Flutter clients) that helps teachers in under-resourced r
 
 ---
 
-## **1. Business Questions**
+## 1. Business Questions
 
 Every member implemented at least one business question (BQ), and all of them come from the list submitted in the Sprint 1 deliverable. Each BQ states its type, who implemented it, a short rationale and the view of the app where its answer can be seen.
 
-### **1.1 Summary table**
+### 1.1 Summary table
 
 | BQ # | Business Question | Type | Rationale | View where it is implemented | Contributor |
 | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Every member implemented at least one business question (BQ), and all of them co
 | BQ #11 | What is the most-used activity for kids? | Type 4 | Analyzes which activities children favor the most, so non-profits and institutions can use that information to focus their resources on the activities that work.| It can be seen through the admin report in the (TopActivitiesView) in flutter specifically.| Isabela Mantilla |
 | BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | Tracks which grouping method teachers actually choose given their subject and class size, so the app can pre-select the most likely option and reduce friction in the group creation flow. | Group creation dialog in the Groups tab: the method selector shows a "Recomendado" badge on the predicted option with a confidence percentage. | Juan Triviño |
 
-### **1.2 Question types**
+### 1.2 Question types
 
 Short working summary of the types used in this wiki (replace with the course definitions if they differ):
 
@@ -67,7 +67,7 @@ Short working summary of the types used in this wiki (replace with the course de
 * **Type 4:** insights aimed at third parties.
  * **Type 5:** smart feature driven by collected data. The app uses historical records to make a prediction or recommendation that changes its own behavior for the user, adapting the interface automatically instead of just displaying a metric.
 
-### **1.3 Detail of each BQ**
+### 1.3 Detail of each BQ
 #### BQ #2 (Type 1) — Sebastian Rodriguez
 **Question:** Each week, what percentage of grouping sessions created on a device are not synced with the backend within 24 hours (or end in an error), by platform (Kotlin/Flutter), app version and connectivity at creation (online/offline)?
 
@@ -1188,7 +1188,7 @@ The classification screen times how long the teacher takes to classify students 
 | SF #2 | Welcome email through an external email service (Brevo) | SF2.1 | When a teacher registers, the backend builds a welcome email with their name and the institutions and campuses they chose, and sends it through the Brevo transactional email API. If the email fails, the account is still created. | Teacher: registration (Login screen in register mode). | External service (Brevo REST API over HTTPS), security (the API key lives in Secret Manager, never in the app or the code), resilience (a failed email never breaks the registration), input safety (user names are escaped before going into the HTML). | It confirms to new teachers that their account and institutions were set up correctly, without adding any step for them. | Mateo Cante |
 | SF #2 | | SF2.2 | The registration response tells the app whether the email was sent, and the app shows the teacher a notice to check their inbox only when it really was sent. | Teacher: Login screen, right after registering. | External service feedback to the user, eventual connectivity (registration needs a connection; the app never claims an email was sent if it was not). | The teacher knows what to expect, so a missing email is not confused with a failed registration. | Mateo Cante |
 | SF #3 | Attendance roster import with the camera and offline OCR (Kotlin) | SF3.1 | In the attendance screen the teacher takes a photo of the paper roster. The app reads it on the phone with ML Kit text recognition, rebuilds each row (name, code, grade and age) and shows the detected students so the teacher can review them before importing. | Teacher: Attendance screen (camera and "Lista escaneada" dialog). | Sensor (camera with CameraX, the permission is explained before it is requested and detected again when the teacher grants it from Settings), smart feature (on-device text recognition plus a parser that groups the text fragments into rows and ignores headers), eventual connectivity (the model is embedded, so it works without internet). | Many rural schools keep the roster on paper. Importing it by photo saves typing the whole class, and the photo never leaves the phone. | Santiago Quiroz |
-| SF #4 | | SF4.1 | | | | | Isabela Mantilla Mora|
+| SF #4 | BQ 2 Special Feature | SF4.1 | | | | | Isabela Mantilla Mora|
 
 
 "View" is the screen where the feature can be found. "Requirement(s) met" lists what the functionality satisfies (uses a sensor, uses an external service, answers a Type 2 question, is context-aware, is a smart feature, or handles authentication).
