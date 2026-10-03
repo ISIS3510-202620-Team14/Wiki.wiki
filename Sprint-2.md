@@ -280,10 +280,12 @@ Better visualization: [Architectural Patterns Diagram - Kotlin](https://drive.go
 
 **Rationale:** the Kotlin client follows MVVM as its structure: Jetpack Compose screens observe a UI state exposed by a ViewModel, and the ViewModel reaches the data through repositories. On top of it, the client is offline-first with an outbox: every write lands in Room first and the sync worker uploads it to the serverless Cloud Functions backend when there is connectivity. Both choices fit rural schools with intermittent 4G and Wi-Fi, because the teacher can keep working without a connection and nothing is lost when the network drops.
 
-| Architectural pattern | Where it appears | Responsible |
+| Pattern | Where it appears | Responsible |
 | --- | --- | --- |
 | MVVM | Composable screen --> ViewModel (`StateFlow` of a UI state) --> repository --> Room / Cloud Functions | All team members |
 | Offline-first with outbox | Room first (`syncStatus = PENDING`), `SyncWorker` uploads pending rows through the repositories | Santiago Quiroz |
+| Repository | `data/repository/`: one repository per data area (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`, `AuthRepository`, among others). ViewModels never call Firebase, `CloudFunctionsApi` or Room directly. | Mateo Cante |
+| Facade | `AuthFacade.iniciarSesion(email, password)` hides three steps: `POST /login` --> `signInWithCustomToken` --> school from `users/{uid}`. `registrarse()` does the same with `POST /register`. `AuthViewModel` depends only on the Facade. | Mateo Cante |
 
 The diagrams below use the app opens feature (BQ #6) as the example.
 
