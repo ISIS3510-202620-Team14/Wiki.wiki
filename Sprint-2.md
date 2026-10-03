@@ -1064,16 +1064,98 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 | Feature # | Feature | Functionality # | Functionality | View | Requirement(s) met | Rationale | Contributor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| F #1 | Grouping sessions sync and report (BQ #2) | F1.1 | When a teacher creates a group, the app records a grouping session on the device and uploads it in the background when there is a connection. An admin sees each week the percentage of sessions that did not reach the backend within 24 hours or ended in an error, by platform, app version and connectivity at creation. | Teacher: Groups tab, create group. Admin: Reports tab, "Sincronización de agrupaciones". | Local storage (Room as an outbox with PENDING / SYNCED / FAILED), eventual connectivity (WorkManager sync with retries, safe to retry without duplicates), asynchronous work (coroutines and background worker). | Rural schools have intermittent connectivity, so sessions are created offline and uploaded days later. The report tells the admin how reliable that offline-first sync is and where it fails, so the team can fix it. | Sebastian Rodriguez |
-| F #1 | | F1.2 | Groups are created on the device first and then synced with the backend: new groups are created through the groups API when there is a connection, deleted groups disappear at once and are removed from the backend later, and the groups the teacher already has in the backend are imported. | Teacher: Groups tab (list, create, view and edit group). | Local storage (Room, with a migration that adds the remote id, the sync state and a soft delete), eventual connectivity (the sync worker uploads pending creations and deletions), external backend (REST API of the groups function). | The teacher can organize groups in the classroom without a connection, and the groups are not lost when the phone is changed. | Sebastian Rodriguez |
-| F #2 | Weekly app opens card (BQ #6) | F2.1 | The Today screen shows how many times the teacher opened the app this week out of a goal of two, and reminds them to come back while they are below it. Each open is saved on the device and uploaded in the background, and opens less than 5 minutes apart count as one. | Teacher: Today tab, "Uso de la app esta semana" card. | Answers a Type 2 question (BQ #6), local storage (Room, the count is a local query that also works offline), eventual connectivity (WorkManager uploads pending opens in batches), asynchronous work (the card updates from a Room `Flow` without refreshing). | It turns a habit metric into feedback the teacher sees in daily use, without needing a connection. | Santiago Quiroz |
-| F #2 | | F2.2 | The teacher signs in with email and password, and the app opens the screen of their role (teacher or admin). The Firebase session is kept on the device and its ID token is sent to every backend request. Accounts with a role that has no screen yet are not let in, and the app says why. | Login screen (login mode). | Authentication (login through the backend and sign-in to Firebase Authentication with a custom token), security (the ID token is checked by the backend on every request), local storage (the Firebase Auth session is kept on the device). | Student data is private, so every request is tied to a verified teacher. The role decides which screens the person can reach. | Santiago Quiroz |
-| F #3 | Activity library and library usage (BQ #4) | F3.1 | The teacher plans activities for Matemáticas or Lectura, either by choosing one of the ready-made activities of the shared library or by creating their own with a name and a duration. Each planned activity is saved as an `activity_selected` event that says whether it came from the library or was written by the teacher, and a card shows what percentage of the teacher's activities came from the library and how many they created themselves. | Teacher (Flutter): Today tab, "Planear actividades", Actividades screen. | Answers a Type 2 question (BQ #4), external services (each planned activity is stored as an event in Firestore and logged in Firebase Analytics, and the counts are read back from the teacher's own events), design pattern (Factory Method creates the library and the custom activities). | The teacher sees how much of their planning relies on the shared library versus their own ideas, which helps them decide whether to reuse more activities or keep creating their own. | Samuel Charry |
-| F #4 | Subject screens and classification by level (Flutter) | F4.1 | For each subject (Matemáticas and Lectura) the teacher sees the students grouped by level, can filter by grade, and sees how many students of the class are active. Students without a level appear in "Sin evaluar" and withdrawn students in "Fuera del colegio". | Teacher (Flutter): Matemáticas and Lectura screens. | Local state and ViewModel shared between both screens (`StudentsViewModel`), subject-specific level scales (6 levels for math and 6 for reading). | The teacher can see at a glance at which level each student is in each subject, which is the base to form the groups. | Isabela Mantilla |
-| F #4 | | F4.2 | The admin sees the most-used activities ranked from most to least used, with how many times each one was planned and its share of the total (BQ #11). | Flutter: "Actividades más usadas" screen (admin). | Answers a Type 4 question (BQ #11), external backend (`GET /analytics/top-activities`, admin only). | It tells third parties which activities the teachers really use with the children. | Isabela Mantilla |
-| F #5 | Smart grouping recommendation (BQ #14) | F5.1 | When the teacher creates a group, the app recommends the grouping method (automatic or manual) that teachers most often chose for the same subject and a similar class size, shows the recommendation with its confidence percentage, and pre-selects it. The recommendation only appears when there are at least 3 comparable past groupings, and until then the automatic method is the default. Each time a group is created, the chosen method, the subject and the class size are recorded as a grouping event. | Teacher (Flutter): Groups tab, "Nuevo grupo" dialog, "Método de agrupación" selector. | Smart feature (the recommendation is computed from the grouping events of the teachers, filtered by subject and class size), answers the Type 5 question of BQ #14, external backend (`POST` and `GET /analytics/grouping-events` of the analytics function, stored in the `groupingEvents` collection). | Teachers who are unsure which method to use get a suggestion backed by what teachers with a similar class actually chose, which can increase the adoption of the grouping feature. | Juan Triviño |
-| F #5 | | F5.2 | The Groups tab loads the teacher's groups from the groups API, creates new groups and deletes existing ones through it, and shows an error message when the connection fails. | Teacher (Flutter): Groups tab (list, create and delete groups). | External backend (REST API of the groups function). | The groups live in the backend, so the teacher finds the same groups after changing phones and the data of the recommendation comes from real groupings. | Juan Triviño |
-| F #6 | Classification time (BQ #9) | F6.1 | The classification screen times how long the teacher takes to classify students (only while the app is in the foreground). When the teacher finishes, the session is uploaded in the background, and the admin sees the average minutes needed to classify 25 students for each teacher and institution. | Teacher: Classification screen. Admin: Reports tab, "Clasificación". | Answers a Type 3 question (BQ #9), eventual connectivity (WorkManager job with retries, no duplicates), asynchronous work. | It shows whether classifying students with the app helps or slows down the teacher's process. | Mateo Cante |
+| F #1 | Grouping sessions sync and report (BQ #2) | F1.1 | Records each grouping session on the device, uploads it in the background, and shows the admin a weekly sync report | Groups tab; admin Reports tab | Local storage, eventual connectivity, asynchronous work | Shows the admin how reliable the offline-first sync is | Sebastian Rodriguez |
+| F #1 | | F1.2 | Creates groups on the device first, syncs them with the groups API, and imports the existing ones | Groups tab | Local storage, eventual connectivity, external backend | Teachers organize groups offline and keep them after changing phones | Sebastian Rodriguez |
+| F #2 | Weekly app opens card (BQ #6) | F2.1 | Shows how many times the teacher opened the app this week out of two, with a reminder | Today tab | Type 2 BQ, local storage, eventual connectivity, asynchronous work | Turns a habit metric into feedback seen in daily use | Santiago Quiroz |
+| F #2 | | F2.2 | Signs in with email and password and opens the screen of the teacher's role | Login screen | Authentication, security, local storage | Every request is tied to a verified user with a role | Santiago Quiroz |
+| F #3 | Activity library and library usage (BQ #4) | F3.1 | Plans activities from a shared library or creates your own, and shows what percentage comes from each | Flutter: Today, "Planear actividades" | Type 2 BQ, external services, Factory Method | Shows how much planning relies on the library versus the teacher's own ideas | Samuel Charry |
+| F #4 | Subject screens and classification by level (Flutter) | F4.1 | Shows the students grouped by level for each subject, with a grade filter and the active count | Flutter: Matemáticas and Lectura screens | Shared ViewModel, subject-specific level scales | Shows each student's level at a glance, the base to form groups | Isabela Mantilla |
+| F #4 | | F4.2 | Ranks the most-used activities with their count and share of the total | Flutter: "Actividades más usadas" (admin) | Type 4 BQ, external backend | Tells third parties which activities teachers really use | Isabela Mantilla |
+| F #5 | Smart grouping recommendation (BQ #14) | F5.1 | Recommends automatic or manual grouping from what teachers with a similar class chose, with its confidence | Flutter: Groups, "Nuevo grupo" | Smart feature, Type 5 BQ, external backend | Helps unsure teachers choose and can increase the adoption of grouping | Juan Triviño |
+| F #5 | | F5.2 | Loads, creates and deletes groups through the groups API | Flutter: Groups tab | External backend | Groups live in the backend, so they survive a phone change | Juan Triviño |
+| F #6 | Classification time (BQ #9) | F6.1 | Times how long classifying students takes and shows the admin the average minutes for 25 students | Classification screen; admin Reports tab | Type 3 BQ, eventual connectivity, asynchronous work | Shows whether classifying with the app helps or slows the teacher | Mateo Cante |
+
+### Functionality details
+
+#### F1.1 — Grouping sessions sync and report (BQ #2)
+
+When a teacher creates a group, the app records a grouping session on the device and uploads it in the background when there is a connection. An admin sees each week the percentage of sessions that did not reach the backend within 24 hours or ended in an error, by platform, app version and connectivity at creation.
+
+* **View:** Teacher: Groups tab, create group. Admin: Reports tab, "Sincronización de agrupaciones".
+* **Requirements met:** Local storage (Room as an outbox with PENDING / SYNCED / FAILED), eventual connectivity (WorkManager sync with retries, safe to retry without duplicates), asynchronous work (coroutines and background worker).
+* **Rationale:** rural schools have intermittent connectivity, so sessions are created offline and uploaded days later. The report tells the admin how reliable that offline-first sync is and where it fails, so the team can fix it.
+
+#### F1.2 — Groups synced with the backend
+
+Groups are created on the device first and then synced with the backend: new groups are created through the groups API when there is a connection, deleted groups disappear at once and are removed from the backend later, and the groups the teacher already has in the backend are imported.
+
+* **View:** Teacher: Groups tab (list, create, view and edit group).
+* **Requirements met:** Local storage (Room, with a migration that adds the remote id, the sync state and a soft delete), eventual connectivity (the sync worker uploads pending creations and deletions), external backend (REST API of the groups function).
+* **Rationale:** the teacher can organize groups in the classroom without a connection, and the groups are not lost when the phone is changed.
+
+#### F2.1 — Weekly app opens card (BQ #6)
+
+The Today screen shows how many times the teacher opened the app this week out of a goal of two, and reminds them to come back while they are below it. Each open is saved on the device and uploaded in the background, and opens less than 5 minutes apart count as one.
+
+* **View:** Teacher: Today tab, "Uso de la app esta semana" card.
+* **Requirements met:** Answers a Type 2 question (BQ #6), local storage (Room, the count is a local query that also works offline), eventual connectivity (WorkManager uploads pending opens in batches), asynchronous work (the card updates from a Room `Flow` without refreshing).
+* **Rationale:** it turns a habit metric into feedback the teacher sees in daily use, without needing a connection.
+
+#### F2.2 — Login and role-based access
+
+The teacher signs in with email and password, and the app opens the screen of their role (teacher or admin). The Firebase session is kept on the device and its ID token is sent to every backend request. Accounts with a role that has no screen yet are not let in, and the app says why.
+
+* **View:** Login screen (login mode).
+* **Requirements met:** Authentication (login through the backend and sign-in to Firebase Authentication with a custom token), security (the ID token is checked by the backend on every request), local storage (the Firebase Auth session is kept on the device).
+* **Rationale:** student data is private, so every request is tied to a verified teacher. The role decides which screens the person can reach.
+
+#### F3.1 — Activity library and library usage (BQ #4)
+
+The teacher plans activities for Matemáticas or Lectura, either by choosing one of the ready-made activities of the shared library or by creating their own with a name and a duration. Each planned activity is saved as an `activity_selected` event that says whether it came from the library or was written by the teacher, and a card shows what percentage of the teacher's activities came from the library and how many they created themselves.
+
+* **View:** Teacher (Flutter): Today tab, "Planear actividades", Actividades screen.
+* **Requirements met:** Answers a Type 2 question (BQ #4), external services (each planned activity is stored as an event in Firestore and logged in Firebase Analytics, and the counts are read back from the teacher's own events), design pattern (Factory Method creates the library and the custom activities).
+* **Rationale:** the teacher sees how much of their planning relies on the shared library versus their own ideas, which helps them decide whether to reuse more activities or keep creating their own.
+
+#### F4.1 — Subject screens and classification by level
+
+For each subject (Matemáticas and Lectura) the teacher sees the students grouped by level, can filter by grade, and sees how many students of the class are active. Students without a level appear in "Sin evaluar" and withdrawn students in "Fuera del colegio".
+
+* **View:** Teacher (Flutter): Matemáticas and Lectura screens.
+* **Requirements met:** Local state and ViewModel shared between both screens (`StudentsViewModel`), subject-specific level scales (6 levels for math and 6 for reading).
+* **Rationale:** the teacher can see at a glance at which level each student is in each subject, which is the base to form the groups.
+
+#### F4.2 — Most-used activities (BQ #11)
+
+The admin sees the most-used activities ranked from most to least used, with how many times each one was planned and its share of the total (BQ #11).
+
+* **View:** Flutter: "Actividades más usadas" screen (admin).
+* **Requirements met:** Answers a Type 4 question (BQ #11), external backend (`GET /analytics/top-activities`, admin only).
+* **Rationale:** it tells third parties which activities the teachers really use with the children.
+
+#### F5.1 — Smart grouping recommendation (BQ #14)
+
+When the teacher creates a group, the app recommends the grouping method (automatic or manual) that teachers most often chose for the same subject and a similar class size, shows the recommendation with its confidence percentage, and pre-selects it. The recommendation only appears when there are at least 3 comparable past groupings, and until then the automatic method is the default. Each time a group is created, the chosen method, the subject and the class size are recorded as a grouping event.
+
+* **View:** Teacher (Flutter): Groups tab, "Nuevo grupo" dialog, "Método de agrupación" selector.
+* **Requirements met:** Smart feature (the recommendation is computed from the grouping events of the teachers, filtered by subject and class size), answers the Type 5 question of BQ #14, external backend (`POST` and `GET /analytics/grouping-events` of the analytics function, stored in the `groupingEvents` collection).
+* **Rationale:** teachers who are unsure which method to use get a suggestion backed by what teachers with a similar class actually chose, which can increase the adoption of the grouping feature.
+
+#### F5.2 — Groups connected to the backend
+
+The Groups tab loads the teacher's groups from the groups API, creates new groups and deletes existing ones through it, and shows an error message when the connection fails.
+
+* **View:** Teacher (Flutter): Groups tab (list, create and delete groups).
+* **Requirements met:** External backend (REST API of the groups function).
+* **Rationale:** the groups live in the backend, so the teacher finds the same groups after changing phones and the data of the recommendation comes from real groupings.
+
+#### F6.1 — Classification time (BQ #9)
+
+The classification screen times how long the teacher takes to classify students (only while the app is in the foreground). When the teacher finishes, the session is uploaded in the background, and the admin sees the average minutes needed to classify 25 students for each teacher and institution.
+
+* **View:** Teacher: Classification screen. Admin: Reports tab, "Clasificación".
+* **Requirements met:** Answers a Type 3 question (BQ #9), eventual connectivity (WorkManager job with retries, no duplicates), asynchronous work.
+* **Rationale:** it shows whether classifying students with the app helps or slows down the teacher's process.
 
 ### Special Features and associated functionalities
 
