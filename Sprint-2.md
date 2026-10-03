@@ -273,7 +273,7 @@ The app has two independent clients (Kotlin and Flutter) that share one Firebase
 ##### Architecture Patterns Diagram - Kotlin
 
 
-<img width="950" height="1200" alt="image" src="https://github.com/user-attachments/assets/9ddebd19-5711-4aac-8f39-9d040cddfd66" />
+<img width="1000" height="1500" alt="image" src="https://github.com/user-attachments/assets/9ddebd19-5711-4aac-8f39-9d040cddfd66" />
 
 
 Better visualization: [Architectural Patterns Diagram - Kotlin](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
