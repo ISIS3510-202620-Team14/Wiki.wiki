@@ -160,27 +160,43 @@ Better visualization: [Analytics Pipeline Diagram](https://app.diagrams.net/#G1j
 
 ### 2.1 Data Source
 
-Teacher interactions and domain data captured by the clients: app opens, grouping sessions, attendance records and student evaluations. Each BQ uses one or more of these sources. _TODO: adjust to the sources your BQs really use._
+Teacher interactions captured by the clients, each one tied to the verified teacher account:
+
+* **Grouping sessions** (BQ #2): created by a teacher, with the subject, group name, students and teachers counted, and the connectivity at creation time.
+* **App opens** (BQ #6): one event each time the teacher home screen starts, ignoring opens less than 5 minutes after the previous one.
+* **Classification sessions** (BQ #9): one timed pass of the teacher through the student list of an institution, counting only foreground time.
+* **Activity planning events** (BQ #4 and BQ #11): each time a teacher plans an activity, from the library or created by themselves, with its title and subject. BQ #11 reuses the events of BQ #4.
+* **Grouping method choices** (BQ #14): the method (automatic or manual) chosen when a group is created, with the subject and the class size.
 
 ### 2.2 Data Ingestion
 
-Each event is written first to the local database (Room on Kotlin, sqflite on Flutter) with a pending sync status, which acts as an outbox. Nothing is lost when the connection drops. A background sync worker (WorkManager on Kotlin) picks up the pending rows when the network is available and retries when an upload fails.
+The two clients ingest in different ways:
+
+* **Kotlin, with a local outbox (BQ #2, #6 and #14):** each event is written first to Room with a `PENDING` sync status. When a row is saved, the repository enqueues a WorkManager job that only runs with network, and `SyncWorker` uploads the pending rows of every repository (app opens in batches of 100). Transient errors (HTTP 5xx, 429, 408, 401 or no connection) leave the rows `PENDING` and WorkManager retries, up to 8 attempts per round. Errors that will not fix themselves on retry mark the row `FAILED`. Nothing is lost when the connection drops.
+* **Kotlin, with a one-off job (BQ #9):** when the teacher finishes a pass, the app builds the session JSON and a WorkManager job sends it when there is network, with up to 8 retries. There is no Room table for this one.
+* **Activity events (BQ #4 and #11):** both clients write the event straight to Firestore, with no local outbox.
+* **Flutter (BQ #14):** the Flutter client has no local database or sync worker. The event is sent with a plain request and, if it fails, the error is ignored and the event is not retried.
 
 ### 2.3 Data Integration
 
-Pending rows are converted to JSON and sent over HTTPS to Cloud Functions endpoints, with the Firebase ID token of the user as bearer. The functions validate the token and the payload and map the data to Firestore documents. Each record carries an id generated on the device, so a retried upload does not create duplicates, and common fields such as platform (kotlin or flutter) and app version.
+BQ #2, #6, #9 and #14 send JSON over HTTPS to Cloud Functions endpoints (`POST /groupings`, `POST /appOpens`, `POST /classificationSessions` and `POST /analytics/grouping-events`), with the Firebase ID token of the user as bearer. The `autenticar` middleware verifies the token, the account status and the role, and then the function validates the payload and maps it to a Firestore document. The `uid` is taken from the verified token, not from the body. In the grouping sessions, app opens and classification sessions, the record carries an id generated on the device (`clientId`) that is used as the Firestore document id, so a retried upload does not create duplicates. The grouping-method events do not use it yet, so a retry could register the same event twice. Most records also carry `platform` (kotlin or flutter) and the app version. For grouping sessions the backend adds the week (Monday, Colombia time), the sync delay and whether the session arrived within 24 hours; for classification sessions it adds the seconds per 25 students.
+
+The activity events (BQ #4 and #11) do not go through a Cloud Function: the clients write them directly with the Firestore SDK, and the Firestore rules only allow creating and reading one's own events.
 
 ### 2.4 Data Storage
 
-Cloud Firestore is the central store, with one collection per type of data. On the device, SQLite works as a local buffer and as the source for reads that must work offline.
+Cloud Firestore is the central store, with one collection per type of data: `groupingSessions` (BQ #2), `app_opens` (BQ #6), `classificationSessions` (BQ #9), `events` (BQ #4 and #11) and `groupingEvents` (BQ #14). On the Kotlin device, SQLite (Room) works as a local buffer and as the source for reads that must work offline, such as the weekly count of app opens.
 
 ### 2.5 Data Computation
 
-Computation happens in two places. On the device, local queries answer the Type 2 questions of a single user, which have to work offline. On the backend, Cloud Functions endpoints aggregate Firestore data for team-level answers, restricted to administrators.
+Computation happens in two places:
+
+* **On the device**, for answers about a single user or a recommendation for the screen the teacher is in. BQ #6 is a `COUNT(*)` of the teacher's opens in the current week over Room, which works offline. BQ #4 counts the teacher's activities by source and calculates the percentage of library and own activities. BQ #14 downloads the last 200 grouping events of the subject, keeps the ones with a similar class size, takes the most chosen method as the recommendation and uses its share as confidence; with fewer than 3 events it is not shown.
+* **On the backend**, for team-level answers restricted to administrators. `GET /groupings/report` returns, per week, platform, app version and connectivity, the total of grouping sessions and how many arrived on time, late or with an error (BQ #2). `GET /appOpens/report` returns how many teachers opened the app and how many opened it more than once in a week (BQ #6). `GET /classificationSessions/report` returns the minutes needed to classify 25 students, weighted by the number of students, with each institution as the average of its teachers over the last 8 weeks (BQ #9). `GET /analytics/top-activities` groups the planned activities by title and returns the count and the share of the total, from most to least used (BQ #11).
 
 ### 2.6 Data Visualization
 
-Type 2 answers are shown inside the app, as cards in the screen where the teacher already works. Aggregated answers for the team are served through admin-only endpoints and shown in the admin Reports tab. _TODO: confirm which BQs have an admin view._
+Type 2 answers are shown inside the app, as cards in the screen where the teacher already works: the weekly usage card of BQ #6 (opens out of the goal of two, with a reminder while the teacher is below it) and the usage card of the Activities view for BQ #4. BQ #14 shows a "Recomendado" badge with the confidence percentage on the predicted method in the create group screen. Aggregated answers for the team are shown in the admin Reports tab, which has a chip for each report: the synchronization of grouping sessions (BQ #2, one card per week with the total and the percentage that did not arrive within 24 hours) and the classification time (BQ #9, average per institution and per teacher). The ranking of most-used activities (BQ #11) is shown in a Flutter screen. The team report of app opens is available in the backend but does not have a screen yet.
 
 ### 2.7 BQs in the analytics pipeline
 
