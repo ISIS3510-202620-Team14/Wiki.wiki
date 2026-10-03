@@ -193,6 +193,18 @@ Type 2 answers are shown inside the app, as cards in the screen where the teache
 | BQ #11 | What is most used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
 | BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | Each group creation fires `POST /analytics/grouping-events` with subject, classSize and method. The service also keeps events in a local in-memory list. On the next group creation, `GET /analytics/grouping-events?subject=X` fetches up to 200 remote events; `recommend()` merges them with the local list, filters by subject and class-size tolerance (±3 if ≤10, ±5 if ≤25, ±8 if >25), counts the automatic-vs-manual ratio, and returns the majority method with its confidence. | `GroupingMethodSelector` widget inside `CreateGroupDialog`: the recommended method gets a green "Recomendado · 75 %" badge when at least 3 similar events exist. The method is pre-selected; the teacher can override it. | Juan Triviño |
 
+#### BQ #2 pipeline — Sebastian Rodriguez
+
+When a teacher creates a group in the Groups tab, "GruposViewModel.agregarGrupo()" saves the group and calls "SesionAgrupacionRepository.registrar()". The repository writes the grouping session to Room with a "PENDING" status, the platform, the app version, the connectivity at that moment ("online" or "offline") and the creation time of the device. Then it asks "SyncScheduler" to enqueue a "SyncWorker" that runs when the network is available.
+
+"SyncWorker" calls "SesionAgrupacionRepository.sincronizarPendientes()". For each pending session, "CloudFunctionsApi.enviarSesionAgrupacion()" sends a "POST /groupings" with the Firebase ID token, the session id as "clientId", the creation time, the sending time and the attempt number. If the request fails because of the network or a temporary server error, the session stays "PENDING" and the worker retries. If the backend rejects it, the session is marked "FAILED".
+
+The Cloud Function validates the Bearer token through the "autenticar" middleware and the payload. It stores one document per session in the Firestore collection "groupingSessions", with the week (Monday, Colombia time), the sync delay (sending time minus creation time, both from the device clock) and "syncedWithin24h". A session that fails validation is also stored, with the status "error", so it counts as an error in the report. A retried upload with the same "clientId" does not create a duplicate.
+
+When an admin opens the Reports tab, "ReporteSincronizacionViewModel" calls "CloudFunctionsApi.reporteSesionesAgrupacion()", which sends "GET /groupings/report". The function is admin-only. It reads the sessions of the last 8 weeks, groups them by week and by week, platform, app version and connectivity, and computes "(late + errors) / total" for each group. "ReporteSincronizacionSection" shows one card per week with the percentage and the breakdown. The current week is marked as provisional.
+
+This Kotlin path works offline: the session is saved locally first and the upload can happen days later, which is exactly what the metric measures. The report needs a connection because it is read from the backend.
+
 #### BQ #4 pipeline — Samuel Charry
 
 When the teacher plans an activity, `ActivityCreator` records an `activity_selected` event. Its `source` is `library` or `custom`. `AnalyticsService` saves the event in Firestore with the teacher ID and also sends it to Firebase Analytics.
