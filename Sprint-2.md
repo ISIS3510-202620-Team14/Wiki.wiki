@@ -602,7 +602,6 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 
 #### 3.4.2 Flutter client
 
-[Factory Method class diagram and rationale — Samuel Charry](Samuel-Charry-Patterns)
 
 **Rationale:** *Factory Method* keeps activity creation separate from the shared planning and analytics flow. *Strategy* lets the recommendation algorithm swap between grouping methods based on historical data without changing the dialog or the widget. *Service Layer* isolates every HTTP call behind dedicated service classes, so ViewModels never touch the network directly. *Singleton* ensures a single `AuthTokenStore` instance holds the session token for all services. *Observer* (`ChangeNotifier` + `ListenableBuilder`) keeps every screen in sync with its ViewModel state without manual refreshes. As a tactic, *Asynchronous I/O* (`async` / `await`) prevents service calls from blocking the interface. Local caching and background retries are not implemented in this Flutter client.
 
