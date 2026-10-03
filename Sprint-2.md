@@ -154,7 +154,7 @@ The pipeline follows the offline-first design of the app: data is written on the
 
 <img width="900" y height="579" alt="analytics_pipeline_v4" src="https://github.com/user-attachments/assets/c1609e99-742b-43a1-bb7b-239a9ea358ce" />
 
-Better visualization: [Analytics Pipeline Diagram]()
+Better visualization: [Analytics Pipeline Diagram](https://app.diagrams.net/#G1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8#%7B%22pageId%22%3A%22Itxb75e7RGWP6UMDoW9m%22%7D)
 
 **Rationale:** the target schools have intermittent 4G and Wi-Fi, so the pipeline never depends on a live connection: every record is stored in the local SQLite database with a pending status and a sync worker uploads it later. The backend is serverless (Firebase), which avoids running our own servers, and both clients (Kotlin and Flutter) use the same endpoints, so the data of both platforms ends up in the same collections and can be compared through a platform field.
 
