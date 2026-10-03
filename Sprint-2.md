@@ -1130,8 +1130,8 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
   * [Feature 1 — Juan Triviño]()
   * [Feature 2 — Juan Triviño]()
 * **Features Mateo Cante**
-  * [Feature 1 — Mateo Cante]()
-  * [Feature 2 — Mateo Cante]()
+  * [Feature 1 — Mateo Cante](Sprint-2#bq-9-type-3--mateo-cante): implementation of BQ #9. The classification screen times how long the teacher takes to classify students, the sessions are uploaded in the background, and the admin sees the average minutes per 25 students for each teacher and institution.
+  * [Feature 2 — Mateo Cante](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/ClasificacionViewModel.kt): classification of students by level with real data. The teacher sees only the students of their own institutions, filtered by grade, with registration linked to several institutions and their campuses.
 
 ### 5.6 Special Features Implementation
 
@@ -1140,8 +1140,7 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 * [Special Feature — Samuel Charry: student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
 * [Special Feature — Isabela Mantilla]()
 * [Special Feature — Juan Triviño]()
-* [Special Feature — Mateo Cante]()
-
+* [Special Feature — Mateo Cante: welcome email through the external Brevo API](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/correo/brevo.js): when a teacher registers, the backend sends a welcome email with their institutions and campuses, and the app shows whether it was sent.
 [↑ Back to top](#table-of-contents)
 
 ---
