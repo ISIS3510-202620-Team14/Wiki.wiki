@@ -1155,7 +1155,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 * [Special Feature — Sebastian Rodriguez](Sprint-2#special-features-and-associated-functionalities): context-aware suggestion of the campus, group and worked hours from the teacher's location and schedule.
 * [Special Feature — Santiago Quiroz](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/scan/ScanViewModel.kt): attendance roster import with the phone camera (CameraX) and on-device text recognition (ML Kit), with a parser that turns the text into students and a review dialog before importing.
-* [Special Feature — Samuel Charry: student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
+* [Special Feature — Samuel Charry]:auth feature()
 * [Special Feature — Isabela Mantilla]()
 * [Special Feature — Juan Triviño]()
 * [Special Feature — Mateo Cante: welcome email through the external Brevo API](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/correo/brevo.js): when a teacher registers, the backend sends a welcome email with their institutions and campuses, and the app shows whether it was sent.
