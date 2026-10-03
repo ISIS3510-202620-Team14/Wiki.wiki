@@ -1115,8 +1115,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 #### Features Implementation
 
 * **Features Sebastian Rodriguez**
-  * [Feature 1 — Sebastian Rodriguez](Sprint-2#features-and-associated-functionalities)
-  * [Feature 2 — Sebastian Rodriguez]()
+  * [Feature 1 — Sebastian Rodriguez](Sprint-2#features-and-associated-functionalities): implementation of BQ #2. Grouping sessions are saved on the device and uploaded in the background, and the admin sees each week the percentage that did not sync within 24 hours.
 * **Features Santiago Quiroz**
   * [Feature 1 — Santiago Quiroz]()
   * [Feature 2 — Santiago Quiroz]()
@@ -1133,7 +1132,7 @@ Features Samuel Charry: [Authentication](Samuel-Charry-Patterns) and [activity p
 
 ### 5.6 Special Features Implementation
 
-* [Special Feature — Sebastian Rodriguez](Sprint-2#special-features-and-associated-functionalities)
+* [Special Feature — Sebastian Rodriguez](Sprint-2#special-features-and-associated-functionalities): context-aware suggestion of the campus, group and worked hours from the teacher's location and schedule.
 * [Special Feature — Santiago Quiroz]()
 * [Special Feature — Samuel Charry: student list scanning with the phone camera](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/main/lib/services/student_list_scanner.dart).
 * [Special Feature — Isabela Mantilla]()
