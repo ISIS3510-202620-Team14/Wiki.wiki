@@ -666,7 +666,69 @@ AperturasRepository --> CloudFunctionsApi
 AperturasRepository --> AuthRepository
 ```
 
-##### Observer — _TODO_
+##### Observer — Sebastian Rodriguez
+```mermaid
+classDiagram
+    class ContextoDao {
+        <<DAO>>
+        +observarReportes(uid, desde, hasta) Flow~List~ReporteHorasEntity~~
+    }
+
+    class HorasRepository {
+        <<Repository>>
+        +observarDias() Flow~List~DiaSesion~~
+    }
+
+    class HorasViewModel {
+        <<ViewModel>>
+        -registro : MutableStateFlow~RegistroDiaUi~
+        +uiState : StateFlow~HorasUiState~
+        +abrirDia(dia)
+        +cambiarHoras(texto)
+        +guardar()
+    }
+
+    class HorasScreen {
+        <<Composable>>
+        +estado : collectAsStateWithLifecycle()
+    }
+
+    class HorasHeatmap {
+        <<Composable>>
+    }
+
+    class RegistrarHorasSheet {
+        <<Composable>>
+    }
+
+    class ContextoHoyViewModel {
+        <<ViewModel>>
+        -_uiState : MutableStateFlow~ContextoHoyUiState~
+        +uiState : StateFlow~ContextoHoyUiState~
+        +iniciar()
+        +aceptarSugerencia()
+        +elegir(grupo)
+    }
+
+    class Teacherhomescreen {
+        <<Composable>>
+        +contextoState : collectAsStateWithLifecycle()
+    }
+
+    class ContextoSesionCard {
+        <<Composable>>
+    }
+
+    ContextoDao ..> HorasRepository : Flow emite al cambiar reportes_horas
+    HorasRepository ..> HorasViewModel : map y combine
+    HorasViewModel ..> HorasScreen : StateFlow
+    HorasScreen ..> HorasHeatmap : dias
+    HorasScreen ..> RegistrarHorasSheet : registro
+
+    ContextoHoyViewModel ..> Teacherhomescreen : StateFlow
+    Teacherhomescreen ..> ContextoSesionCard : estado
+```
+
 
 The DAO emits a new value every time the table changes, the ViewModel republishes it as UI state, and the screen recomposes without any manual refresh.
 
