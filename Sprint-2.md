@@ -284,8 +284,7 @@ Better visualization: [Architectural Patterns Diagram - Kotlin](https://drive.go
 | --- | --- | --- |
 | MVVM | Composable screen --> ViewModel (`StateFlow` of a UI state) --> repository --> Room / Cloud Functions | All team members |
 | Offline-first with outbox | Room first (`syncStatus = PENDING`), `SyncWorker` uploads pending rows through the repositories | Santiago Quiroz |
-| Repository | `data/repository/`: one repository per data area (`GruposRepository`, `ClasificacionRepository`, `ReportesRepository`, `AuthRepository`, among others). ViewModels never call Firebase, `CloudFunctionsApi` or Room directly. | Mateo Cante |
-| Facade | `AuthFacade.iniciarSesion(email, password)` hides three steps: `POST /login` --> `signInWithCustomToken` --> school from `users/{uid}`. `registrarse()` does the same with `POST /register`. `AuthViewModel` depends only on the Facade. | Mateo Cante |
+
 
 The diagrams below use the app opens feature (BQ #6) as the example.
 
@@ -420,7 +419,8 @@ This section documents the **design patterns** and **architectural tactics** cur
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository`, plus `ContextoRepository` and `HorasRepository` for the context-aware feature | Sebastian Rodriguez |
+| Repository | Design pattern | One concrete repository class per area of data: `AsistenciaRepository`, `SesionAgrupacionRepository`, `AperturasRepository` and `AuthRepository`, plus `ContextoRepository` and `HorasRepository` for the context-aware feature. `GruposRepository`, `ClasificacionRepository` and `ReportesRepository` complete the layer, so no ViewModel calls Room, Firebase or `CloudFunctionsApi` directly | Sebastian Rodriguez - Mateo Cante |
+| Facade | Design pattern | `AuthFacade.iniciarSesion(email, password)` hides the three login steps behind one call: `POST /login` (Cloud Function) → `signInWithCustomToken` (Firebase Auth) → school from `users/{uid}` (Firestore). `registrarse()` does the same with `POST /register`, and `AuthViewModel` depends only on the Facade | Mateo Cante |
 | Singleton | Design pattern | `AppDatabase.obtener()` (single Room instance with `@Volatile` and double-checked locking) and the Kotlin `object`s `FirebaseModule`, `CloudFunctionsApi` and `SyncScheduler` | Santiago Quiroz |
 | Observer | Design pattern | `Flow` from the DAO → `StateFlow` in the ViewModel → `collectAsStateWithLifecycle()` in the screen. In `HorasViewModel`, the DAO flow goes through `combine` and `stateIn` until it becomes a `StateFlow` | Sebastian Rodriguez |
 | DAO (Data Access Object) | Design pattern | Room `@Dao` interfaces (`EstudianteDao`, `AsistenciaDao`, `SesionAgrupacionDao`, `AperturaDao`) that hide the SQL from the repositories. Also `ContextoDao` and `SesionAgrupacionDao` | Sebastian Rodriguez - Santiago Quiroz |
