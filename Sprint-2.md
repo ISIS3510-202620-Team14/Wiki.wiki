@@ -457,7 +457,180 @@ GruposViewModel ..> EnadDatabase : obtener()
 AuthRepository ..> FirebaseModule : auth, firestore
 ```
 
-##### Repository — _TODO_
+##### Repository — Sebastian Rodriguez
+```mermaid
+classDiagram
+    class ContextoHoyViewModel
+    class HorasViewModel
+    class SyncWorker
+
+    class ContextoRepository {
+        <<Repository>>
+        -dao : ContextoDao
+        -ubicacion : LocationDataSource
+        -auth : AuthRepository
+        +tienePermisoUbicacion() Boolean
+        +descargarCatalogo() Boolean
+        +registrarPresencia() SedeEntity
+        +sugerir(sede) GrupoDelDia
+        +contextoDeHoy() GrupoDelDia
+        +gruposDelDocente() List~GrupoDelDia~
+        +confirmar(grupoId, origen)
+    }
+
+    class HorasRepository {
+        <<Repository>>
+        -dao : ContextoDao
+        -auth : AuthRepository
+        +observarDias() Flow~List~DiaSesion~~
+        +reporteDelDia(fecha) ReporteHorasEntity
+        +sugerencia(fecha, planeadas) SugerenciaHoras
+        +guardar(fecha, planeadas, horas, origen, motivo)
+        +sincronizarPendientes() Boolean
+    }
+
+    class AppDatabase {
+        <<Singleton>>
+        -instancia : AppDatabase
+        +obtener(context) AppDatabase
+        +contextoDao() ContextoDao
+    }
+
+    class ContextoDao {
+        <<DAO>>
+        +guardarSedes(sedes)
+        +guardarGrupos(grupos)
+        +guardarPresencia(presencia)
+        +guardarContexto(contexto)
+        +guardarReporte(reporte)
+        +observarReportes(uid, desde, hasta) Flow
+        +reportesPendientes(uid)
+        +marcarReporte(uid, fecha, guardadoEn, estado, error)
+    }
+
+    class LocationDataSource {
+        +tienePermiso() Boolean
+        +ubicacionActual() Location
+    }
+
+    class CloudFunctionsApi {
+        <<Singleton object>>
+        +listarEscuelas(token)
+        +listarGruposDelDocente(token, uid)
+        +enviarReporteHoras(token, reporte, schoolId, plataforma, version)
+    }
+
+    class AuthRepository {
+        <<Repository>>
+        +uidActual() String
+        +obtenerToken() String
+        +schoolIdActual() String
+    }
+
+    class SyncScheduler {
+        <<Singleton object>>
+        +programar(context)
+    }
+
+    class RoomDatabase {
+        <<abstract>>
+    }
+
+    ContextoHoyViewModel ..> ContextoRepository : sugerir y confirmar
+    HorasViewModel ..> HorasRepository : observarDias, sugerencia, guardar
+    HorasViewModel ..> ContextoRepository : registrarPresencia
+    SyncWorker ..> HorasRepository : sincronizarPendientes()
+
+    ContextoRepository ..> AppDatabase : obtener()
+    HorasRepository ..> AppDatabase : obtener()
+    AppDatabase ..> ContextoDao : contextoDao()
+    AppDatabase --|> RoomDatabase
+
+    ContextoRepository ..> LocationDataSource : ubicacionActual()
+    ContextoRepository ..> CloudFunctionsApi : descarga el catalogo
+    HorasRepository ..> CloudFunctionsApi : sube el reporte
+    HorasRepository ..> SyncScheduler : programar()
+    ContextoRepository ..> AuthRepository : uid y token
+    HorasRepository ..> AuthRepository : uid y token
+```
+
+```mermaid
+classDiagram
+    class GruposViewModel
+    class SyncWorker
+    class ReporteSincronizacionViewModel
+
+    class SesionAgrupacionRepository {
+        <<Repository>>
+        -sesiones : SesionAgrupacionDao
+        -auth : AuthRepository
+        +registrar(materia, nombreGrupo, ninosContados, docentesContados, ninosAsignados)
+        +sincronizarPendientes() Boolean
+    }
+
+    class AppDatabase {
+        <<Singleton>>
+        -instancia : AppDatabase
+        +obtener(context) AppDatabase
+        +sesionAgrupacionDao() SesionAgrupacionDao
+    }
+
+    class SesionAgrupacionDao {
+        <<DAO>>
+        +insertar(sesion)
+        +pendientes(uid)
+        +sumarIntento(id)
+        +marcar(id, estado, cuando, error)
+    }
+
+    class SesionAgrupacionEntity {
+        +id
+        +creadaEn
+        +connectivity
+        +syncStatus : SyncStatus
+    }
+
+    class InfoDispositivo {
+        <<Singleton object>>
+        +conectividad(context) String
+        +versionApp(context) String
+    }
+
+    class CloudFunctionsApi {
+        <<Singleton object>>
+        +enviarSesionAgrupacion(token, sesion, intento)
+        +reporteSesionesAgrupacion(token)
+    }
+
+    class AuthRepository {
+        <<Repository>>
+        +uidActual() String
+        +obtenerToken() String
+    }
+
+    class SyncScheduler {
+        <<Singleton object>>
+        +programar(context)
+    }
+
+    class RoomDatabase {
+        <<abstract>>
+    }
+
+    GruposViewModel ..> SesionAgrupacionRepository : registrar()
+    SyncWorker ..> SesionAgrupacionRepository : sincronizarPendientes()
+    ReporteSincronizacionViewModel ..> CloudFunctionsApi : reporteSesionesAgrupacion()
+
+    SesionAgrupacionRepository ..> AppDatabase : obtener()
+    AppDatabase ..> SesionAgrupacionDao : sesionAgrupacionDao()
+    AppDatabase --|> RoomDatabase
+    SesionAgrupacionDao ..> SesionAgrupacionEntity : PENDING, SYNCED, FAILED
+    SesionAgrupacionRepository ..> InfoDispositivo : conectividad y version
+    SesionAgrupacionRepository ..> CloudFunctionsApi : POST groupings
+    SesionAgrupacionRepository ..> AuthRepository : uid y token
+    SesionAgrupacionRepository ..> SyncScheduler : programar()
+```
+
 
 The ViewModel depends on a repository interface. The implementation decides whether the data comes from the local database or from the remote API.
 
