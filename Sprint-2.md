@@ -67,6 +67,7 @@ Short working summary of the types used in this wiki (replace with the course de
 * **Type 4:** insights aimed at third parties.
  * **Type 5:** smart feature driven by collected data. The app uses historical records to make a prediction or recommendation that changes its own behavior for the user, adapting the interface automatically instead of just displaying a metric.
 
+### **1.3 Detail of each BQ**
 #### BQ #2 (Type 1) — Sebastian Rodriguez
 **Question:** Each week, what percentage of grouping sessions created on a device are not synced with the backend within 24 hours (or end in an error), by platform (Kotlin/Flutter), app version and connectivity at creation (online/offline)?
 
