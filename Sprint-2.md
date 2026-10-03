@@ -123,9 +123,9 @@ The implementation is in [ActivityCreator](https://github.com/ISIS3510-202620-Te
 
 **Question:** What is the most-used activity for kids?
 
-**Why this is a Type 4 question:** _TODO_
+**Why this is a Type 4 question:** It is a type 4 question since finding out the most used activity for kids is a piece of data that can be collected through multiple users, in which it can benefit outsiders. In this case, this activity will indicate the most effective or liked activity by children, making non-profits, education institutions, etc. able to use their resources better and focus them on effective activities, or use it as a case study.
 
-**Expected usage of the answer:** _TODO_
+**Expected usage of the answer:** Through the admin report, any user with administrator access can see the top activity ranked across all teachers. Educational institutions can use this to focus their resources on the activities that truly work for students, so funding goes toward activities with a real impact instead of being spread evenly across all of them.
 
 ---
 
@@ -206,10 +206,10 @@ Type 2 answers are shown inside the app, as cards in the screen where the teache
 | BQ #4 | What share of planned activities comes from the library or the teacher? | Type 2 | Count `activity_selected` events for the signed-in teacher by `source` (`library` or `custom`). Divide each count by the total. | Activities view usage card with counts and percentages | Samuel Charry |
 | BQ #6 | How many times has the teacher opened the app this week? | Type 2 | Each open is stored locally with the Monday date of its week and a sync status. The count of the current week is a local query. Pending opens are uploaded to the `appOpens` Cloud Function and stored in Firestore (`app_opens`). The team-level count of teachers with more than one open comes from the admin report endpoint of the same function. | Weekly usage card in the Today tab: opens out of the goal of two, plus a reminder while the teacher is below it. | Santiago Quiroz |
 | BQ #9 | How long does it take to clasify 25 students? | Type 3 | The classification screen times how long a teacher takes to classify students (foreground time only, until the last classification). Each session is queued with WorkManager and sent to "POST /classificationSessions", which validates the teacher's school and stores it in "classificationSessions" (keyed by clientId, so retries don't duplicate). "GET /classificationSessions/report" (admin only) computes, per teacher, active time / students classified × 25 in minutes, and averages the teachers of each institution. | Admin Reports tab, "Clasificación": one card per institution with the average minutes per 25 students, plus one row per teacher. Filter by subject. | Mateo Cante |
-| BQ #11 | What is most used activity for kids? | Type 4 | _TODO_ | _TODO_ | Isabela Mantilla |
+| BQ #11 | What is most used activity for kids? | Type 4 | Each activity that is selected by the teacher is stored directly on Firestore, on the events collection. Then it is computed in the backend (an admin-only endpoint, GET /analytics/top-activities), and the information is received and directly shown in the admin view.| The visualization is TopActivitiesView, a ranked list of activities with their count and percentage. | Isabela Mantilla |
 | BQ #14 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | Each group creation fires `POST /analytics/grouping-events` with subject, classSize and method. The service also keeps events in a local in-memory list. On the next group creation, `GET /analytics/grouping-events?subject=X` fetches up to 200 remote events; `recommend()` merges them with the local list, filters by subject and class-size tolerance (±3 if ≤10, ±5 if ≤25, ±8 if >25), counts the automatic-vs-manual ratio, and returns the majority method with its confidence. | `GroupingMethodSelector` widget inside `CreateGroupDialog`: the recommended method gets a green "Recomendado · 75 %" badge when at least 3 similar events exist. The method is pre-selected; the teacher can override it. | Juan Triviño |
 
-#### BQ #2 pipeline — Sebastian Rodriguez
+#### **BQ #2 pipeline — Sebastian Rodriguez**
 
 When a teacher creates a group in the Groups tab, "GruposViewModel.agregarGrupo()" saves the group and calls "SesionAgrupacionRepository.registrar()". The repository writes the grouping session to Room with a "PENDING" status, the platform, the app version, the connectivity at that moment ("online" or "offline") and the creation time of the device. Then it asks "SyncScheduler" to enqueue a "SyncWorker" that runs when the network is available.
 
@@ -221,7 +221,7 @@ When an admin opens the Reports tab, "ReporteSincronizacionViewModel" calls "Clo
 
 This Kotlin path works offline: the session is saved locally first and the upload can happen days later, which is exactly what the metric measures. The report needs a connection because it is read from the backend.
 
-#### BQ #4 pipeline — Samuel Charry
+#### **BQ #4 pipeline — Samuel Charry**
 
 When the teacher plans an activity, `ActivityCreator` records an `activity_selected` event. Its `source` is `library` or `custom`. `AnalyticsService` saves the event in Firestore with the teacher ID and also sends it to Firebase Analytics.
 
@@ -229,7 +229,13 @@ When the teacher plans an activity, `ActivityCreator` records an `activity_selec
 
 This Flutter path needs a connection to write and read Firestore events. It does not use a local outbox.
 
-#### BQ #14 pipeline — Juan Triviño
+#### **BQ #11 pipeline — Isabela Mantilla Mora**
+
+When a teacher selects an activity in the Activities view, the information is directly stored in the `events` collection in Firestore, through the `AnalyticsService` path. In this, we have both the data source and the data ingestion.
+
+Then we follow the data computation through the `GET /analytics/top-activities endpoint`, which reads the stored activity events and aggregates them because this step only runs for admin users, since it needs data from every teacher, not just one. Finally, `TopActivitiesView` visualizes the result as a ranked list.
+
+#### **BQ #14 pipeline — Juan Triviño**
 
 When a teacher creates a group in the Groups tab, `GruposViewModel.createGroupOnBackend()` calls `analyticsService.trackGroupingEvent()` with the subject, class size and chosen method. The service saves the event in a local in-memory list and sends a `POST /analytics/grouping-events` to the backend (fire-and-forget: if the request fails, the event stays in the local list).
 
@@ -242,17 +248,16 @@ The `GroupingMethodSelector` widget pre-selects the recommended method and shows
 This Flutter path keeps events in memory and in Firestore. It does not use a local database or background sync.
 
 
-
 [↑ Back to top](#table-of-contents)
 
 ---
 
-## 3. Architectural Design
+## **3. Architectural Design**
 
 The architecture of the system is described with several diagrams. Each diagram comes with the rationale of the decisions it shows and why they were made.
 
-### 3.1 Technology stack overview
-
+### **3.1 Technology Stack overview and General architecture Diagram**
+#### **Technology Stack Overview**
 | Layer | Kotlin client | Flutter client |
 | --- | --- | --- |
 | User interface | Jetpack Compose screens | Flutter widgets |
@@ -261,6 +266,10 @@ The architecture of the system is described with several diagrams. Each diagram 
 | Background sync | WorkManager | Not implemented in Flutter yet |
 
 Both clients share the same backend on Google Cloud (Firebase project `enad-movil`, region `us-central1`): Firebase Authentication (email and password), Cloud Firestore, and Cloud Functions (2nd generation, Node.js 22 with Express) exposing the REST endpoints used by the apps.
+
+#### **Overall Architecture Diagram**
+
+Better visualization: [Overal Diagram]()
 
 ### 3.2 Architecture
 
