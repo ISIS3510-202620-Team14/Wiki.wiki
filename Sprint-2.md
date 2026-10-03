@@ -1058,7 +1058,7 @@ Each domain is an independent Express app in its own folder (`estudiantes/`, `gr
 
 ---
 
-## 4. Functionalities and Features
+## 4. List of Functionalities and Features
 
 ### Features and associated functionalities
 
