@@ -250,7 +250,7 @@ Both clients share the same backend on Google Cloud (Firebase project `enad-movi
 
 #### Architecture Diagram (deployment view)
 
-<img width="900" height="428" alt="ENAd-Movil-diagrams-VF-Deployment" src="https://github.com/user-attachments/assets/613d95a2-66e7-4f5d-95ee-48a400c4f9c5" />
+<img width="7120" height="13312" alt="image" src="https://github.com/user-attachments/assets/b5083abe-35e8-43f1-ae6f-2418b6a8f1bd" />
 
 Better visualization: [Deployment Diagram](https://drive.google.com/file/d/1j3whZOFTTdK0uTT1EK25mGPJInE6W2S8/view?usp=sharing)
 
