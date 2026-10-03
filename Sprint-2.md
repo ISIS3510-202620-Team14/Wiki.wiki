@@ -153,6 +153,7 @@ The pipeline follows the offline-first design of the app: data is written on the
 ### Analytics Pipeline Diagram
 
 ![Analytics Pipeline Diagram](#todoimagen.png)
+<img width="900" y height="579" alt="analytics_pipeline_v4" src="https://github.com/user-attachments/assets/c1609e99-742b-43a1-bb7b-239a9ea358ce" />
 
 Better visualization: [Analytics Pipeline Diagram]()
 
