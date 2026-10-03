@@ -641,11 +641,11 @@ AppDatabase ..> MIGRACION_2_3 : addMigrations()
 
 | Name | Kind | Where it appears | Responsible |
 | --- | --- | --- | --- |
-| Authenticate and authorize actors | Security tactic | Each request carries the Firebase ID token; `autenticar` middleware verifies it and checks the role before touching Firestore | Flutter team and backend team |
-| Middleware / Chain of Responsibility | Design pattern | Each Express module chains `autenticar` → route handlers → `manejarErrores`; the analytics module (`analitica/index.js`) follows the same pattern | Juan Triviño (analytics module), Santiago Quiroz (auth middleware) |
-| Module Pattern | Design pattern | Each domain is an independent Express app exported from its own folder and registered as a separate Cloud Function in `functions/index.js` | Juan Triviño (analytics module), all backend contributors |
+| Authenticate and authorize actors | Security tactic | Each request carries the Firebase ID token; `autenticar` middleware verifies it and checks the role before touching Firestore | Juan Triviño |
+| Middleware / Chain of Responsibility | Design pattern | Each Express module chains `autenticar` → route handlers → `manejarErrores`; the analytics module (`analitica/index.js`) follows the same pattern | Juan Triviño |
+| Module Pattern | Design pattern | Each domain is an independent Express app exported from its own folder and registered as a separate Cloud Function in `functions/index.js` | Juan Triviño |
 
-##### Authenticate and authorize actors (security)
+##### Authenticate and authorize actors — Juan Triviño
 
 Each request carries the Firebase ID token. The Cloud Function checks the token and then the role before touching Firestore. It protects student data and applies to both clients because they use the same endpoints.
 
@@ -675,13 +675,13 @@ RequireAdmin --> Handler : admin role (admin endpoints)
 Handler --> Firestore
 ```
 
-##### Middleware / Chain of Responsibility — Juan Triviño, Santiago Quiroz
+##### Middleware / Chain of Responsibility — Juan Triviño
 
 Each Express module chains three stages: `autenticar` verifies the token and enriches `req.usuario`, the route handler validates the payload and executes the business logic, and `manejarErrores` catches any `ErrorApi` or unexpected error and returns a consistent JSON response. The analytics module (`analitica/index.js`) follows the same chain as the other modules.
 
 <img width="900" alt="Middleware Chain of Responsibility diagram" src="https://github.com/user-attachments/assets/b8fb7e34-19f6-4786-96cd-63fd9064391a" />
 
-##### Module Pattern — Juan Triviño, all backend contributors
+##### Module Pattern — Juan Triviño
 
 Each domain is an independent Express app in its own folder (`estudiantes/`, `grupos/`, `profesores/`, `analitica/`, etc.). Each one exports an `app` that is registered as a separate Cloud Function in `functions/index.js` with its own memory, timeout and instance limits. Adding a new domain means creating a new folder and one line in `index.js`, without touching existing modules.
 
