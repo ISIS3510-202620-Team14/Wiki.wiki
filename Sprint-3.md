@@ -1,6 +1,5 @@
 # Sprint 3
 
-> Esqueleto basado en la wiki de ejemplo. Los textos entre `[ ]` son espacios para que el equipo los redacte.
 
 ## Table of Contents
 1. [List of Implemented Features](#1-list-of-implemented-features)
