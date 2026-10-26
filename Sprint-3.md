@@ -1,12 +1,4 @@
-# Sprint 3
-
-> **Nota para el equipo (borrar antes de entregar).** Este borrador sigue el índice del ejemplo 2 (secciones 1 a 9 con la numeración de la rúbrica) y las tablas por plataforma del ejemplo 1 (a. Features, b. BQs por integrante, c. EC, d. Local storage, e. Multi-threading, f. Caching). Une lo que ya estaba en la wiki de Sprint 2.
->
-> Estados: **Implemented** = ya está en `main`. **Partial** = existe, pero en una rama sin mergear o solo en una plataforma. **Pending** = falta hacerlo.
->
-> El curso no permite contenido generado por IA en la entrega final. Úsenlo como guía y redacten el texto final con sus palabras.
-
-## Sprint 3 Wiki – Index
+## Wiki – Index
 
 1. [List of Implemented Features (IF)](#1-list-of-implemented-features-if)
 2. [Business Questions (BQ)](#2-business-questions-bq)
