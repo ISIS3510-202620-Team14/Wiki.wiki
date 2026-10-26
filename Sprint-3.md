@@ -298,26 +298,27 @@ Each functionality of each app has its own eventual connectivity strategy. ENAd 
  
 ---
  
+
 ## 4. Local Storage
  
 ### 4.1 Kotlin subgroup
  
-| Mechanism | Package / API | What is stored | Where and why | Responsible | Status |
-|---|---|---|---|---|---|
-| Room `AppDatabase` v6 (relational) | `androidx.room` | Students, attendance with sync status, grouping sessions, app opens, campuses, group schedules, presence at a campus, day context, hours reports, grouping events | The records the teacher creates offline need queries by week, status and school, and migrations between versions. | Santiago Quiroz, Sebastian Rodriguez | Implemented |
-| Room `EnadDatabase` v2 (relational) | `androidx.room` | Groups, children and the group and child relation (remote id, sync status, soft delete) | Groups are created offline and synced later. | Sebastian Rodriguez | Implemented |
-| SharedPreferences (key-value) | `enad_asistencia_base`, `enad_asistencia_avisos`, `enad_asistencia_reemplazadas` | Base value and connectivity of each pending mark, the conflict notice and the last 50 replaced marks | Small values that only the attendance sync needs, read before and after each upload. | Santiago Quiroz | Implemented |
-| WorkManager input data | `androidx.work` | Classification session JSON | The session waits inside the job until there is network. | Mateo Cante | Implemented |
-| Firebase Auth session | Firebase SDK | Signed-in session | The app opens offline after the first login. | Santiago Quiroz | Implemented |
+| Mechanism | Package / API | What is stored | Where and why | Implemented by | Classes (where it is implemented) | Status |
+|---|---|---|---|---|---|---|
+| Room `AppDatabase` v6 (relational) | `androidx.room` | Students, attendance with sync status, grouping sessions, app opens, campuses, group schedules, presence at a campus, day context, hours reports, grouping events | The records the teacher creates offline need queries by week, status and school, and migrations between versions. | Santiago Quiroz, Sebastian Rodriguez | `AppDatabase`, `AsistenciaDao`, `EstudianteDao`, `AperturaDao`, `ContextoDao`, `SesionAgrupacionDao`, `EventoAgrupacionDao` | Implemented |
+| Room `EnadDatabase` v2 (relational) | `androidx.room` | Groups, children and the group and child relation (remote id, sync status, soft delete) | Groups are created offline and synced later. | Sebastian Rodriguez | `EnadDatabase`, `GruposDao`, `GruposRepository` | Implemented |
+| SharedPreferences (key-value) | `enad_asistencia_base`, `enad_asistencia_avisos`, `enad_asistencia_reemplazadas` | Base value and connectivity of each pending mark, the conflict notice and the last 50 replaced marks | Small values that only the attendance sync needs, read before and after each upload. | Santiago Quiroz | `ControlSincronizacion` | Implemented |
+| WorkManager input data | `androidx.work` | Classification session JSON | The session waits inside the job until there is network. | Mateo Cante | `EnviarClasificacionWorker`, `ClasificacionRepository` | Implemented |
+| Firebase Auth session | Firebase SDK | Signed-in session | The app opens offline after the first login. | Santiago Quiroz | `AuthRepository`, `AuthFacade` | Implemented |
  
 ### 4.2 Flutter subgroup
  
-| Mechanism | Package | What is stored | Where and why | Responsible | Status |
-|---|---|---|---|---|---|
-| SharedPreferences (key-value) | `shared_preferences` | Attendance drafts per user (`enad_attendance_v1_<uid>`) with base values and failures, the conflict notice, and hours reports (`enad_hours_v1_<uid>`) | Attendance and hours are taken in the classroom, often without connection, and must survive closing the app. | Samuel Charry | Implemented |
-| Firebase Auth session | `firebase_auth` | Signed-in session | The app opens offline after the first login. | Samuel Charry | Implemented |
-| SQLite (drift) | `drift`, `drift_flutter` | `records`, `operations` (outbox with state, attempts and next attempt), `metadata`, `leases` | Every write is queued locally and every screen can read the downloaded data offline. | Samuel Charry | Partial (branch not merged) |
-| Pending | | | | Isabela Mantilla and Juan Triviño | Pending |
+| Mechanism | Package | What is stored | Where and why | Implemented by | Classes (where it is implemented) | Status |
+|---|---|---|---|---|---|---|
+| SharedPreferences (key-value) | `shared_preferences` | Attendance drafts per user (`enad_attendance_v1_<uid>`) with base values and failures, the conflict notice, and hours reports (`enad_hours_v1_<uid>`) | Attendance and hours are taken in the classroom, often without connection, and must survive closing the app. | Samuel Charry | `AttendanceDraftStore`, `HoursStore` | Implemented |
+| Firebase Auth session | `firebase_auth` | Signed-in session | The app opens offline after the first login. | Samuel Charry | `AuthApi` | Implemented |
+| SQLite (drift) | `drift`, `drift_flutter` | `records`, `operations` (outbox with state, attempts and next attempt), `metadata`, `leases` | Every write is queued locally and every screen can read the downloaded data offline. | Samuel Charry | `OfflineDatabase`, `OfflineRuntime` | Partial (branch not merged) |
+| Pending |  |  |  | Isabela Mantilla and Juan Triviño | Pending | Pending |
  
 ---
  
@@ -327,9 +328,21 @@ Each functionality of each app has its own eventual connectivity strategy. ENAd 
  
 #### Strategy: multi-page roster scanning on a dedicated thread pool
  
-**Responsible:** Santiago Quiroz. **Status:** Implemented (branch `feature/escaner-multihilo`).
+**Implemented by:** Santiago Quiroz. **Status:** Implemented (branch `feature/escaner-multihilo`).
  
-**Where.** Roster scanner (SF #3), used from Attendance and from "Gestionar estudiantes". Code: `HilosOcr`, `TextRecognizerDataSource`, `ScanViewModel`, `EscanerListaSheet` and `FusionFilas`.
+**Where.** Roster scanner (SF #3), used from Attendance and from "Gestionar estudiantes".
+ 
+**Classes where it is implemented.**
+ 
+| Class | File | Role in the strategy |
+|---|---|---|
+| `HilosOcr` (new) | `data/ocr/HilosOcr.kt` | Fixed pool of named threads (`enad-ocr-1`, `enad-ocr-2`) turned into a coroutine dispatcher. Closes the pool with `close()`. |
+| `TextRecognizerDataSource` | `data/ocr/TextRecognizerDataSource.kt` | Opens the photo on `Dispatchers.IO`, gives the pool to ML Kit with `setExecutor` and releases the model with `cerrar()`. |
+| `ScanViewModel` | `screens/teacher/scan/ScanViewModel.kt` | Producer and consumers. It has the `Channel` of photos, one reader per pool thread, the jump to the pool with `withContext`, the page order, the failure isolation, the cancellation in `limpiar()` and `onCleared()`, and the Logcat line per page. |
+| `ScanUiState`, `PaginaEscaneada`, `EstadoPagina` | `screens/teacher/scan/ScanUiState.kt` | State of each page: in queue, reading, done or failed. |
+| `FusionFilas` (new) | `domain/parser/FusionFilas.kt` | Merges the rows of a new page with the ones already read, without repeating students. |
+| `EscanerListaSheet` | `screens/teacher/scan/EscanerListaSheet.kt` | Keeps the camera button available and shows one line per page. |
+| `FusionFilasTest` (new) | `app/src/test/.../domain/parser/FusionFilasTest.kt` | Unit tests of the merge between pages. |
  
 **Problem.** Rosters in rural schools usually take more than one page. Before this change the scanner read one photo at a time, and the camera button stayed blocked until the page was done. Reading a photo is heavy work: the photo is decoded from disk at full resolution, ML Kit runs text recognition over it, and the parser groups the text into rows. Part of that work also ran on the main thread, which made the screen stutter while it waited.
  
@@ -382,17 +395,17 @@ sequenceDiagram
  
 #### Other multi-threading in the Kotlin app
  
-| Strategy | Where | Why | Responsible | Status |
+| Strategy | Classes (where it is implemented) | Why | Implemented by | Status |
 |---|---|---|---|---|
 | `async` and `awaitAll` | `MisDatosViewModel`, progress per student | Student progress is loaded in parallel batches instead of one by one. | Santiago Quiroz | Implemented |
 | WorkManager `CoroutineWorker` | `SyncWorker`, `EnviarClasificacionWorker` | Uploads run in a background thread, survive the app being closed and wait for network. | Sebastian Rodriguez, Mateo Cante | Implemented |
 | `withContext(Dispatchers.IO)` | `CloudFunctionsApi`, all HTTP calls | HTTP requests run on the IO thread pool, never on the main thread. | Santiago Quiroz | Implemented |
-| Coroutines in `viewModelScope` and Room `Flow` | ViewModels and DAOs | Database and network work runs off the main thread, and the UI updates by itself when Room changes. | Kotlin subgroup | Implemented |
+| Coroutines in `viewModelScope` and Room `Flow` | All ViewModels and Room DAOs (for example `AsistenciaViewModel` and `AsistenciaDao`) | Database and network work runs off the main thread, and the UI updates by itself when Room changes. | Kotlin subgroup | Implemented |
 | `launch(Dispatchers.IO)` | `RegistrarAperturaEffect` | Saving an app open does not delay the first frame. | Santiago Quiroz | Implemented |
  
 ### 5.2 Flutter subgroup
  
-| Strategy | Where | Why | Responsible | Status |
+| Strategy | Classes (where it is implemented) | Why | Implemented by | Status |
 |---|---|---|---|---|
 | Worker pool of 4 with `Future.wait` | `AttendanceSyncControl.send` | Up to 4 attendance marks are sent at the same time. | Samuel Charry | Implemented |
 | Single-flight flag | `AttendanceSyncControl.tryAcquire` and `release` | Only one attendance sync runs at a time. | Samuel Charry | Implemented |
@@ -400,7 +413,7 @@ sequenceDiagram
 | `Future.wait` | `TeacherMetricsViewModel`, `AnalyticsService` | Independent requests are launched in parallel and awaited together. | Samuel Charry | Implemented |
 | `Timer.periodic` | `HorasViewModel` | Pending hours are retried every 30 s without blocking the UI. | Samuel Charry | Implemented |
 | Background isolate (drift), lease and up to 4 parallel sends | `OfflineRuntime` | SQLite runs off the UI isolate, and a lease in the database makes sure only one sync owns the queue. | Samuel Charry | Partial (branch not merged) |
-| Pending | | | Isabela Mantilla and Juan Triviño | Pending |
+| Pending |  |  | Isabela Mantilla and Juan Triviño | Pending |
  
 **Diagram:** Pending.
  
@@ -410,17 +423,17 @@ sequenceDiagram
  
 ### 6.1 Kotlin subgroup
  
-| Strategy | Where | Structure / Parameters | Why | Responsible | Status |
+| Strategy | Classes (where it is implemented) | Structure / Parameters | Why | Implemented by | Status |
 |---|---|---|---|---|---|
 | In-memory LRU cache with expiration | `CacheMemoria`, used by `ReportesRepository` | `android.util.LruCache` with 32 entries and a 5-minute TTL. One key per report and filter (for example `conflictos:<week>`). The refresh button passes `forzar = true` and skips the cache. Reports of the current week can expire earlier. The cache is cleared on login and logout. | Admin reports are heavy queries over every device's data, and the admin moves between tabs often. The cache avoids repeating the same request and lets a report open offline for 5 minutes. | Sebastian Rodriguez | Implemented |
-| Local-first reads | Room (attendance, hours, groups, opens, context) | Screens read Room and downloads update it. | Room works as the cache of the backend data, so screens open at once and offline. | Kotlin subgroup | Implemented |
+| Local-first reads | `AsistenciaRepository`, `HorasRepository`, `GruposRepository`, `AperturasRepository`, `ContextoRepository` | Screens read Room and downloads update it. | Room works as the cache of the backend data, so screens open at once and offline. | Kotlin subgroup | Implemented |
  
 ### 6.2 Flutter subgroup
  
-| Strategy | Where | Structure / Parameters | Why | Responsible | Status |
+| Strategy | Classes (where it is implemented) | Structure / Parameters | Why | Implemented by | Status |
 |---|---|---|---|---|---|
-| Stored reports as fallback | `HoursRepository` | If the request fails, the week is read from `HoursStore` and a "Sin conexión" message is shown. | The teacher can check their hours offline. | Samuel Charry | Implemented |
-| Local records | `OfflineRuntime.download` | The teacher's data is downloaded at most every 5 minutes into the `records` table. | Screens read the local copy and only refresh it when it is old. | Samuel Charry | Partial (branch not merged) |
+| Stored reports as fallback | `HoursRepository`, `HoursStore` | If the request fails, the week is read from `HoursStore` and a "Sin conexión" message is shown. | The teacher can check their hours offline. | Samuel Charry | Implemented |
+| Local records | `OfflineRuntime.download`, `OfflineDatabase` | The teacher's data is downloaded at most every 5 minutes into the `records` table. | Screens read the local copy and only refresh it when it is old. | Samuel Charry | Partial (branch not merged) |
 | In-memory cache | Pending | Pending | Pending | Isabela Mantilla and Juan Triviño | Pending |
  
 ---
@@ -457,4 +470,3 @@ Pending: link to the video.
 | Samuel Charry | Pending | Login, attendance, conflicts, hours, activities, offline outbox (branch) | SharedPreferences, SQLite outbox (branch) | Worker pool of 4, write queues, isolate (branch) | Hours fallback, local records (branch) |
 | Isabela Mantilla | Pending | Subject screens (pending) | Pending | Pending | Pending |
 | Juan Triviño | Pending | Groups (pending) | Pending | Pending | Pending |
- 
