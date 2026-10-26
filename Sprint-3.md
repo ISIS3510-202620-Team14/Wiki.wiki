@@ -325,25 +325,76 @@ Each functionality of each app has its own eventual connectivity strategy. ENAd 
  
 ### 5.1 Kotlin subgroup
  
+#### Strategy: multi-page roster scanning on a dedicated thread pool
+ 
+**Responsible:** Santiago Quiroz. **Status:** Implemented (branch `feature/escaner-multihilo`).
+ 
+**Where.** Roster scanner (SF #3), used from Attendance and from "Gestionar estudiantes". Code: `HilosOcr`, `TextRecognizerDataSource`, `ScanViewModel`, `EscanerListaSheet` and `FusionFilas`.
+ 
+**Problem.** Rosters in rural schools usually take more than one page. Before this change the scanner read one photo at a time, and the camera button stayed blocked until the page was done. Reading a photo is heavy work: the photo is decoded from disk at full resolution, ML Kit runs text recognition over it, and the parser groups the text into rows. Part of that work also ran on the main thread, which made the screen stutter while it waited.
+ 
+**Solution.** The scanner works as a producer and consumers over a fixed pool of worker threads.
+ 
+1. **Dedicated thread pool (`HilosOcr`).** It is a `Executors.newFixedThreadPool` turned into a coroutine dispatcher with `asCoroutineDispatcher()`. The pool has one thread less than the phone's cores, between 1 and 2. Its threads are called `enad-ocr-1` and `enad-ocr-2`, and they have a lower priority than the UI.
+2. **Producer.** Every time the teacher takes a photo, the camera puts it in a `Channel` and returns at once. The camera button is never blocked, so the teacher can keep taking photos.
+3. **Consumers.** There is one reader per thread in the pool. Each reader takes the next photo from the channel and jumps to the pool with `withContext(hilos.dispatcher)` to read it. With three photos, two are read at the same time and the third waits in the queue ("en cola").
+4. **Each kind of work goes to its own thread.**
+   * Opening and decoding the photo goes to `Dispatchers.IO`.
+   * ML Kit recognition runs on the pool's threads, because the recognizer is built with `TextRecognizerOptions.Builder().setExecutor(...)`.
+   * The parser also runs on the pool.
+   * Only the result comes back to the main thread.
+5. **Thread confinement for the state.** The readers live on the main thread and only jump to the pool for the heavy work. So the screen state is always changed from the same thread, and two pages never overwrite each other. No locks are needed.
+6. **Order and duplicates.** Page 2 can finish before page 1 because they are read in parallel. Its rows wait until every earlier page is done, so the list always follows the order of the photos. `FusionFilas` drops a student who was already read from another page (same code, or same name without accents and capitals).
+7. **Failure isolation and cancellation.** A photo that fails only marks its own page as "no se pudo leer", and the other pages keep going. When the scanner closes, the readers and the queue are cancelled. When the screen is destroyed, the pool and the ML Kit model are released, so no threads stay alive.
+**What the teacher sees.** The camera button stays available, with a small spinner while pages are being read. Under it there is one line per photo: "Página 1 · 12 estudiantes", "Página 2 · leyendo…", "Página 3 · en cola".
+ 
+**Why this strategy.**
+* The work is CPU-bound, so it belongs on a bounded pool of worker threads, not on the main thread.
+* `Dispatchers.IO` is meant for waiting on disk and network, which is why it only opens the file.
+* A fixed pool keeps the number of parallel readings under control. Two full-resolution photos at the same time is the limit before memory and CPU start to compete with the camera.
+* The channel decouples the speed of the teacher taking photos from the speed of reading them.
+**Evidence.** Each page writes a line in Logcat (tag `ScanViewModel`) with the page number, the number of rows, the time it took and the thread that read it, for example `Página 2: 14 filas en 1830 ms (enad-ocr-2)`.
+ 
+**Diagram.**
+ 
+```mermaid
+sequenceDiagram
+    participant UI as Main thread (UI)
+    participant Q as Channel (queue of photos)
+    participant R1 as Reader 1 (enad-ocr-1)
+    participant R2 as Reader 2 (enad-ocr-2)
+    participant IO as Dispatchers.IO
+    UI->>Q: photo 1
+    UI->>Q: photo 2
+    UI->>Q: photo 3 (waits)
+    Q->>R1: photo 1
+    Q->>R2: photo 2
+    R1->>IO: decode photo 1
+    R2->>IO: decode photo 2
+    R1->>R1: ML Kit + parser
+    R2->>R2: ML Kit + parser
+    R2-->>UI: rows of page 2 (held until page 1 is done)
+    R1-->>UI: rows of page 1, then page 2
+    Q->>R1: photo 3
+```
+ 
+**Tests.** `FusionFilasTest` covers the merge between pages: same code, same name without accents, duplicates inside the same page, and order.
+ 
+#### Other multi-threading in the Kotlin app
+ 
 | Strategy | Where | Why | Responsible | Status |
 |---|---|---|---|---|
-| `Semaphore(1)`, one sync per device | `ControlSincronizacion.turno`, used by `AsistenciaRepository` | If the worker and the Save button try to sync at the same time, only one runs and the other tells the teacher a sync is already running. | Santiago Quiroz | Implemented |
-| `Semaphore(4)` with `async` and `awaitAll` | `ControlSincronizacion.envios`, attendance upload | Up to 4 marks are uploaded in parallel, so a full class syncs faster without flooding the backend. | Santiago Quiroz | Implemented |
 | `async` and `awaitAll` | `MisDatosViewModel`, progress per student | Student progress is loaded in parallel batches instead of one by one. | Santiago Quiroz | Implemented |
-| WorkManager `CoroutineWorker` | `SyncWorker`, `EnviarClasificacionWorker` | Uploads run in the background, survive the app being closed and wait for network. | Sebastian Rodriguez, Mateo Cante | Implemented |
+| WorkManager `CoroutineWorker` | `SyncWorker`, `EnviarClasificacionWorker` | Uploads run in a background thread, survive the app being closed and wait for network. | Sebastian Rodriguez, Mateo Cante | Implemented |
 | `withContext(Dispatchers.IO)` | `CloudFunctionsApi`, all HTTP calls | HTTP requests run on the IO thread pool, never on the main thread. | Santiago Quiroz | Implemented |
 | Coroutines in `viewModelScope` and Room `Flow` | ViewModels and DAOs | Database and network work runs off the main thread, and the UI updates by itself when Room changes. | Kotlin subgroup | Implemented |
 | `launch(Dispatchers.IO)` | `RegistrarAperturaEffect` | Saving an app open does not delay the first frame. | Santiago Quiroz | Implemented |
- 
-On the backend, `PUT /students/:id/attendance` receives `expectedStatus` and writes inside a Firestore transaction. It only writes when the stored value is still the one the device saw, and if not it answers `409 attendance-conflict`. This keeps "first writer wins" safe when two requests arrive at the same time.
- 
-**Diagram:** Pending.
  
 ### 5.2 Flutter subgroup
  
 | Strategy | Where | Why | Responsible | Status |
 |---|---|---|---|---|
-| Worker pool of 4 with `Future.wait` | `AttendanceSyncControl.send` | Up to 4 attendance marks are sent at the same time, like the Kotlin `Semaphore(4)`. | Samuel Charry | Implemented |
+| Worker pool of 4 with `Future.wait` | `AttendanceSyncControl.send` | Up to 4 attendance marks are sent at the same time. | Samuel Charry | Implemented |
 | Single-flight flag | `AttendanceSyncControl.tryAcquire` and `release` | Only one attendance sync runs at a time. | Samuel Charry | Implemented |
 | Chained futures (write queue) | `AttendanceDraftStore._writes`, `HoursStore._operations` | Writes to SharedPreferences happen in order, so a late write never overwrites a newer one. | Samuel Charry | Implemented |
 | `Future.wait` | `TeacherMetricsViewModel`, `AnalyticsService` | Independent requests are launched in parallel and awaited together. | Samuel Charry | Implemented |
@@ -395,7 +446,7 @@ Pending: link to the video.
  
 | Member | BQ Sprint 3 | Eventual connectivity | Local storage | Multi-threading | Caching |
 |---|---|---|---|---|---|
-| Santiago Quiroz | BQ 7 (Type 1), BQ 8 (Type 2) | Attendance offline, conflicts between devices, app opens, activities, roster scan | SharedPreferences for the attendance sync | `Semaphore(1)`, `Semaphore(4)`, `async` in Mis datos | |
+| Santiago Quiroz | BQ 7 (Type 1), BQ 8 (Type 2) | Attendance offline, conflicts between devices, app opens, activities, roster scan | SharedPreferences for the attendance sync | Multi-page scanner on a dedicated thread pool, `async` in Mis datos | |
 | Sebastian Rodriguez | Pending | Groups offline, context catalog, hours | Room `EnadDatabase` | WorkManager sync | LRU cache for admin reports |
 | Mateo Cante | Pending | Classification offline | WorkManager input data | Classification worker | |
  
