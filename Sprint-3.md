@@ -1,7 +1,3 @@
-# Sprint 3
- 
-> **Nota para el equipo (borrar antes de entregar).** El orden sigue el punto 3 del documento del Sprint 3 (a. features, b. BQs, c. conectividad eventual, d. almacenamiento local, e. multithreading, f. caché). Las tácticas están divididas por subgrupo, primero Kotlin y luego Flutter, porque cada app debe tener las suyas. Estados: **Implemented** está en `main`, **Partial** está en una rama sin mergear o le falta una parte, **Pending** falta. El curso no permite contenido generado por IA en la entrega final, así que redacten el texto final con sus palabras.
- 
 ## Table of Contents
  
 1. [Features](#1-features)
