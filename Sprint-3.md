@@ -639,4 +639,3 @@ Manual export to private Google Sheets/Looker is additional analysis, not a repl
 
 **Samuel issue tracking:** [BQ04 #57](https://github.com/ISIS3510-202620-Team14/Wiki/issues/57), [F10 #67](https://github.com/ISIS3510-202620-Team14/Wiki/issues/67), [NF1 #69](https://github.com/ISIS3510-202620-Team14/Wiki/issues/69), [NF3 #71](https://github.com/ISIS3510-202620-Team14/Wiki/issues/71). Closing an implementation issue does not mean pending physical tests passed.
 
-**Before final submission:** review/merge the backend through the team, verify deployed contracts including the conflict report, attach a distributable Flutter APK, finish the ethics video, verify board visibility and complete physical testing. Shared placeholders for other members remain theirs to complete. This page does not claim that the whole team delivery is finished.
