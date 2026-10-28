@@ -9,7 +9,6 @@
 7. [Ethics Video](#7-ethics-video)
 8. [Repositories and App Distribution](#8-repositories-and-app-distribution)
 9. [Work Distribution](#9-work-distribution)
-10. [Samuel: changes, architecture and evidence](#10-samuel-changes-architecture-and-evidence)
 ### Subgroups
  
 | Subgroup | Members |
@@ -37,9 +36,20 @@
 | SF #8 | Guided teacher tasks (Flutter, BQ04) | SF8.1 | Open Help and follow a real hours, attendance, evaluation or activity task. A soft blur and cream overlay highlight the next control. Optional scanning and adding students can be skipped. | Today: Help, then the selected task | Type 2 BQ, local usage counts, offline support after initial download | Teachers can complete daily work without learning the whole app first. Saving locally is shown separately from server confirmation. | Samuel Charry |
 
 "View" is the screen where the feature can be found. "Requirement(s) met" lists what the functionality satisfies (uses a sensor, uses an external service, answers a Type 2 question, is context-aware, is a smart feature, or handles authentication).
- 
+
+### Flutter subgroup — core functionalities
+
+| ID | Functionality | View | Implementation | Contributor | Status |
+|---|---|---|---|---|---|
+| F01 | Registration and access | Login and Register | Firebase session, role handling and account-isolated local data; first login requires internet | Samuel Charry | Implemented |
+| F04 | Multi-page roster scan | Attendance and Manage students | Two readers, capture order, duplicate removal and teacher review before import | Samuel Charry | Implemented |
+| F05 | Attendance | Attendance | Local drafts, explicit save, queued uploads and conflict review | Samuel Charry | Implemented |
+| F10 | Teaching-hours reports | Hours | Input and reason validation, durable local save, version checks and distinct server confirmation | Samuel Charry | Implemented |
+
+**Code:** [Login ViewModel](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/auth/login_viewmodel.dart) and [session handling](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/auth/session_viewmodel.dart). [Hours repository](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/repository/hours_repository.dart).
+
 ---
- 
+
 ## 2. Business Questions
  
 The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7–14 describe Sprint 3 or pending team work. The implementation matrix uses different IDs: **BQ04 = tutorials (row 9), BQ15 = conflict metrics (row 7), BQ16 = replaced marks (row 8)**. The old activity-library question is kept in row 2 as Sprint 2 history. This mapping avoids changing another member's BQ number.
@@ -54,9 +64,9 @@ The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7
 | 4 | How long does it take to classify 25 students? | Type 3 | Shows the time each teacher spends on average classifying students within an institution, so we can see if the classification helps the process or slows it down. | Teacher: classification screen. Admin: Reportes, "Clasificación". | Mateo Cante | Sprint 2 | Implemented |
 | 5 | What is the most-used activity for kids? | Type 4 | Analyzes which activities children favor the most, so non-profits and institutions can focus their resources on the activities that work. | Admin report (TopActivitiesView in Flutter, Reportes "Actividades" in Kotlin) | Isabela Mantilla | Sprint 2 | Implemented |
 | 6 | Based on a teacher's subject and class size, which grouping method (automatic or manual) is most likely to be adopted, so the app can pre-select the recommended option and increase feature adoption? | Type 5 | Tracks which grouping method teachers actually choose given their subject and class size, so the app can pre-select the most likely option and reduce friction in the group creation flow. | Group creation dialog in the Groups tab: "Recomendado" badge with a confidence percentage. | Juan Triviño | Sprint 2 | Implemented |
-| 7 | Each week, what percentage of attendance outcomes are conflicts because another device saved a different value first, by institution, connectivity and platform? | Type 1 | Helps the team find sync problems. | Admin: Conflicts report | Santiago Quiroz (Kotlin); Samuel Charry (Flutter parity) | Sprint 3 | Flutter code merged; live report endpoint must be verified |
-| 8 | Which attendance marks did this teacher send this week that were not applied, and what value was kept for each student? | Type 2 | Gives the teacher a clear list to review. | Attendance: Marcas reemplazadas | Santiago Quiroz (Kotlin); Samuel Charry (Flutter parity) | Sprint 3 | Flutter code merged; physical two-phone check pending |
-| 9 | Which tutorial have I used most on this device, and how many tutorial runs have I started and completed? | Type 2 | Shows the signed-in teacher their own use of guided tasks. | Today: Help, usage summary | Samuel Charry | Sprint 3 | Implemented and tested; Flutter PR #19 merged |
+| 7 | Each week, what percentage of attendance outcomes are conflicts because another device saved a different value first, by institution, connectivity and platform? | Type 1 | Helps the team find sync problems. | Admin: Conflicts report | Santiago Quiroz (Kotlin); Samuel Charry (Flutter parity) | Sprint 3 | Implemented in Flutter; backend integration noted below |
+| 8 | Which attendance marks did this teacher send this week that were not applied, and what value was kept for each student? | Type 2 | Gives the teacher a clear list to review. | Attendance: Marcas reemplazadas | Santiago Quiroz (Kotlin); Samuel Charry (Flutter parity) | Sprint 3 | Implemented in Flutter |
+| 9 | Which tutorial have I used most on this device, and how many tutorial runs have I started and completed? | Type 2 | Shows the signed-in teacher their own use of guided tasks. | Today: Help, usage summary | Samuel Charry | Sprint 3 | Implemented |
 | 10 | | | | | | Sprint 3 | Pending |
 | 11 | | | | | | Sprint 3 | Pending |
 | 12 | | | | | | Sprint 3 | Pending |
@@ -82,13 +92,13 @@ The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7
  
 **Implementation:** The report is available only to admins and starts from the first week with data. The current week is marked as provisional because its sessions still have time to sync. A session counts as late when the time between its creation on the device and its arrival at the backend is more than 24 hours, and a session the backend rejected counts as an error. Code: GruposViewModel, SesionAgrupacionRepository, SyncWorker, the admin report and the backend function agrupaciones.
  
-#### BQ 2 (Type 2) — Samuel Charry — Sprint 2 correction
+#### BQ 2 (Type 2) — Samuel Charry
 
 **Question:** For this teacher, what share of planned activities came from the library and what share were created by the teacher?
 
 **Why Type 2:** The answer belongs to one teacher and was shown in their Activities view.
 
-**Feedback correction:** The old question said “percentage of teachers”, but the code counted one teacher’s activities. The wording now uses the correct unit. For each source, the share is `activities from that source / this teacher's recorded activities × 100`. With no activities, there is no percentage to interpret. This is not a survey of all teachers.
+**Sprint 2 feedback:** The old question said “percentage of teachers”, but the code counted one teacher’s activities. The wording now uses the correct unit. For each source, the share is `activities from that source / this teacher's recorded activities × 100`. With no activities, there is no percentage to interpret. This is not a survey of all teachers.
 
 **Sprint 3 change:** The agreed BQ04 scope is guided tutorials. Row 9 documents the new question, events and view. The old activity-library metric is not presented as the new tutorial feature.
 
@@ -176,7 +186,7 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
 
 **Status:** Flutter code merged in PR #19 and local tests pass. A real two-phone test is still pending.
  
-#### BQ 9 (Type 2) — Samuel Charry — matrix BQ04
+#### BQ 9 (Type 2) — Samuel Charry
 
 **Question:** Which tutorial have I used most on this device, and how many tutorial runs have I started and completed?
 
@@ -249,9 +259,22 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
 **Implementation:**
  
 **Status:** Pending
- 
+
+### 2.4 Flutter analytics pipeline
+
+| Question / metric | Capture | Storage and sync | Processing | View |
+|---|---|---|---|---|
+| BQ04 tutorials (row 9) | Start, step, skip, abandonment and completion with run ID | Local outbox and event upload | Unique starts and completions for this account on this device | Help usage summary |
+| BQ15 conflicts (row 7) | Confirmed or conflicting attendance outcome | Stable event ID and outcome receipt | Conflicts divided by confirmed plus conflicting outcomes | Admin conflict report |
+| BQ16 replaced marks (row 8) | Sent and server-kept values | Per-user review entries and operation history | Filter by week and institution | Teacher review panel |
+| NF3 scanner timing | OCR, parse and total milliseconds, row count and status | Queued telemetry without photos or OCR text | Counts and timing percentiles | Performance analysis |
+
+**Code:** [Tutorial flow and usage](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/feature/tutorials/task_tutorial_controller.dart). [Conflict metrics and review persistence](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/repository/attendance_conflicts.dart), [review panel](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/ui/components/attendance_conflicts_panel.dart), [admin report](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/admin/attendance_conflicts_report_state.dart).
+
+**Report integration:** The Flutter conflict report UI is implemented. Its `attendanceConflicts/report` endpoint must be verified in the shared deployed backend. Private Sheets/Looker export is separate aggregate analysis; it is not the in-app Type 2 answer. The Looker visualization has not been validated.
+
 ---
- 
+
 ## 3. Eventual Connectivity
  
 Each functionality of each app has its own eventual connectivity strategy. ENAd is used in rural schools with intermittent connectivity, so the daily work of the teacher is offline-first: it is written on the device first and synced when there is a connection.
@@ -284,7 +307,7 @@ Each functionality of each app has its own eventual connectivity strategy. ENAd 
  
 ### 3.2 Flutter subgroup
 
-**Implemented by Samuel.** Flutter PR #19 is merged. The earlier statement “SQLite only exists on an unmerged branch” is now out of date. The Flutter app uses a common Drift/SQLite outbox. Backend PR #16 is still open, so code delivery and production deployment are separate checks.
+**Design decisions.** The Flutter app uses a common Drift/SQLite outbox. Changes are saved locally and sent by a shared sync runtime. Flutter PR #19 is merged; the shared backend contract is in PR #16.
 
 | Scenario | Response | Data / strategy | Risk avoided |
 |---|---|---|---|
@@ -329,7 +352,7 @@ sequenceDiagram
     end
 ```
 
-**Other members:** This section describes the common infrastructure and Samuel’s flows. It does not certify all subject/group screens owned by other members.
+
 
 ---
 
@@ -347,15 +370,44 @@ sequenceDiagram
  
 ### 4.2 Flutter subgroup
 
-| Mechanism | Stored data | Why | Owner / code | Status |
-|---|---|---|---|---|
-| Drift / SQLite | `records`, `operations`, `metadata`, `leases`; keys include UID | Durable local work, ordered retries, account isolation and foreground/background coordination | Samuel: OfflineDatabase, OfflineRuntime | Merged in Flutter PR #19 |
-| SharedPreferences migration | Existing hours reports and attendance drafts | Preserve earlier work; do not turn a draft into a submitted task | Samuel: OfflineRuntime._migrate, AttendanceDraftStore, HoursStore | Migration tests pass |
-| Firebase Auth | Existing signed-in session | Open downloaded data without a new online login | Samuel: AuthApi, session screens | Implemented; first login still online |
-| SQLite conflict metadata | Last 50 review entries per user; reviewed flag | Explain a rejected mark and keep review state after reopen | Samuel: AttendanceConflicts | Local tests pass |
-| Temporary camera files | Photos while OCR runs | Read locally and release files/resources after processing or closing | Samuel: StudentListScanner | Cleanup code tested; physical camera pending |
+| Mechanism | Package | What is stored | Where and why | Implemented by | Classes (where it is implemented) | Status |
+|---|---|---|---|---|---|---|
+| SQLite | drift, drift_flutter | Records, operations, metadata and leases, scoped by UID | Durable work, ordered retries and account isolation | Samuel Charry | OfflineDatabase, OfflineRuntime | Implemented |
+| SharedPreferences migration | shared_preferences | Previous hours reports and attendance drafts | Preserve work during upgrades without submitting drafts | Samuel Charry | OfflineRuntime, AttendanceDraftStore, HoursStore | Implemented |
+| Firebase Auth session | firebase_auth | Existing signed-in session | Open downloaded data after first online login | Samuel Charry | AuthApi, session screens | Implemented |
+| SQLite conflict metadata | drift | Last 50 review entries per account and reviewed flag | Keep both values and review state after reopening | Samuel Charry | AttendanceConflicts | Implemented |
+| Temporary camera files | image_picker | Photos during OCR | Read locally and release files after processing or closing | Samuel Charry | StudentListScanner | Implemented |
 
-SQLite is now implemented, unlike the Sprint 2 deployment diagram criticized in feedback. The diagram below describes the current code, not a planned component. No claim is made that every screen can work before its first download.
+The database stores downloaded records and pending operations. First use requires a successful online download.
+
+**Architecture.**
+
+```mermaid
+flowchart TD
+    V[Views: auth, attendance, scan, hours, Help] --> M[ViewModels and tutorial controller]
+    M --> R[Repositories and API client]
+    M --> SC[Scanner service]
+    SC --> OCR[On-device ML Kit and native workers]
+    SC --> CP[Dart compute parser]
+    R --> G[Offline gateway and runtime]
+    G --> D[(Drift / SQLite: records, operations, metadata, leases)]
+    W[Android WorkManager] --> G
+    G --> API[Versioned Firebase sync API]
+    API --> TX[Firestore transaction: data and operation receipt]
+    A[Firebase Auth] --> R
+```
+
+| Folder | Responsibility |
+|---|---|
+| `screens` and `feature` | Screens and their feature logic |
+| `data` | Auth, remote API, local storage, repositories, OCR, sync and telemetry |
+| `domain` | Shared models and activity factory |
+| `ui` | Reusable components, state helpers and theme |
+| `app` | Application setup |
+
+The Flutter layout follows MVVM with repositories. Shared data work uses an outbox, worker queues and optimistic concurrency. Activity creation uses Factory Method. Platform folders keep the native setup required by Flutter.
+
+**Code:** [Local database](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/local/offline_database.dart), [sync coordinator](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/sync/offline_runtime.dart), [Android scheduler](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/sync/background_sync.dart).
 
 ---
 
@@ -442,7 +494,14 @@ sequenceDiagram
  
 ### 5.2 Flutter subgroup
 
-**NF3 / F04 — Samuel Charry.** The scanner uses two page jobs and a queue, with a maximum of 20 photos per review session. Android decodes images and prepares OCR results in a native two-thread executor. ML Kit reads text on the phone. Dart `compute` parses plain text geometry away from the UI isolate. UI state is updated on the main Dart isolate.
+| Strategy | Classes (where it is implemented) | Why | Implemented by | Status |
+|---|---|---|---|---|
+| Two page jobs and a bounded queue | ScannerViewModel, ScannerOcr | Keep the camera responsive and limit concurrent image work | Samuel Charry | Implemented |
+| Worker isolate with compute | StudentListScanner | Parse text geometry outside the UI isolate | Samuel Charry | Implemented |
+| Up to four independent uploads | OfflineRuntime | Send independent records concurrently and keep each record ordered | Samuel Charry | Implemented |
+| Database lease and Android worker | OfflineRuntime, BackgroundSync | Coordinate foreground and background access to the queue | Samuel Charry | Implemented |
+
+**Scanner flow (NF3 / F04).** The scanner uses two page jobs and a queue, with a maximum of 20 photos per review session. Android decodes images and prepares OCR results in a native two-thread executor. ML Kit reads text on the phone. Dart `compute` parses plain text geometry away from the UI isolate. UI state is updated on the main Dart isolate.
 
 A finished page waits for earlier pages before its rows are displayed. Duplicate codes, or normalized names when there is no code, are removed. A failed page does not discard successful pages. Closing the scanner rejects late results and releases native resources and temporary files.
 
@@ -480,6 +539,19 @@ sequenceDiagram
 
 **Tests:** Page order, bounded concurrency, duplicates, empty input, failure isolation, cancellation, provisional identifiers and parsing pass locally. Physical camera, memory, smoothness and background scheduling remain pending.
 
+**Code:** [Scanner queue](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/teacher/scan/scanner_viewmodel.dart), [parser and cleanup](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/ocr/student_list_scanner.dart), [native Android worker](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/android/app/src/main/kotlin/com/example/front_end_flutter/ScannerOcr.kt).
+
+**Local validation (2026-10-27, revision `9f600be`).**
+
+| Check | Result |
+|---|---|
+| Flutter automated tests | 47 passed; scanner, tutorials, hours, attendance, persistence, account isolation and queue leases |
+| Flutter static analysis | No issues found |
+| Backend contract tests | 2 passed; conflict/no-op rules and private aggregate export |
+| Android debug and web release builds | Passed during feature integration |
+
+Tests are local and are not versioned. Physical camera, airplane-mode/reopen, two-phone conflicts, memory and background scheduling have not been tested on a phone. iOS has not been built in this Windows environment.
+
 ---
 
 ## 6. Caching
@@ -493,12 +565,12 @@ sequenceDiagram
  
 ### 6.2 Flutter subgroup
 
-| Strategy | Code | Parameters and behavior | Why / status |
-|---|---|---|---|
-| Durable downloaded records | OfflineRuntime.download, OfflineDatabase | Paginated server data; refresh eligibility after 5 minutes; replace only after a complete download | Open downloaded data offline without hiding download errors; merged |
-| Pending-change projection | OfflineProjection, OfflineRuntime.data | Apply eligible local operations over the server snapshot without deleting the queue | Show saved local work while waiting for sync; merged |
-| Hours fallback and migration | HoursRepository, HoursStore | Account-scoped stored reports and legacy migration | Keep existing reports across upgrade or a failed request; tested |
-| Other members' memory caches | Owned by Isabela and Juan | Not verified in this update | Pending their evidence |
+| Strategy | Classes (where it is implemented) | Structure / Parameters | Why | Implemented by | Status |
+|---|---|---|---|---|---|
+| Durable downloaded records | OfflineRuntime, OfflineDatabase | Paginated data; refresh after 5 minutes; replace only after a complete download | Open downloaded data offline and retain it if refresh fails | Samuel Charry | Implemented |
+| Pending-change projection | OfflineProjection, OfflineRuntime | Apply local operations over the server snapshot while keeping the queue | Show saved local work before sync | Samuel Charry | Implemented |
+| Hours fallback and migration | HoursRepository, HoursStore | Account-scoped reports and legacy migration | Keep previous reports across upgrades and failed requests | Samuel Charry | Implemented |
+| In-memory cache | Pending | Pending | Pending | Isabela Mantilla and Juan Triviño | Pending |
 
 The SQLite snapshot is durable local storage used as a cache. It is not the same as Kotlin’s in-memory LRU, and it does not guarantee fresh server data while offline.
 
@@ -507,9 +579,15 @@ The SQLite snapshot is durable local storage used as a cache. It is not the same
 ## 7. Ethics Video
  
 Pending: link to the video.
- 
+
+### Flutter subgroup
+
+**Privacy and social impact.** OCR stays on the phone and teachers review the detected rows before import. Guided tasks support teachers with limited app experience. Local and server save states are distinct, so a teacher can see whether a report has been delivered. Analytics exports exclude student names, IDs, photos and OCR text.
+
+**Environmental impact.** Bounded photo size, two scanner readers, cached downloads and retry backoff limit unnecessary work. Battery and memory savings have not been measured on a physical phone.
+
 ---
- 
+
 ## 8. Repositories and App Distribution
  
 * [Kotlin client](https://github.com/ISIS3510-202620-Team14/front_end_kotlin)
@@ -517,8 +595,21 @@ Pending: link to the video.
 * [Backend (Firebase Cloud Functions)](https://github.com/ISIS3510-202620-Team14/firebase_backend)
 * Kotlin APK (Firebase App Distribution): Pending
 * Flutter APK (Firebase App Distribution): Pending
+
+### Flutter subgroup
+
+| Delivery | Evidence | Status |
+|---|---|---|
+| Flutter features and folder structure | [PR #19](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/19), revision `9f600be` | Merged into main |
+| Shared sync contract and aggregate export | [Backend PR #16](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/16), revision `41bf106` | Implemented; PR open for review |
+| Tutorial implementation | [Issue #57](https://github.com/ISIS3510-202620-Team14/Wiki/issues/57) | Closed |
+| Hours implementation | [Issue #67](https://github.com/ISIS3510-202620-Team14/Wiki/issues/67) | Closed |
+| Offline sync and scanner concurrency | [Issue #69](https://github.com/ISIS3510-202620-Team14/Wiki/issues/69), [Issue #71](https://github.com/ISIS3510-202620-Team14/Wiki/issues/71) | Closed |
+
+**Backend code:** [Backend operation receipts and downloads](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/41bf1065b9bc66586c08799d95d7b5347f44a02e/functions/sync/index.js), [conflict validation](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/41bf1065b9bc66586c08799d95d7b5347f44a02e/functions/sync/mutations.js), [aggregate export](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/41bf1065b9bc66586c08799d95d7b5347f44a02e/functions/analitica/export.js).
+
 ---
- 
+
 ## 9. Work Distribution
  
 ### Kotlin subgroup
@@ -536,106 +627,3 @@ Pending: link to the video.
 | Samuel Charry | Row 9 / BQ04 tutorials; Flutter parity for rows 7–8 / BQ15–BQ16 | F01 session, F04 scan, F05 attendance, F10 hours, NF1 shared queue and Android worker | Drift/SQLite, migration, conflict review | NF3: two scanner jobs, compute parser, four independent uploads and queue lease | Durable downloaded records and hours fallback |
 | Isabela Mantilla | Pending | Subject screens (pending) | Pending | Pending | Pending |
 | Juan Triviño | Pending | Groups (pending) | Pending | Pending | Pending |
-
-## 10. Samuel: changes, architecture and evidence
-
-### 10.1 Delivery and scope
-
-This update covers **BQ04, F01, F04, F05, F10, BQ15, BQ16, NF1 and NF3**, plus their shared dependencies. Kotlin was used as a reference; its source code was not changed in this work.
-
-- [Flutter PR #19](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/19): merged into main. Includes feature parity, local sync, conflict review, tutorials and the folder reorganization.
-- [Backend PR #16](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/16): still open for review. Adds versioned sync, transactional receipts, conflict handling and aggregate export. Its open status is not a deployment confirmation.
-- Flutter source revision checked: `9f600be`; remote main merge: `9d02aa9`.
-- Backend source revision checked: `41bf106`. Production parity still needs verification.
-
-| Responsibility | What changed and why | Evidence / remaining work |
-|---|---|---|
-| BQ04 | Real task guides and per-teacher usage; optional attendance steps and correct save feedback | Controller and usage tests pass; Kotlin guide parity with Sebastián remains |
-| F01 | Keep the previous session and isolate local data/uploads by user | Session and account-switch tests pass; registration and first download require internet |
-| F04 | Multi-page capture, ordered results, duplicate removal and review | Scanner tests pass; physical camera test pending |
-| F05 | Durable drafts, explicit Save, base-version conflicts and review notices | Attendance/conflict tests pass; physical two-phone test pending |
-| F10 | Local hours save, input/reason validation, correct date version and no false acknowledgement | Hours tests pass; cloud end-to-end validation needs the backend contract |
-| BQ15 | Stable outcome events and admin report UI | Metric/retry and report error tests pass; shared report endpoint availability not verified |
-| BQ16 | Sent/kept values, week/school filter and persistent Revisada action | Persistence and user-isolation tests pass |
-| NF1 | Common SQLite outbox, dependencies, retries, history and Android background scheduling | Queue and scheduling tests pass; airplane mode/reopen/background tests on a phone pending |
-| NF3 | Two scanner jobs, native OCR worker and compute parsing; four independent sync sends | Local concurrency and parser tests pass; physical resource measurements pending |
-
-### 10.2 Architecture and folder structure
-
-```mermaid
-flowchart TD
-    V[Views: auth, attendance, scan, hours, Help] --> M[ViewModels and tutorial controller]
-    M --> R[Repositories and API client]
-    M --> SC[Scanner service]
-    SC --> OCR[On-device ML Kit and native workers]
-    SC --> CP[Dart compute parser]
-    R --> G[Offline gateway and runtime]
-    G --> D[(Drift / SQLite: records, operations, metadata, leases)]
-    W[Android WorkManager] --> G
-    G --> API[Versioned Firebase sync API]
-    API --> TX[Firestore transaction: data and operation receipt]
-    A[Firebase Auth] --> R
-```
-
-| Folder | Responsibility |
-|---|---|
-| `screens` and `feature` | Screens and their feature logic |
-| `data` | Auth, remote API, local storage, repositories, OCR, sync and telemetry |
-| `domain` | Shared models and activity factory |
-| `ui` | Reusable components, state helpers and theme |
-| `app` | Application setup |
-
-The layout follows Kotlin’s separation of responsibilities while keeping Flutter’s required platform projects. Moving files does not itself improve runtime performance. This is MVVM with repositories, an outbox, worker queues and optimistic concurrency. The activity creator uses Factory Method; no “Strategy” label is used merely because methods have different names.
-
-### 10.3 Source evidence
-
-All links below point to fixed revisions so the evidence stays tied to this delivery.
-
-- [Login ViewModel](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/auth/login_viewmodel.dart) and [session handling](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/auth/session_viewmodel.dart).
-- [Tutorial flow and usage](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/feature/tutorials/task_tutorial_controller.dart).
-- [Scanner queue](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/teacher/scan/scanner_viewmodel.dart), [parser and cleanup](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/ocr/student_list_scanner.dart), [native Android worker](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/android/app/src/main/kotlin/com/example/front_end_flutter/ScannerOcr.kt).
-- [Local database](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/local/offline_database.dart), [sync coordinator](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/sync/offline_runtime.dart), [Android scheduler](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/sync/background_sync.dart).
-- [Conflict metrics and review persistence](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/repository/attendance_conflicts.dart), [review panel](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/ui/components/attendance_conflicts_panel.dart), [admin report](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/admin/attendance_conflicts_report_state.dart).
-- [Hours repository](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/repository/hours_repository.dart).
-- [Backend operation receipts and downloads](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/41bf1065b9bc66586c08799d95d7b5347f44a02e/functions/sync/index.js), [conflict validation](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/41bf1065b9bc66586c08799d95d7b5347f44a02e/functions/sync/mutations.js), [aggregate export](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/41bf1065b9bc66586c08799d95d7b5347f44a02e/functions/analitica/export.js).
-
-### 10.4 Validation
-
-Local verification on 2026-10-27, Flutter revision `9f600be`:
-
-- `flutter test --concurrency=1 --reporter expanded`: **47 passed**.
-- `flutter analyze`: **no issues found**.
-- `node --test test/sync_mutations_test.cjs test/analytics_export_test.cjs`: **2 passed** (conflict/no-op rules and private aggregate export).
-- Coverage includes scanner order/cancellation/duplicates, outbox persistence, account isolation, concurrent leases, retry IDs, conflict review, tutorial saves and hours validation.
-- Local tests are not versioned, as agreed by the team. This is a reported local run, not a claim that GitHub CI contains those tests.
-- Android debug and web release builds passed during the feature/folder integration. They do not prove physical camera behavior or iOS support.
-- Physical tests are still pending: airplane mode, close/reopen, reconnection, two phones, camera permissions, memory and Android background restrictions. iOS has not been built or tested in this Windows environment.
-
-### 10.5 Analytics pipeline and privacy
-
-| Question / metric | Capture | Storage and sync | Processing | Answer |
-|---|---|---|---|---|
-| BQ04 tutorials | Start, step, skip, exit and completion with run ID | Local outbox; queued event upload | Unique starts/completions for this user on this device | Help usage summary (Type 2) |
-| BQ15 conflicts | Confirmed or conflicting attendance outcome | Stable event ID; one outcome receipt | Conflicts divided by confirmed plus conflicting outcomes | Admin report; endpoint verification pending |
-| BQ16 replaced marks | Sent and server-kept values | Per-user local review entries plus retained operation history | Filter by week and institution | Teacher review panel (Type 2) |
-| NF3 scanner timing | OCR, parse and total milliseconds, row count, status | Queued telemetry without photo or OCR text | Aggregate counts and timing percentiles | Performance analysis |
-
-Manual export to private Google Sheets/Looker is additional analysis, not a replacement for the in-app Type 2 views. Exported data excludes student names, IDs, photos and OCR text. Missing sources are marked pending. The private Looker dashboard still needs final visual verification and must not be presented as a finished public deliverable.
-
-**Social impact:** The guides reduce the need for prior app experience. Offline saving helps teachers in remote schools, but users must see pending/error states so they do not mistake local data for a delivered report. OCR can be wrong; teachers review and correct it before import.
-
-**Environmental impact:** Bounded photos and two readers limit resource use; cached downloads and backoff avoid repeated work during weak connectivity. These are design choices, not measured energy savings. Battery and memory measurements are still pending on a physical phone.
-
-### 10.6 Sprint 2 feedback addressed and remaining delivery work
-
-| Feedback | Action in this page |
-|---|---|
-| BQ asks about all teachers but measures one teacher | Corrected the historical question and documented the tutorial metric’s exact scope and unit |
-| Login and camera missing from feature list | Kept the Flutter authentication row and added the Flutter scanner and tutorial rows |
-| SQLite diagram did not match implemented code | Linked the current database/outbox source and separated merged Flutter code from the open backend PR |
-| Small or outdated diagrams | Added readable Mermaid architecture and sequence diagrams in this page |
-| Empty links and weak traceability | Added fixed source links, PR links, test results and the issue mapping below |
-| Vague commits, no reviews, private board | Use clear descriptions and real reviews. Historical commits/reviews are not rewritten or invented. Team board visibility and reviewer evidence still need checking |
-
-**Samuel issue tracking:** [BQ04 #57](https://github.com/ISIS3510-202620-Team14/Wiki/issues/57), [F10 #67](https://github.com/ISIS3510-202620-Team14/Wiki/issues/67), [NF1 #69](https://github.com/ISIS3510-202620-Team14/Wiki/issues/69), [NF3 #71](https://github.com/ISIS3510-202620-Team14/Wiki/issues/71). Closing an implementation issue does not mean pending physical tests passed.
-
