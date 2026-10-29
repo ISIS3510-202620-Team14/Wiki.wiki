@@ -72,10 +72,9 @@ The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7
 | 8 | Which attendance marks did this teacher send this week that were not applied, and what value was kept for each student? | Type 2 | Gives the teacher a clear list to review. | Attendance: Marcas reemplazadas | Santiago Quiroz (Kotlin); Samuel Charry (Flutter parity) | Sprint 3 | Implemented in Flutter |
 | 9 | Which tutorial have I used most on this device, and how many tutorial runs have I started and completed? | Type 2 | Shows the signed-in teacher their own use of guided tasks. | Today: Help, usage summary | Samuel Charry | Sprint 3 | Implemented |
 | 10 | Do scanned pages taken with good light and a steady phone (or with the automatic torch or auto capture) give more rows and fewer OCR failures than the rest, and how many scans use auto capture? | Type 3 | Decides whether the sensor-assisted capture of the scanner is kept, simplified or removed, based on how well the OCR actually reads under each capture condition. | Teacher: scanner camera (each page records its capture conditions). Admin: Reportes, "Escaneo". | Mateo Cante | Sprint 3 | In progress |
-| 11 | In what share of the times the next-step card of the Today screen is shown does the teacher tap the suggested action, and in which moment of the day (start, in class, wrap-up, missed attendance) is it followed the most and the least? | Type 3 | Decides whether the context-aware Today card is kept, updated (for example the 5 p.m. wrap-up time or its wording) or removed, based on how often teachers actually follow it. | Teacher: Today screen (the card records when it is shown and when its action is tapped). Admin: Reportes, "Hoy". | Mateo Cante | Sprint 3 | Pending |
-| 12 | Of the rows the scanner reads, what share does the teacher edit or delete in the review before importing, and which field (name, code, grade, age) is corrected the most? | Type 3 | Decides whether the scan review step is simplified, or whether the roster parser has to be improved for a specific field or filter out rows that are not students. | Teacher: "Lista escaneada" review dialog (the import records what was kept, edited or deleted). Admin: Reportes, "Revisión del escaneo". | Mateo Cante | Sprint 3 | Pending |
+| 11 | Of the rows the scanner reads, what share does the teacher edit or delete in the review before importing, and which field (name, code, grade, age) is corrected the most? | Type 3 | Decides whether the scan review step is simplified, or whether the roster parser has to be improved for a specific field or filter out rows that are not students. | Teacher: "Lista escaneada" review dialog (the import records what was kept, edited or deleted). Admin: Reportes, "Revisión del escaneo". | Mateo Cante | Sprint 3 | Pending |
+| 12 | | | | | | Sprint 3 | Pending |
 | 13 | | | | | | Sprint 3 | Pending |
-| 14 | | | | | | Sprint 3 | Pending |
  
 ### 2.2 Question types
  
@@ -246,22 +245,8 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
  
 **Status:** Implemented; backend deployment pending.
  
+
 #### BQ 11 (Type 3) — Mateo Cante
- 
-**Question:** In what share of the times the Today next-step card is shown does the teacher tap the suggested action, and in which moment of the day is it followed the most and the least?
- 
-**Why Type 3:** It decides whether the context-aware Today card (SF #10) stays, is updated or is removed. It is collected silently from every teacher and read by the team.
- 
-**Expected usage:**
-* Followed in most moments: the card stays.
-* One moment rarely followed (for example the wrap-up): that moment is updated (time, wording or action).
-* Almost never followed: the card is removed.
- 
-**Implementation (planned):** The app writes today_card_shown (once per moment and day) and today_card_action events to Firestore, kept offline until there is a connection. GET /analytics/today-card (admin only) returns, per moment, the times shown and the share followed. The admin sees it in Reportes, "Hoy".
- 
-**Status:** Pending
- 
-#### BQ 12 (Type 3) — Mateo Cante
  
 **Question:** Of the rows the scanner reads, what share does the teacher edit or delete before importing, and which field (name, code, grade, age) is corrected the most?
  
@@ -276,7 +261,7 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
  
 **Status:** Pending
  
-#### BQ 13 (Type _) — _Contributor_
+#### BQ 12 (Type _) — _Contributor_
  
 **Question:**
  
@@ -288,7 +273,7 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
  
 **Status:** Pending
  
-#### BQ 14 (Type _) — _Contributor_
+#### BQ 13 (Type _) — _Contributor_
  
 **Question:**
  
