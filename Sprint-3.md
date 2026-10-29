@@ -229,81 +229,50 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
 **Status:** In progress. The capture of the scan_page events is implemented; the backend report and the admin view are pending.
  
 
-**Implementation:**
- 
-**Status:** Pending
- 
 #### BQ 10 (Type 3) — Mateo Cante
  
 **Question:** Do scanned pages taken with good light and a steady phone (or with the automatic torch or auto capture) give more rows and fewer OCR failures than the rest, and how many scans use auto capture?
  
-**Sprint:** Sprint 2 catch-up. The sensor feature (SF #9) and this question replace the Sprint 2 sensor work that was missing.
+**Sprint:** Sprint 2 catch-up (replaces the missing Sprint 2 sensor work, together with SF #9).
  
-**Why this is a Type 3 question:**
+**Why Type 3:** It decides the future of a new feature, the sensor-assisted capture (SF #9). The data is collected silently from every teacher's scans and read by the team, not shown to the teacher.
  
-* It is about a new feature of the app, the sensor-assisted capture of the scanner (SF #9), and its answer decides what happens to that feature: keep it, simplify it or remove parts of it.
-* It does not measure app performance for its own sake (Type 1) and it is not shown back to the teacher (Type 2). The data is collected silently on every scanned page and is read by the ENAd team and the admin.
-* One phone cannot answer it. It needs the scans of every teacher, under many different light conditions, in one place.
+**Expected usage:**
+* "Listo" pages read clearly better: the light and motion hints stay.
+* No real difference: the hints are simplified and only the automatic torch stays.
+* Almost nobody uses "Automática": the auto capture button is removed.
  
-**Expected usage of the answer:**
+**Implementation:** Each scanned page writes a scan_page event (light level, steadiness, torch, auto capture, rows read, OCR failure) to Firestore, which keeps it offline until there is a connection. GET /analytics/scan-quality (admin only) compares ready pages with the rest over the last 8 weeks. The admin sees it in Reportes, "Escaneo", with the 5-minute cache.
  
-* If pages taken with "Listo" conditions (good light and a steady phone) read clearly more rows and fail less, the light and motion hints stay.
-* If there is no real difference, the hints are simplified and only the automatic torch is kept.
-* If almost no teacher turns on "Automática", the auto capture button is removed to keep the camera simple.
- 
-**Implementation:**
- 
-* Each scanned page writes one scan_page event to Firestore (events) with the lux, the light level (dark, low, good, glare), whether the phone was steady, whether the torch was on, whether it was an auto capture, the rows read, whether the OCR failed and the OCR time (EventosEscaneo, ScanViewModel). The Firestore SDK keeps the event on the phone and sends it when there is a connection.
-* The backend function analytics (GET /analytics/scan-quality, admin only) reads the events of the last 8 weeks, compares the pages taken ready with the rest, and groups them by light level, steadiness, torch and capture mode, each with the pages, the average rows and the share of pages the OCR could not use. It also returns how many pages and teachers use auto capture.
-* The admin sees the comparison in Reportes, "Escaneo". The conclusion ("Las páginas listas leen X filas más en promedio") only appears once both sides have at least 5 pages. The report uses the same 5-minute cache and refresh button as the other reports.
- 
-**Status:** Implemented (backend arreglos branch, Kotlin feature/bq10-calidad-escaneo). Backend tests pass. The backend still has to be deployed so the report has data.
+**Status:** Implemented; backend deployment pending.
  
 #### BQ 11 (Type 3) — Mateo Cante
  
-**Question:** In what share of the times the next-step card of the Today screen is shown does the teacher tap the suggested action, and in which moment of the day (start, in class, wrap-up, missed attendance) is it followed the most and the least?
+**Question:** In what share of the times the Today next-step card is shown does the teacher tap the suggested action, and in which moment of the day is it followed the most and the least?
  
-**Why this is a Type 3 question:**
+**Why Type 3:** It decides whether the context-aware Today card (SF #10) stays, is updated or is removed. It is collected silently from every teacher and read by the team.
  
-* It is about a new feature, the context-aware next-step card of the Today screen (SF #10), and its answer decides whether the feature stays as it is, is updated or is removed.
-* It is not shown to the teacher (Type 2) and it is not about app stability (Type 1). It is collected silently and read by the team and the admin.
-* It needs the cards of every teacher in one place, because one phone only shows how one teacher reacts.
+**Expected usage:**
+* Followed in most moments: the card stays.
+* One moment rarely followed (for example the wrap-up): that moment is updated (time, wording or action).
+* Almost never followed: the card is removed.
  
-**Expected usage of the answer:**
- 
-* If the action is followed in most moments, the card stays.
-* If one moment is rarely followed (for example "Registra tus horas" in the wrap-up), that moment is updated: a different wrap-up time than 5 p.m., a different wording or a different action.
-* If the card is almost never followed, it is removed and Today goes back to the fixed list of shortcuts.
- 
-**Implementation (planned):**
- 
-* The app writes a today_card_shown event the first time each moment is shown in a day (so coming back to Today does not inflate the count) and a today_card_action event when the teacher taps the button, both with the moment and the action, to Firestore (events). The Firestore SDK keeps them on the phone and sends them when there is a connection.
-* A backend endpoint in analytics (GET /analytics/today-card, admin only) computes, per moment, the times shown, the times followed and the share followed.
-* The admin sees it in Reportes, "Hoy".
+**Implementation (planned):** The app writes today_card_shown (once per moment and day) and today_card_action events to Firestore, kept offline until there is a connection. GET /analytics/today-card (admin only) returns, per moment, the times shown and the share followed. The admin sees it in Reportes, "Hoy".
  
 **Status:** Pending
  
 #### BQ 12 (Type 3) — Mateo Cante
  
-**Question:** Of the rows the scanner reads, what share does the teacher edit or delete in the review before importing, and which field (name, code, grade, age) is corrected the most?
+**Question:** Of the rows the scanner reads, what share does the teacher edit or delete before importing, and which field (name, code, grade, age) is corrected the most?
  
-**Why this is a Type 3 question:**
+**Why Type 3:** It decides whether the scan review step is simplified or the roster parser is improved. It is collected silently on every import and read by the team.
  
-* It is about an existing feature, the review step of the roster scanner, and its answer decides whether that step is simplified or whether the parser has to be improved.
-* It is not shown to the teacher (Type 2). It is collected silently when the teacher imports and read by the team and the admin.
-* It needs the imports of every teacher, with many different paper rosters, in one place.
+**Expected usage:**
+* Almost nothing corrected: the review is simplified (direct "Importar todo").
+* One field corrected often: the parser is improved for that field.
+* Many rows deleted: the parser filters non-student rows better.
  
-**Expected usage of the answer:**
- 
-* If almost no row is corrected, the review is simplified (for example a direct "Importar todo").
-* If one field is corrected often (for example the age), the parser is improved for that field.
-* If many rows are deleted, the parser is reading things that are not students (headers, signatures) and has to filter them better.
- 
-**Implementation (planned):**
- 
-* When the teacher imports, the app compares what the OCR read with what is imported and writes one scan_review event to Firestore (events) with the rows read, the rows imported unchanged, the rows edited (with the count per field) and the rows deleted. Only counts are sent, never names or codes. The Firestore SDK keeps the event on the phone and sends it when there is a connection.
-* A backend endpoint in analytics (GET /analytics/scan-review, admin only) adds them up and returns the share of rows kept, edited and deleted, and the corrections per field.
-* The admin sees it in Reportes, "Revisión del escaneo".
+**Implementation (planned):** On import, the app writes a scan_review event with counts only (rows read, kept, edited per field, deleted), never names or codes, kept offline until there is a connection. GET /analytics/scan-review (admin only) returns the shares and the corrections per field. The admin sees it in Reportes, "Revisión del escaneo".
  
 **Status:** Pending
  
