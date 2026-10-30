@@ -98,3 +98,209 @@ The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7
 #### BQ 2 (Type 2) — Samuel Charry
 
 **Question:** For this teacher, what share of planned activities came from the library and what share were created by the teacher?
+
+## 3. Eventual Connectivity
+ 
+Each functionality of each app has its own eventual connectivity strategy. ENAd is used in rural schools with intermittent connectivity, so the daily work of the teacher is offline-first: it is written on the device first and synced when there is a connection.
+ 
+### 3.1 Kotlin subgroup
+ 
+**Design decisions.** Room is the source of truth. The screens read Room, and WorkManager uploads what is pending when there is a connection. Only these actions need a connection: registration and first login, evaluating a student, and admin reports (which keep the last result in memory for 5 minutes).
+ 
+| ID | Title | Event Description | System Response | Possible Antipatterns | Caching and Retrieving Strategy | Stored Data Type | Responsible | Status |
+|---|---|---|---|---|---|---|---|---|
+| K1 | No connectivity on login or registration | The teacher tries to sign in or register without Wi-Fi or mobile data. | Network only. The app says there is no connection and nothing is half-created. After the first login the Firebase session stays on the device, so the app opens offline. | Redirection without connectivity check | Doesn't apply | Firebase Auth session | Santiago Quiroz, Mateo Cante | Implemented |
+| K2 | Taking attendance offline | The teacher marks students without connection. | Each mark is saved in Room as PENDING, and a unique WorkManager job (`sync_asistencia`, network CONNECTED) uploads it when the connection returns. | Lost content | Local first, then network | Attendance rows (student, date, status, sync status) | Santiago Quiroz | Implemented |
+| K3 | Two devices mark the same student and day | Two phones mark the same student on the same day and at least one is offline. | First writer wins. The app compares the server value with the value it saw when the teacher marked. If another device changed it, the server value is kept, the teacher gets a notice and the mark goes to "Marcas reemplazadas". Each sync logs the conflicts (BQ 7). | Lost content (silent overwrite) | Base value of each mark kept on the device | Base value and connectivity of each mark, replaced marks (JSON) | Santiago Quiroz | Implemented |
+| K4 | Connection drops in the middle of a sync | The upload starts and the network is lost. | The marks that were not confirmed stay PENDING and WorkManager retries with backoff. Only one sync runs at a time, so nothing is sent twice. | Lost content | Doesn't apply | Sync status of each row | Santiago Quiroz | Implemented |
+| K5 | Creating or deleting groups offline | The teacher creates a group or moves students without connection. | The group is created in Room and the sync worker creates or deletes it in the backend later. Each grouping session is also saved and uploaded later (BQ 1). | Lost content | Local first | Groups, students per group, remote id, sync status, soft delete, grouping sessions | Sebastian Rodriguez | Implemented |
+| K6 | Context-aware suggestion offline (SF #1) | The teacher arrives at the campus without connection. | Campuses and groups are downloaded to Room when there is a connection, and GPS works offline, so the suggestion is computed on the phone. | Doesn't apply | Local catalog, refreshed when online | Campuses, group schedules, presence per day | Sebastian Rodriguez | Implemented |
+| K7 | Reporting worked hours offline | The teacher saves the hours of the day without connection. | They are saved in Room and uploaded by WorkManager. The app says "Horas guardadas. Se envían en cuanto haya conexión." | Non-informative message | Local first | Hours report (date, school, hours, origin, reason) | Sebastian Rodriguez | Implemented |
+| K8 | Classifying students offline | The teacher opens the evaluation without connection. | The student list and the evaluation need the backend, so the app says "No pudimos cargar los estudiantes. Revisa tu conexión." The classification timing session (BQ 4) is queued in WorkManager and sent later. | Non-informative message | Doesn't apply | Classification session (JSON in the work request) | Mateo Cante | Implemented |
+| K9 | Opening the app offline (BQ 3) | The teacher opens the app without connection. | The open is saved in Room and the weekly card is a local count, so it updates offline. Opens are uploaded in batches later. | Doesn't apply | Local only for the card | App opens (week, sync status) | Santiago Quiroz | Implemented |
+| K10 | Planning activities offline | The teacher plans an activity without connection. | The event is written with the Firestore SDK, which keeps pending writes on the device and sends them later. | Lost content | Firestore local cache | `activity_selected` events | Santiago Quiroz | Implemented |
+| K11 | Scanning a paper roster offline (SF #3) | The teacher takes a photo of the roster without connection. | ML Kit reads the text on the phone. The imported students are saved in Room and uploaded with the attendance sync. | Doesn't apply | Local first | Students (name, code, grade, age) | Santiago Quiroz | Implemented |
+| K12 | Admin reports offline | The admin opens a report without connection. | If the same report was loaded in the last 5 minutes, it comes from the cache. If not, the app says "No se pudo cargar el reporte. Revisa tu conexión e intenta de nuevo." and shows a retry button. | Non-informative message | Cache then network (LRU, 5 min) | Report responses in memory | Sebastian Rodriguez, Santiago Quiroz | Implemented |
+ 
+**Sync triggers**
+ 
+* When something is saved, the repository calls `SyncScheduler.programar`, a unique WorkManager job (`APPEND_OR_REPLACE`) that only runs with network.
+* Each classification session has its own unique job (`KEEP`), so the same session is never sent twice.
+* When Attendance opens, the week is downloaded from the backend and the base values are refreshed.
+
+#### Offline-first with outbox (Santiago Quiroz, from Sprint 2)
+
+This is the strategy I used in Sprint 2 for the app opens (BQ 3) and it is the same one behind attendance (K2, K3, K4, K9 and K11). Every action is saved first in Room as a PENDING row. The screen reads Room, so the teacher sees the change right away, with or without signal. A WorkManager job uploads the pending rows when there is network and the backend confirms them, and only then the row changes to SYNCED. If the upload fails the row stays PENDING and WorkManager tries again with backoff.
+
+**Sprint 2 diagram (app opens).**
+
+```mermaid
+classDiagram
+direction LR
+class AppOpenRepository {
+  +recordOpen()
+}
+class AppOpenEntity {
+  <<Outbox row>>
+  +id: String
+  +weekStart: String
+  +openedAt: Long
+  +syncStatus: String
+}
+class AppOpenDao {
+  +insert(open)
+  +getPending() List~AppOpenEntity~
+  +markSynced(id)
+}
+class SyncWorker {
+  <<WorkManager>>
+  +doWork() Result
+}
+class AppOpensApi {
+  <<Cloud Functions>>
+  +uploadOpens(list)
+}
+AppOpenRepository ..> AppOpenDao : 1. save as PENDING
+SyncWorker ..> AppOpenDao : 2. read pending rows
+SyncWorker ..> AppOpensApi : 3. upload over HTTPS
+AppOpensApi ..> AppOpenDao : 4. mark SYNCED
+AppOpenDao --> AppOpenEntity
+```
+
+**Sprint 3 (attendance with conflicts between devices, K2 to K4).**
+
+```mermaid
+sequenceDiagram
+    participant T as Teacher
+    participant A as Attendance screen
+    participant R as Room (PENDING rows)
+    participant P as SharedPreferences (base value)
+    participant W as WorkManager (sync_asistencia)
+    participant B as Backend (students)
+    T->>A: Marks a student
+    A->>P: Saves the value the phone saw before (base)
+    A->>R: Saves the mark as PENDING
+    A-->>T: "Guardada en el teléfono"
+    Note over W: Waits for network
+    W->>B: Reads the current value on the server
+    alt Server still has the base value
+        W->>B: Sends the mark
+        B-->>W: OK
+        W->>R: Marks it SYNCED
+    else Another phone changed it first
+        W->>R: Keeps the server value
+        W->>P: Saves it in "Marcas reemplazadas"
+        A-->>T: Notice and review panel (BQ 8)
+    else Connection drops
+        W->>R: Stays PENDING, retry with backoff
+    end
+```
+ 
+### 3.2 Flutter subgroup
+
+**Design decisions.** The Flutter app uses a common Drift/SQLite outbox. Changes are saved locally and sent by a shared sync runtime. Flutter PR #19 is merged; the shared backend contract is in PR #16.
+
+
+## 6. Caching
+ 
+### 6.1 Kotlin subgroup
+
+#### Strategy: byte-sized LRU cache of scanned page thumbnails
+
+**Implemented by:** Santiago Quiroz. **Status:** Implemented, merged into main in [PR #64](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/64).
+
+**Where.** Roster scanner (SF #3). Each scanned page shows a thumbnail of its photo in the page list and inside the camera.
+
+**Classes where it is implemented.**
+
+| Class | File | Role in the strategy |
+|---|---|---|
+| `CacheMiniaturas` (new) | `data/cache/CacheMiniaturas.kt` | The cache. An `android.util.LruCache<String, Bitmap>` sized in kilobytes with `sizeOf`, limited to 1/8 of the app memory. Has `obtener`, `guardar`, `limpiar`, `recortar` for low memory, and the Logcat line with hits and misses. |
+| `LectorMiniaturas` (new) | `data/imagen/LectorMiniaturas.kt` | Loads the photo already reduced. Reads only the size first (`inJustDecodeBounds`), decodes with `inSampleSize`, scales to 200 px and rotates it with the EXIF orientation. |
+| `ScanViewModel` | `screens/teacher/scan/ScanViewModel.kt` | `miniatura()` looks in the cache first. On a miss it loads the photo on `Dispatchers.IO` and saves it. Clears the cache in `limpiar()` and listens to `onTrimMemory` with a `ComponentCallbacks2`. |
+| `PaginaEscaneada` | `screens/teacher/scan/ScanUiState.kt` | Each page keeps the `Uri` of its photo, which is the cache key. |
+| `EscanerListaSheet` | `screens/teacher/scan/EscanerListaSheet.kt` | `MiniaturaPagina` shows the thumbnail with `produceState`, and a grey box while it loads. |
+| `CameraCapture` | `screens/teacher/scan/CameraCapture.kt` | Shows the last 4 pages already taken. Every time the camera opens, these come from the cache. |
+| `LectorMiniaturasTest` (new) | `app/src/test/.../data/imagen/LectorMiniaturasTest.kt` | Unit tests of how much the photo is reduced. |
+
+**Problem.** The scanner only showed text per page ("Página 2 · leyendo"), so the teacher could not tell which photo was which or whether one came out blurry. Showing the photo is expensive. A camera photo opened at full size takes around 40 MB of memory, and opening it from disk every time the list or the camera is drawn would repeat that work again and again.
+
+**Solution.**
+
+1. **Load once, reduced.** The first time a page needs its thumbnail, `LectorMiniaturas` reads only the size of the photo, then decodes it skipping pixels with `inSampleSize` and scales it to 200 px on its longest side. This runs on `Dispatchers.IO`, never on the main thread.
+2. **Keep it in memory.** The thumbnail goes into `CacheMiniaturas` with the photo `Uri` as key.
+3. **Read from memory first.** Every later request (opening the camera again, coming back to the screen) gets the thumbnail from the cache without touching the disk.
+4. **Limit in bytes, not in entries.** The limit is 1/8 of the memory Android gives the app, measured with `sizeOf = bitmap.byteCount`. When it is full, the least recently used thumbnail is dropped (LRU).
+5. **No expiration.** The photo of a page never changes, so a thumbnail does not need a time to live. It only leaves the cache by LRU, when the scan ends, or when memory is low.
+6. **Invalidation.** When the teacher imports or cancels, the cache is cleared because those photos are not shown again.
+7. **Low memory.** If Android warns that memory is low, the cache keeps half of the thumbnails when the app is hidden, and drops all of them when the app goes to the background.
+
+**Why this strategy.**
+* `LruCache` sized in bytes is the structure Android recommends for caching bitmaps. Counting entries does not work for images, because the same number of entries can use very different amounts of memory.
+* Reducing the photo before caching keeps each entry small (about 120 KB instead of about 40 MB), so many pages fit in the limit.
+* It is different from the reports cache: that one stores network responses with a 5-minute TTL, and this one stores images without expiration, bounded by memory.
+
+**Evidence.** Each lookup writes a line in Logcat (tag `CacheMiniaturas`) with the result, the hit and miss count and the memory used, for example `ACIERTO lista_1761525600000.jpg (aciertos 2, fallos 2, 240 de 24576 KB)`. With two pages already scanned, opening the camera again gives two hits.
+
+**Diagram.**
+
+```mermaid
+flowchart LR
+    A[Page needs its thumbnail] --> B{In CacheMiniaturas?}
+    B -- hit --> C[Show it]
+    B -- miss --> D[Dispatchers.IO: read size, decode with inSampleSize, scale to 200 px, rotate]
+    D --> E[Save in the LRU cache]
+    E --> C
+    F[Import or cancel] --> G[Clear the cache]
+    H[onTrimMemory] --> I[Keep half or clear]
+```
+
+**Tests.** `LectorMiniaturasTest` covers the sample size for landscape and portrait photos, small photos that are not reduced, and that the result never goes below the requested size.
+
+#### Other caching in the Kotlin app
+
+| Strategy | Classes (where it is implemented) | Structure / Parameters | Why | Implemented by | Status |
+|---|---|---|---|---|---|
+| In-memory LRU cache with expiration | `CacheMemoria`, used by `ReportesRepository` | `android.util.LruCache` with 32 entries and a 5-minute TTL. One key per report and filter (for example `conflictos:<week>`). The refresh button passes `forzar = true` and skips the cache. Reports of the current week can expire earlier. The cache is cleared on login and logout. | Admin reports are heavy queries over every device's data, and the admin moves between tabs often. The cache avoids repeating the same request and lets a report open offline for 5 minutes. | Sebastian Rodriguez | Implemented |
+| Local-first reads | `AsistenciaRepository`, `HorasRepository`, `GruposRepository`, `AperturasRepository`, `ContextoRepository` | Screens read Room and downloads update it. | Room works as the cache of the backend data, so screens open at once and offline. | Kotlin subgroup | Implemented |
+ 
+### 6.2 Flutter subgroup
+
+| Strategy | Classes (where it is implemented) | Structure / Parameters | Why | Implemented by | Status |
+|---|---|---|---|---|---|
+| Durable downloaded records | OfflineRuntime, OfflineDatabase | Paginated data; refresh after 5 minutes; replace only after a complete download | Open downloaded data offline and retain it if refresh fails | Samuel Charry | Implemented |
+| Pending-change projection | OfflineProjection, OfflineRuntime | Apply local operations over the server snapshot while keeping the queue | Show saved local work before sync | Samuel Charry | Implemented |
+| Hours fallback and migration | HoursRepository, HoursStore | Account-scoped reports and legacy migration | Keep previous reports across upgrades and failed requests | Samuel Charry | Implemented |
+| In-memory LRU cache with expiration (NF4) | MemoryCache, used by ReportsRepository | 32 entries and a 5-minute TTL, the same parameters as CacheMemoria in Kotlin. One key per report and filter (for example `conflictos:<week>`). The refresh button skips the cache. Reports of a closed week do not expire because they no longer change. The cache is cleared on login and logout | Admin reports are heavy queries and the admin moves between weeks and chips often. Changing chips does not repeat the request, and a recent report opens without signal | Juan Triviño | Implemented |
+
+**Code (NF4):** [MemoryCache](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/8893bb1ad3496f48ab566f2106eca696de1dda7a/lib/data/cache/memory_cache.dart), [ReportsRepository](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/8893bb1ad3496f48ab566f2106eca696de1dda7a/lib/data/repository/reports_repository.dart). In debug builds each read prints a hit or miss line with the running counts, which is how I checked it works.
+
+The SQLite snapshot is durable local storage used as a cache. It is not the same as Kotlin’s in-memory LRU, and it does not guarantee fresh server data while offline.
+
+---
+
+## 7. Ethics Video
+ 
+Pending: link to the video.
+
+### Flutter subgroup
+
+**Privacy and social impact.** OCR stays on the phone and teachers review the detected rows before import. Guided tasks support teachers with limited app experience. Local and server save states are distinct, so a teacher can see whether a report has been delivered. Analytics exports exclude student names, IDs, photos and OCR text.
+
+**Environmental impact.** Bounded photo size, two scanner readers, cached downloads and retry backoff limit unnecessary work. Battery and memory savings have not been measured on a physical phone.
+
+---
+
+## 8. Repositories and App Distribution
+ 
+* [Kotlin client](https://github.com/ISIS3510-202620-Team14/front_end_kotlin)
+* [Flutter client](https://github.com/ISIS3510-202620-Team14/front_end_flutter)
+* [Backend (Firebase Cloud Functions)](https://github.com/ISIS3510-202620-Team14/firebase_backend)
+* Kotlin APK (Firebase App Distribution): Pending
+* Flutter APK (Firebase App Distribution): Pending
+
+### Kotlin subgroup
+
+
+
+
