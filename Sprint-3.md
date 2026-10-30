@@ -99,106 +99,113 @@ The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7
 
 **Question:** For this teacher, what share of planned activities came from the library and what share were created by the teacher?
 
-## 3. Eventual Connectivity
  
-Each functionality of each app has its own eventual connectivity strategy. ENAd is used in rural schools with intermittent connectivity, so the daily work of the teacher is offline-first: it is written on the device first and synced when there is a connection.
+**Why this strategy.**
+* The work is CPU-bound, so it belongs on a bounded pool of worker threads, not on the main thread.
+* `Dispatchers.IO` is meant for waiting on disk and network, which is why it only opens the file.
+* A fixed pool keeps the number of parallel readings under control. Two full-resolution photos at the same time is the limit before memory and CPU start to compete with the camera.
+* The channel decouples the speed of the teacher taking photos from the speed of reading them.
+**Evidence.** Each page writes a line in Logcat (tag `ScanViewModel`) with the page number, the number of rows, the time it took and the thread that read it, for example `Página 2: 14 filas en 1830 ms (enad-ocr-2)`.
  
-### 3.1 Kotlin subgroup
+**Diagram.**
  
-**Design decisions.** Room is the source of truth. The screens read Room, and WorkManager uploads what is pending when there is a connection. Only these actions need a connection: registration and first login, evaluating a student, and admin reports (which keep the last result in memory for 5 minutes).
- 
-| ID | Title | Event Description | System Response | Possible Antipatterns | Caching and Retrieving Strategy | Stored Data Type | Responsible | Status |
-|---|---|---|---|---|---|---|---|---|
-| K1 | No connectivity on login or registration | The teacher tries to sign in or register without Wi-Fi or mobile data. | Network only. The app says there is no connection and nothing is half-created. After the first login the Firebase session stays on the device, so the app opens offline. | Redirection without connectivity check | Doesn't apply | Firebase Auth session | Santiago Quiroz, Mateo Cante | Implemented |
-| K2 | Taking attendance offline | The teacher marks students without connection. | Each mark is saved in Room as PENDING, and a unique WorkManager job (`sync_asistencia`, network CONNECTED) uploads it when the connection returns. | Lost content | Local first, then network | Attendance rows (student, date, status, sync status) | Santiago Quiroz | Implemented |
-| K3 | Two devices mark the same student and day | Two phones mark the same student on the same day and at least one is offline. | First writer wins. The app compares the server value with the value it saw when the teacher marked. If another device changed it, the server value is kept, the teacher gets a notice and the mark goes to "Marcas reemplazadas". Each sync logs the conflicts (BQ 7). | Lost content (silent overwrite) | Base value of each mark kept on the device | Base value and connectivity of each mark, replaced marks (JSON) | Santiago Quiroz | Implemented |
-| K4 | Connection drops in the middle of a sync | The upload starts and the network is lost. | The marks that were not confirmed stay PENDING and WorkManager retries with backoff. Only one sync runs at a time, so nothing is sent twice. | Lost content | Doesn't apply | Sync status of each row | Santiago Quiroz | Implemented |
-| K5 | Creating or deleting groups offline | The teacher creates a group or moves students without connection. | The group is created in Room and the sync worker creates or deletes it in the backend later. Each grouping session is also saved and uploaded later (BQ 1). | Lost content | Local first | Groups, students per group, remote id, sync status, soft delete, grouping sessions | Sebastian Rodriguez | Implemented |
-| K6 | Context-aware suggestion offline (SF #1) | The teacher arrives at the campus without connection. | Campuses and groups are downloaded to Room when there is a connection, and GPS works offline, so the suggestion is computed on the phone. | Doesn't apply | Local catalog, refreshed when online | Campuses, group schedules, presence per day | Sebastian Rodriguez | Implemented |
-| K7 | Reporting worked hours offline | The teacher saves the hours of the day without connection. | They are saved in Room and uploaded by WorkManager. The app says "Horas guardadas. Se envían en cuanto haya conexión." | Non-informative message | Local first | Hours report (date, school, hours, origin, reason) | Sebastian Rodriguez | Implemented |
-| K8 | Classifying students offline | The teacher opens the evaluation without connection. | The student list and the evaluation need the backend, so the app says "No pudimos cargar los estudiantes. Revisa tu conexión." The classification timing session (BQ 4) is queued in WorkManager and sent later. | Non-informative message | Doesn't apply | Classification session (JSON in the work request) | Mateo Cante | Implemented |
-| K9 | Opening the app offline (BQ 3) | The teacher opens the app without connection. | The open is saved in Room and the weekly card is a local count, so it updates offline. Opens are uploaded in batches later. | Doesn't apply | Local only for the card | App opens (week, sync status) | Santiago Quiroz | Implemented |
-| K10 | Planning activities offline | The teacher plans an activity without connection. | The event is written with the Firestore SDK, which keeps pending writes on the device and sends them later. | Lost content | Firestore local cache | `activity_selected` events | Santiago Quiroz | Implemented |
-| K11 | Scanning a paper roster offline (SF #3) | The teacher takes a photo of the roster without connection. | ML Kit reads the text on the phone. The imported students are saved in Room and uploaded with the attendance sync. | Doesn't apply | Local first | Students (name, code, grade, age) | Santiago Quiroz | Implemented |
-| K12 | Admin reports offline | The admin opens a report without connection. | If the same report was loaded in the last 5 minutes, it comes from the cache. If not, the app says "No se pudo cargar el reporte. Revisa tu conexión e intenta de nuevo." and shows a retry button. | Non-informative message | Cache then network (LRU, 5 min) | Report responses in memory | Sebastian Rodriguez, Santiago Quiroz | Implemented |
- 
-**Sync triggers**
- 
-* When something is saved, the repository calls `SyncScheduler.programar`, a unique WorkManager job (`APPEND_OR_REPLACE`) that only runs with network.
-* Each classification session has its own unique job (`KEEP`), so the same session is never sent twice.
-* When Attendance opens, the week is downloaded from the backend and the base values are refreshed.
-
-#### Offline-first with outbox (Santiago Quiroz, from Sprint 2)
-
-This is the strategy I used in Sprint 2 for the app opens (BQ 3) and it is the same one behind attendance (K2, K3, K4, K9 and K11). Every action is saved first in Room as a PENDING row. The screen reads Room, so the teacher sees the change right away, with or without signal. A WorkManager job uploads the pending rows when there is network and the backend confirms them, and only then the row changes to SYNCED. If the upload fails the row stays PENDING and WorkManager tries again with backoff.
-
-**Sprint 2 diagram (app opens).**
-
 ```mermaid
-classDiagram
-direction LR
-class AppOpenRepository {
-  +recordOpen()
-}
-class AppOpenEntity {
-  <<Outbox row>>
-  +id: String
-  +weekStart: String
-  +openedAt: Long
-  +syncStatus: String
-}
-class AppOpenDao {
-  +insert(open)
-  +getPending() List~AppOpenEntity~
-  +markSynced(id)
-}
-class SyncWorker {
-  <<WorkManager>>
-  +doWork() Result
-}
-class AppOpensApi {
-  <<Cloud Functions>>
-  +uploadOpens(list)
-}
-AppOpenRepository ..> AppOpenDao : 1. save as PENDING
-SyncWorker ..> AppOpenDao : 2. read pending rows
-SyncWorker ..> AppOpensApi : 3. upload over HTTPS
-AppOpensApi ..> AppOpenDao : 4. mark SYNCED
-AppOpenDao --> AppOpenEntity
+sequenceDiagram
+    participant UI as Main thread (UI)
+    participant Q as Channel (queue of photos)
+    participant R1 as Reader 1 (enad-ocr-1)
+    participant R2 as Reader 2 (enad-ocr-2)
+    participant IO as Dispatchers.IO
+    UI->>Q: photo 1
+    UI->>Q: photo 2
+    UI->>Q: photo 3 (waits)
+    Q->>R1: photo 1
+    Q->>R2: photo 2
+    R1->>IO: decode photo 1
+    R2->>IO: decode photo 2
+    R1->>R1: ML Kit + parser
+    R2->>R2: ML Kit + parser
+    R2-->>UI: rows of page 2 (held until page 1 is done)
+    R1-->>UI: rows of page 1, then page 2
+    Q->>R1: photo 3
 ```
+ 
+**Tests.** `FusionFilasTest` covers the merge between pages: same code, same name without accents, duplicates inside the same page, and order.
+ 
+#### Other multi-threading in the Kotlin app
+ 
+| Strategy | Classes (where it is implemented) | Why | Implemented by | Status |
+|---|---|---|---|---|
+| `async` and `awaitAll` | `MisDatosViewModel`, progress per student | Student progress is loaded in parallel batches instead of one by one. | Santiago Quiroz | Implemented |
+| WorkManager `CoroutineWorker` | `SyncWorker`, `EnviarClasificacionWorker` | Uploads run in a background thread, survive the app being closed and wait for network. | Sebastian Rodriguez, Mateo Cante | Implemented |
+| `withContext(Dispatchers.IO)` | `CloudFunctionsApi`, all HTTP calls | HTTP requests run on the IO thread pool, never on the main thread. | Santiago Quiroz | Implemented |
+| Coroutines in `viewModelScope` and Room `Flow` | All ViewModels and Room DAOs (for example `AsistenciaViewModel` and `AsistenciaDao`) | Database and network work runs off the main thread, and the UI updates by itself when Room changes. | Kotlin subgroup | Implemented |
+| `launch(Dispatchers.IO)` | `RegistrarAperturaEffect` | Saving an app open does not delay the first frame. | Santiago Quiroz | Implemented |
+| Parallel startup on Today | `ContextoHoyViewModel`, `ContextoRepository`, `Medicion` | The catalog of schools and groups downloads in parallel with the GPS read, so Today shows its card sooner. | Sebastian Rodriguez | Implemented |
+ 
+### 5.2 Flutter subgroup
 
-**Sprint 3 (attendance with conflicts between devices, K2 to K4).**
+| Strategy | Classes (where it is implemented) | Why | Implemented by | Status |
+|---|---|---|---|---|
+| Two page jobs and a bounded queue | ScannerViewModel, ScannerOcr | Keep the camera responsive and limit concurrent image work | Samuel Charry | Implemented |
+| Worker isolate with compute | StudentListScanner | Parse text geometry outside the UI isolate | Samuel Charry | Implemented |
+| Up to four independent uploads | OfflineRuntime | Send independent records concurrently and keep each record ordered | Samuel Charry | Implemented |
+| Database lease and Android worker | OfflineRuntime, BackgroundSync | Coordinate foreground and background access to the queue | Samuel Charry | Implemented |
+| Single in-flight send and serialized writes | GroupingSessionService, AppOpensRepository, GroupingSessionsStore, AppOpensStore, DayContextStore | A second sync call waits for the one already running instead of sending the same items twice; store writes are chained one after the other so two writes never overwrite each other | Juan Triviño | Implemented |
+
+**Scanner flow (NF3 / F04).** The scanner uses two page jobs and a queue, with a maximum of 20 photos per review session. Android decodes images and prepares OCR results in a native two-thread executor. ML Kit reads text on the phone. Dart `compute` parses plain text geometry away from the UI isolate. UI state is updated on the main Dart isolate.
+
+A finished page waits for earlier pages before its rows are displayed. Duplicate codes, or normalized names when there is no code, are removed. A failed page does not discard successful pages. Closing the scanner rejects late results and releases native resources and temporary files.
+
+| Responsibility | Kotlin reference | Flutter implementation |
+|---|---|---|
+| Bound page processing | Channel and two coroutine readers | ScannerViewModel queue and at most two active jobs |
+| Native image/OCR work | Dedicated pool and Dispatchers for file work | Android ScannerOcr executor and ML Kit |
+| Parse away from UI | Worker dispatcher | compute in StudentListScanner |
+| Keep capture order | Hold results until previous pages finish | `_finished` map and `_delivered` index |
+| Remove duplicates | FusionFilas | Normalized row keys and a set |
+| Release resources | Cancel scope and close recognizer/pool | Dispose scanner, stop executor and delete temporary photos |
+
+The behavior is aligned, but isolates and coroutines are different mechanisms. `Future.wait` for up to four independent network uploads is asynchronous concurrency, not four CPU threads. A database lease prevents foreground and background runtimes from sending the same queue at once; changes to one record remain ordered.
 
 ```mermaid
 sequenceDiagram
-    participant T as Teacher
-    participant A as Attendance screen
-    participant R as Room (PENDING rows)
-    participant P as SharedPreferences (base value)
-    participant W as WorkManager (sync_asistencia)
-    participant B as Backend (students)
-    T->>A: Marks a student
-    A->>P: Saves the value the phone saw before (base)
-    A->>R: Saves the mark as PENDING
-    A-->>T: "Guardada en el teléfono"
-    Note over W: Waits for network
-    W->>B: Reads the current value on the server
-    alt Server still has the base value
-        W->>B: Sends the mark
-        B-->>W: OK
-        W->>R: Marks it SYNCED
-    else Another phone changed it first
-        W->>R: Keeps the server value
-        W->>P: Saves it in "Marcas reemplazadas"
-        A-->>T: Notice and review panel (BQ 8)
-    else Connection drops
-        W->>R: Stays PENDING, retry with backoff
-    end
+    participant U as Flutter UI
+    participant Q as ScannerViewModel queue
+    participant N as Android OCR workers (max 2)
+    participant P as Dart compute parser
+    U->>Q: Capture pages 1, 2, 3
+    Q->>N: Start pages 1 and 2
+    N->>P: Text geometry for page 2
+    P-->>Q: Page 2 rows (hold)
+    N->>P: Text geometry for page 1
+    P-->>Q: Page 1 rows
+    Q-->>U: Ordered unique rows from pages 1 and 2
+    Q->>N: Read next queued page
+    U->>Q: Review, edit and import
 ```
- 
-### 3.2 Flutter subgroup
 
-**Design decisions.** The Flutter app uses a common Drift/SQLite outbox. Changes are saved locally and sent by a shared sync runtime. Flutter PR #19 is merged; the shared backend contract is in PR #16.
+**Microoptimizations:** Photos are bounded to 2000 pixels and quality 90; at most two pages run at once; duplicate checks use a set. The code marks these with `// # micro opt`. These bounds reduce unnecessary work, but no measured battery or camera speed improvement is claimed.
+
+**Measurement:** On 2026-10-27, the local parser benchmark used 200 synthetic rows, 10 warmups and 100 samples: median **1.723 ms**, p95 **2.819 ms**. It ran in Flutter tests on Windows and excludes camera, OCR and isolate startup. This is a parser measurement, not physical Android performance or a before/after speedup.
+
+**Tests:** Page order, bounded concurrency, duplicates, empty input, failure isolation, cancellation, provisional identifiers and parsing pass locally. Physical camera, memory, smoothness and background scheduling remain pending.
+
+**Code:** [Scanner queue](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/screens/teacher/scan/scanner_viewmodel.dart), [parser and cleanup](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/lib/data/ocr/student_list_scanner.dart), [native Android worker](https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/9f600be2111780a7aebb872cb4e972afa20b4653/android/app/src/main/kotlin/com/example/front_end_flutter/ScannerOcr.kt).
+
+**Local validation (2026-10-27, revision `9f600be`).**
+
+| Check | Result |
+|---|---|
+| Flutter automated tests | 47 passed; scanner, tutorials, hours, attendance, persistence, account isolation and queue leases |
+| Flutter static analysis | No issues found |
+| Backend contract tests | 2 passed; conflict/no-op rules and private aggregate export |
+| Android debug and web release builds | Passed during feature integration |
+
+Tests are local and are not versioned. Physical camera, airplane-mode/reopen, two-phone conflicts, memory and background scheduling have not been tested on a phone. iOS has not been built in this Windows environment.
+
+---
+
 
 ## 6. Caching
  
