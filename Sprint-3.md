@@ -170,7 +170,7 @@ The table keeps the numbering of this page. Rows 1–6 describe Sprint 2; rows 7
 * The admin sees the result in Reportes, "Conflictos", and as a KPI in Resumen.
 **Flutter update (Samuel, matrix BQ15):** `AttendanceConflicts.recordOutcome` writes one stable `attendance_sync` event per operation outcome. A local receipt prevents duplicate metrics after retries. `sent` counts confirmed marks; `conflicts` counts rejected marks. The denominator is `sent + conflicts`, and the rate is `100 * conflicts / (sent + conflicts)`. Pending uploads and validation failures do not count as confirmed outcomes. No outcomes means no rate, not evidence of zero conflicts.
 
-The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and shows errors instead of an empty successful report. **Status:** Implemented in both apps. Kotlin in [PR #50](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/50), Flutter in PR #19 and the backend module `conflictos` in [backend PR #15](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/15). The aggregate `analytics/export` source is a separate endpoint and does not replace this report.
+The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and shows errors instead of an empty successful report. **Status:** Implemented in both apps. Kotlin in [EventosSincronizacion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/telemetria/EventosSincronizacion.kt), Flutter in PR #19 and the backend module [`conflictos`](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/conflictos/index.js). The aggregate `analytics/export` source is a separate endpoint and does not replace this report.
  
 #### BQ 8 (Type 2) — Santiago Quiroz
  
@@ -185,7 +185,7 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
  
 **Implementation:** The sync keeps the last 50 replaced marks on the device (ControlSincronizacion, SharedPreferences). Attendance shows the "Marcas reemplazadas" panel with a "Revisada" button per row. No backend change was needed.
 
-**Status (Kotlin):** Implemented, merged in [PR #50](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/50).
+**Status (Kotlin):** Implemented, merged into main. Code: [ControlSincronizacion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/sync/ControlSincronizacion.kt), [Asistenciascreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/Asistenciascreen.kt).
  
 **Flutter update (Samuel, matrix BQ16):** `AttendanceConflicts` stores the last 50 review entries per account in SQLite metadata. The panel filters by week and institution and shows student, date, sent value, kept value and **Revisada**. Review survives reopening and only acknowledges the notice; it does not overwrite attendance. Rejected operations remain in the outbox history even when the short review list reaches its limit.
 
@@ -205,7 +205,7 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
 
 **Status:** Implemented in Flutter, merged in PR #19. Controller tests cover local versus confirmed saves, failed saves, unknown guides and unique usage counts. 
 
-**Kotlin parity:** The guides in Kotlin were aligned with Flutter by Sebastian Rodriguez ([PR #66](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/66)). The usage summary was added by Santiago Quiroz ([PR #80](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/80)). `UsoGuias` counts started and completed guides per account in SharedPreferences, and Help shows "Tus guías en este dispositivo", the most used guide and "N completadas de M iniciadas". It works offline.
+**Kotlin parity:** The guides in Kotlin were aligned with Flutter by Sebastian Rodriguez ([PR #66](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/66)). The usage summary was added by Santiago Quiroz ([UsoGuias](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/ayuda/UsoGuias.kt), [AyudaSheet](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/ayuda/AyudaSheet.kt)). `UsoGuias` counts started and completed guides per account in SharedPreferences, and Help shows "Tus guías en este dispositivo", the most used guide and "N completadas de M iniciadas". It works offline.
 
 #### BQ 10 (Type 3) — Mateo Cante
  
@@ -274,7 +274,7 @@ The Flutter admin screen uses `GET attendanceConflicts/report?week=...` and show
 * A new backend module `guias` (`GET /tutorials/report?weeks=8`, admin only) counts distinct runs, so a repeated event does not count twice. For each guide it returns the runs, the completed ones, the step where teachers abandon the most and the most skipped steps, split by platform.
 * Kotlin shows it in Reportes, "Guías". Each guide shows its runs, the completion percentage, "Donde más la dejan" with the title of the step and the most skipped step. With fewer than 5 runs it says there is not enough data yet.
 
-**Status:** Implemented in Kotlin and in the backend. The Flutter view is pending (Samuel Charry).
+**Status:** Implemented in Kotlin and in the backend. The Flutter view is pending (Samuel Charry). Code: [guias/resumen.js](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/feature/bq-pasos-guias/functions/guias/resumen.js), [guias/index.js](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/feature/bq-pasos-guias/functions/guias/index.js), [LecturaPasosGuias](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/fix/escaner-duplicados/app/src/main/java/com/enad/enadmovil/screens/admin/LecturaPasosGuias.kt), [ReportePasosGuias](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/fix/escaner-duplicados/app/src/main/java/com/enad/enadmovil/screens/admin/ReportePasosGuias.kt).
 
 ### 2.4 Flutter analytics pipeline
 
@@ -514,7 +514,7 @@ The Flutter layout follows MVVM with repositories. Shared data work uses an outb
  
 #### Strategy: multi-page roster scanning on a dedicated thread pool
  
-**Implemented by:** Santiago Quiroz. **Status:** Implemented, merged into main in [PR #53](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53).
+**Implemented by:** Santiago Quiroz. **Status:** Implemented, merged into main. Code: [HilosOcr](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/ocr/HilosOcr.kt), [ScanViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/scan/ScanViewModel.kt), [FusionFilas](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/domain/parser/FusionFilas.kt).
  
 **Where.** Roster scanner (SF #3), used from Attendance and from "Gestionar estudiantes".
  
@@ -659,7 +659,7 @@ Tests are local and are not versioned. Physical camera, airplane-mode/reopen, tw
 
 #### Strategy: byte-sized LRU cache of scanned page thumbnails
 
-**Implemented by:** Santiago Quiroz. **Status:** Implemented, merged into main in [PR #64](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/64).
+**Implemented by:** Santiago Quiroz. **Status:** Implemented, merged into main. Code: [CacheMiniaturas](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/cache/CacheMiniaturas.kt), [LectorMiniaturas](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/imagen/LectorMiniaturas.kt).
 
 **Where.** Roster scanner (SF #3). Each scanned page shows a thumbnail of its photo in the page list and inside the camera.
 
@@ -755,21 +755,21 @@ Pending: link to the video.
 
 | Delivery | Evidence | Status |
 |---|---|---|
-| Attendance conflicts, BQ 7 and BQ 8 | [PR #50](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/50), [backend PR #15](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/15) | Merged into main |
-| Multi-page scanner on a thread pool | [PR #53](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53) | Merged into main |
-| LRU cache of scanned page thumbnails | [PR #64](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/64) | Merged into main |
+| Attendance conflicts, BQ 7 and BQ 8 | [EventosSincronizacion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/telemetria/EventosSincronizacion.kt), [ControlSincronizacion](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/sync/ControlSincronizacion.kt), [`conflictos`](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/main/functions/conflictos/index.js) | Merged into main |
+| Multi-page scanner on a thread pool | [HilosOcr](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/ocr/HilosOcr.kt), [ScanViewModel](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/scan/ScanViewModel.kt), [FusionFilas](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/domain/parser/FusionFilas.kt) | Merged into main |
+| LRU cache of scanned page thumbnails | [CacheMiniaturas](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/cache/CacheMiniaturas.kt), [LectorMiniaturas](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/data/imagen/LectorMiniaturas.kt) | Merged into main |
 | Guided help aligned with Flutter | [PR #66](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/66) | Merged into main |
 | Next step on Today (SF #10) | [PR #70](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/70) | Merged into main |
 | BQ 10, scan quality | [PR #71](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/71), [backend PR #17](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/17) | Merged into main |
 | BQ 12, assessments by subject and grade | [PR #74](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/74), [backend PR #18](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/18) | Merged into main |
-| Offline notices in Attendance | [PR #77](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/77) | Merged into main |
+| Offline notices in Attendance | [Asistenciascreen](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/screens/teacher/Asistenciascreen.kt) | Merged into main |
 | Days since the last assessment | [PR #78](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/78) | Merged into main |
-| BQ 9 usage summary (Kotlin parity) | [PR #80](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/80) | Merged into main |
-| Blank screen when navigating back twice | [PR #81](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/81) | Merged into main |
+| BQ 9 usage summary (Kotlin parity) | [UsoGuias](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/ayuda/UsoGuias.kt), [AyudaSheet](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/feature/ayuda/AyudaSheet.kt) | Merged into main |
+| Blank screen when navigating back twice | [nav.kt](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/main/app/src/main/java/com/enad/enadmovil/ui/nav/nav.kt) | Merged into main |
 | BQ 11, scan review | [PR #82](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/82), [backend PR #20](https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/20) | Merged into main |
 | Private files for offline lists | [PR #83](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/83) | Merged into main |
 | Parallel startup on Today | [PR #85](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/85) | Merged into main |
-| Duplicate students in the scanner and BQ 13 | [PR #86](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/86) | Open for review |
+| Duplicate students in the scanner and BQ 13 | [CoincidenciaEstudiante](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/fix/escaner-duplicados/app/src/main/java/com/enad/enadmovil/domain/parser/CoincidenciaEstudiante.kt), [EscanerListaSheet](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/fix/escaner-duplicados/app/src/main/java/com/enad/enadmovil/screens/teacher/scan/EscanerListaSheet.kt), [ReportePasosGuias](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/fix/escaner-duplicados/app/src/main/java/com/enad/enadmovil/screens/admin/ReportePasosGuias.kt), [guias/index.js](https://github.com/ISIS3510-202620-Team14/firebase_backend/blob/feature/bq-pasos-guias/functions/guias/index.js) | Open for review |
 
 ### Flutter subgroup
 
