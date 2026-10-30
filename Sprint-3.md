@@ -200,7 +200,6 @@ sequenceDiagram
 
 **Design decisions.** The Flutter app uses a common Drift/SQLite outbox. Changes are saved locally and sent by a shared sync runtime. Flutter PR #19 is merged; the shared backend contract is in PR #16.
 
-
 ## 6. Caching
  
 ### 6.1 Kotlin subgroup
