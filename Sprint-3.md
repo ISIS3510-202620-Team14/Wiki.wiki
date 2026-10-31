@@ -176,6 +176,20 @@ Thumbnail and report caches both use LRU. Their payloads, limits and expiration 
 video link 
 
 
+## 8. Validation and Delivery
+
+### Repository tools
+
+| Evidence | Kotlin team | Flutter team |
+|---|---|---|
+| Public Kanban | Santiago Quiroz, Sebastián Rodríguez, Mateo Cante: [Sprint 3 board](https://github.com/orgs/ISIS3510-202620-Team14/projects/12). | Samuel Charry, Juan Triviño, Isabela Mantilla: [Sprint 3 board](https://github.com/orgs/ISIS3510-202620-Team14/projects/13). Public access verified. |
+| Issues and milestones | [Team Sprint 3 milestone](https://github.com/ISIS3510-202620-Team14/Wiki/milestone/9) tracks shared work. | Samuel Charry: [BQ fixes](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/1), [scanner strategies](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/2), and [feature contributions](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/3) closed. Issue #41 was cancelled, not implemented. |
+| Merged work | Implementation links appear in the feature and strategy tables. | Samuel Charry: [#44][F44], [#49][F49], [#57][F57] are merged and linked to their issues. |
+| Open review | No open PR during this check. | Samuel Charry: backend [#24][B24] is open; [issue #23](https://github.com/ISIS3510-202620-Team14/firebase_backend/issues/23) stays open until merge. |
+| Peer review | Mateo Cante: [review comment on #53](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53#pullrequestreview-5660938975). | Samuel Charry: a submitted teammate PR review is still needed. No teammate PR was open during this check. |
+
+Checked on 30 October 2026. Closed empty milestones do not count as completed implementation. Physical-device tests are separate from local tests and builds.
+
 ### Sprint 2 feedback and changes
 
 | Feedback | Change |
@@ -184,7 +198,7 @@ video link
 | Wrong BQ population | Personal feedback and team-wide metrics are separated; current BQ owners are in section 2. |
 | Flutter SQLite diagram ahead of code | Samuel Charry's outbox is attributed to Sprint 3 [#19][F19]. |
 | Misnamed Strategy pattern | Juan Triviño's interchangeable grouping strategies are linked [#15][F15]. |
-| Weak reviews/public board evidence | Reviews and delivery gaps remain explicit; board visibility is not verified. |
+| Weak reviews/public board evidence | The public Flutter board and repository evidence are linked above. Samuel Charry still needs a teammate PR review. |
 
 [Team matrix][matrix] · [Kotlin repository][krepo] · [Flutter repository][frepo] · [Backend repository][brepo]
 
