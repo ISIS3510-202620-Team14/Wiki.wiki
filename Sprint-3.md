@@ -33,7 +33,7 @@ Hello :)
 | F03 | Planned and worked hours | Sebastián Rodríguez: hours/context [#12][K12], [#52][K52]; Santiago Quiroz: flow integration [#47][K47]. | Juan Triviño: original view [#3][F3] and suggestions [#28][F28]; Samuel Charry: validation and durable save [#18][F18], [#19][F19]. |
 | F04 | Reading and mathematics assessments | Mateo Cante: subject flow [#14][K14], offline evaluations [#89][K89]. | Isabela Mantilla: subject screens [#8][F8]; Samuel Charry: shared local queue [#19][F19]. |
 | F05 | Classification by level | Mateo Cante: classification and timing [#14][K14], [#24][K24]. | Isabela Mantilla: subject flow and timing report [#8][F8], [#26][F26]. |
-| F06 | Groups and members | Sebastián Rodríguez: groups [#26][K26]; Mateo Cante: shared CRUD [backend #3][B3]. | Juan Triviño: groups UI/API [#4][F4], [#11][F11]. |
+| F06 | Groups and members | Sebastián Rodríguez: groups [#26][K26], create-group dialog like Flutter [#95][K95]; Mateo Cante: shared CRUD [backend #3][B3]. | Juan Triviño: groups UI/API [#4][F4], [#11][F11]. |
 | F07 | Rule-based automatic grouping | Sebastián Rodríguez: grouping [#26][K26]. | Juan Triviño: populate eligible students by level, grade and name [#30][F30]. Separate from F27's recommendation. |
 | F08 | ENAd activity catalog and planning | Santiago Quiroz: activity flow [#32][K32]; Sebastián Rodríguez: activity guide [#66][K66]. Legacy custom-activity options still need scope alignment. | Samuel Charry: backend catalog [#17][F17]; Juan Triviño: library cards and visible plan [#34][F34]. |
 | F09 | Teacher profile | Sebastián Rodríguez: Mis datos [#16][K16]; Santiago Quiroz: real profile data [commit][Kprofile]. | Samuel Charry: teacher profile flows [#17][F17]. |
@@ -76,7 +76,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | 2 | T1 | What percentage of attendance marks conflicts between devices, by institution, connectivity and platform?<br>Find competing attendance writes. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#44][F44] |
 | 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz<br>[#22][K22] | Juan Triviño<br>[#40][F40] |
 | 4 | T2 | Which of this teacher's attendance marks were not applied, and what value was kept for each student?<br>Review rejected marks. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#19][F19] |
-| 5 | T2 |  |  |  |
+| 5 | T2 | How many days have passed since each student's last assessment in each subject?<br>Find students who need reassessment. | Sebastián Rodríguez<br>[#78][K78] | Samuel Charry<br>Not implemented in main |
 | 6 | T2 | How many students has the teacher assessed in each subject?<br>Show assessment coverage. | Mateo Cante<br>Earlier code: Santiago Quiroz [#33][K33] | Isabela Mantilla<br>[#50][F50] |
 | 7 | T3 | How long does a teacher take to classify 25 students?<br>Simplify classification. | Mateo Cante<br>[#24][K24] | Isabela Mantilla<br>[#26][F26] |
 | 8 | T3 | Do well-lit, steady photos recognize more rows and fail less? How many use auto capture?<br>Evaluate capture assistance. | Mateo Cante<br>[#71][K71] | Isabela Mantilla<br>[#38][F38] |
@@ -85,7 +85,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | 11 | T4 | Which activity is used most?<br>Prioritize activity content. | Mateo Cante<br>Admin integration: Santiago Quiroz [#48][K48] | Isabela Mantilla<br>[#25][F25] |
 | 12 | T4 | For each grade, how many assessments does each subject have, and which is used least?<br>Support underused subjects. | Sebastián Rodríguez<br>[#74][K74] | Isabela Mantilla<br>[#33][F33] |
 | 13 | T5 | Given the subject and class size, which grouping method is the teacher most likely to choose?<br>Suggest a grouping method. | Sebastián Rodríguez<br>[#26][K26] | Juan Triviño<br>[#15][F15] |
-| 14 | T5 | Which teachers may stop using the app soon, based on declining weekly opens, so the app can encourage them to return?<br>Offer a return-to-task reminder. | Sebastián Rodríguez<br>Not implemented | Juan Triviño<br>[#39][F39] |
+| 14 | T5 | Which teachers may stop using the app soon, based on declining weekly opens, so the app can encourage them to return?<br>Offer a return-to-task reminder. | Sebastián Rodríguez<br>[#93][K93] | Juan Triviño<br>[#39][F39] |
 
 
 **Changes from Sprint 1:** BQ 1 revises original #2; BQ 3 narrows #6 to the teacher; BQ 7 keeps #9; BQ 10 focuses #10 on tutorials; BQ 11–12 keep #11–12; BQ 13–14 correspond to #14–13. Current BQ 2, 4, 5, 6, 8 and 9 are revised questions without an exact original match. See the [original list][sprint1].
@@ -102,7 +102,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | Students, attendance and hours: persist before success; retry pending work. | Santiago Quiroz: attendance [#48][K48]. Sebastián Rodríguez: hours [#52][K52]. | Samuel Charry: SQLite outbox, history and retry [#19][F19]. |
 | Assessments/classification: save work and upload later. | Mateo Cante: pending evaluations and workers [#89][K89]. | Isabela Mantilla: subject flow [#8][F8]; Samuel Charry: shared queue [#19][F19]. |
 | Groups, activity plans and choices: use downloaded data and retain pending changes. | Sebastián Rodríguez: groups [#26][K26]; Santiago Quiroz: activity events [#32][K32]. | Juan Triviño: groups/plans [#24][F24], [#34][F34]; Samuel Charry: shared queue [#19][F19]. |
-| Guides, opens and context: calculate from saved data; allow manual choice when context is unavailable. | Santiago Quiroz: counters [#22][K22], [#80][K80]; Sebastián Rodríguez / Mateo Cante: context [#52][K52], [#70][K70]. | Samuel Charry: guides [#19][F19]; Juan Triviño / Isabela Mantilla: opens/context [#24][F24], [#28][F28], [#29][F29]. |
+| Guides, opens and context: calculate from saved data; allow manual choice when context is unavailable. | Santiago Quiroz: counters [#22][K22], [#80][K80]; Sebastián Rodríguez / Mateo Cante: context [#52][K52], [#70][K70]; Sebastián Rodríguez: BQ 14 from saved opens [#93][K93]. | Samuel Charry: guides [#19][F19]; Juan Triviño / Isabela Mantilla: opens/context [#24][F24], [#28][F28], [#29][F29]. |
 | Scanner: OCR and review work locally; no photo upload required. | Santiago Quiroz / Mateo Cante: OCR and sensors [#53][K53], [#65][K65]. | Samuel Charry / Isabela Mantilla: scanner and sensors [#19][F19], [#31][F31], [#38][F38]. |
 | Reports: show cached data or a clear error. A failed request is not a zero-valued report. | Sebastián Rodríguez: memory cache and BQ 12 file fallback [#49][K49], [#91][K91]. | Juan Triviño: cache [#24][F24]; Isabela Mantilla / Samuel Charry: report integration [#38][F38], [#44][F44]. |
 | Internet drops or response is lost: retain pending work; retry without duplicates. | Santiago Quiroz / Sebastián Rodríguez / Mateo Cante: module-specific workers [#48][K48], [#26][K26], [#89][K89]. | Samuel Charry: stable operation IDs, receipts and retry backoff [#19][F19], [backend #16][B16]. |
@@ -283,6 +283,8 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 [K87]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/87
 [K89]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/89
 [K91]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/91
+[K93]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/93
+[K95]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/95
 [Kprofile]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/commit/1a286b8463d1a0bbeccbb2ee543bf16f6fd8be10
 [Kthumb]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin/blob/f8404c8d3c37ba6738e95e23865cefbf646de7cb/app/src/main/java/com/enad/enadmovil/data/cache/CacheMiniaturas.kt
 [brepo]: https://github.com/ISIS3510-202620-Team14/firebase_backend
