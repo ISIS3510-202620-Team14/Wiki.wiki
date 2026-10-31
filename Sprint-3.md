@@ -52,7 +52,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | ID | Feature / category | Purpose | Kotlin contributions | Flutter contributions |
 |---|---|---|---|---|
 | F17 | Multi-page camera/OCR import — Sensor + Smart | Read paper rosters locally; review rows before importing identification. Attendance is marked separately. | Santiago Quiroz: [#20][K20], [#53][K53], duplicate handling [#86][K86]. | Samuel Charry: [#9][F9], [#19][F19], cache/cleanup [#49][F49], geometry validation [#57][F57]; Isabela Mantilla: capture/review telemetry [#38][F38]. |
-| F18 | Light/motion assisted capture — Sensor | Hints, torch and optional steady-phone auto capture. | Mateo Cante: [#65][K65], [#71][K71]. | Isabela Mantilla: [#31][F31], [#38][F38]; Samuel Charry: failed sensor readings [#57][F57]. |
+| F18 | Light/motion assisted capture — Sensor | Hints, torch and optional steady-phone auto capture. | Mateo Cante: [#65][K65], [#71][K71]. | Isabela Mantilla: [#31][F31], [#38][F38]; Samuel Charry: failed sensor readings [#57][F57]; Juan Triviño: send only changed sensor readings and split focus from exposure on tap [#61][F61] (in review). |
 | F19 | Personal tutorial summary — BQ T2 | Started/completed guides and most-used guide, for this account on this device. | Santiago Quiroz: [#80][K80]; Sebastián Rodríguez: underlying guides [#66][K66]. | Samuel Charry: [#19][F19], damaged-event handling [#57][F57]. |
 | F20 | Replaced attendance marks — BQ T2 | Sent/kept values, student/date and Reviewed action. | Santiago Quiroz: [#50][K50]. | Samuel Charry: [#19][F19]. |
 | F21 | Weekly opens — BQ T2 | Teacher's personal weekly usage. | Santiago Quiroz: [#22][K22]. | Juan Triviño: [#24][F24], [#40][F40]. |
@@ -62,8 +62,8 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | F25 | Suggested hours — Context-aware | Use presence and attendance, cap to planned hours, allow correction. | Sebastián Rodríguez: [#52][K52], [backend #11][B11]. | Juan Triviño: [#28][F28]; Isabela Mantilla: context fixes [#29][F29]. |
 | F26 | Next task on Today — Context-aware | Suggest a task from schedule and completed work. | Mateo Cante: [#70][K70]. | Juan Triviño: [#28][F28]; Isabela Mantilla: [#29][F29]. |
 | F27 | Grouping-method recommendation — Smart / BQ T5 | Suggest automatic/manual from comparable past choices; teacher can override. | Sebastián Rodríguez: [#26][K26]. | Juan Triviño: [#10][F10], [#15][F15], [backend #8][B8]. |
-| F28 | Registration and login — Auth | Firebase session, role and authorized institutions. | Santiago Quiroz: [#19][K19]; Mateo Cante: institutions [#23][K23]. | Samuel Charry: [#1][F1], [#19][F19], analytics isolation [#57][F57]; Isabela Mantilla: forms/accessibility [#32][F32]. |
-| F29 | Brevo welcome email — External service | Backend requests email after signup; email failure does not undo account creation. | Mateo Cante: backend client/template [backend #9][B9], [commit][Bbrevo]. | Isabela Mantilla: feedback [#27][F27]; Samuel Charry: provider acceptance versus delivery [#57][F57]. |
+| F28 | Registration and login — Auth | Firebase session, role and authorized institutions. | Santiago Quiroz: [#19][K19]; Mateo Cante: institutions [#23][K23]. | Samuel Charry: [#1][F1], [#19][F19], analytics isolation [#57][F57]; Isabela Mantilla: forms/accessibility [#32][F32]; Juan Triviño: faster first session with bounded parallel student downloads [#62][F62] (in review). |
+| F29 | Brevo welcome email — External service | Backend requests email after signup; email failure does not undo account creation. | Mateo Cante: backend client/template [backend #9][B9], [commit][Bbrevo]. | Isabela Mantilla: feedback [#27][F27]; Samuel Charry: provider acceptance versus delivery [#57][F57]; Juan Triviño: retry the email once on temporary Brevo failures [backend #26][B26] (in review). |
 
 
 ## 2. Business Questions
@@ -72,9 +72,9 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 
 | BQ | Type | Question / purpose | Kotlin owner and evidence | Flutter owner and evidence |
 |---|---|---|---|---|
-| 1 | T1 | What percentage of grouping sessions takes more than 24 hours to sync or ends in error?<br>Find delivery failures. | Sebastián Rodríguez<br>[#21][K21] | Juan Triviño<br>[#24][F24] |
+| 1 | T1 | What percentage of grouping sessions takes more than 24 hours to sync or ends in error?<br>Find delivery failures. | Sebastián Rodríguez<br>[#21][K21] | Juan Triviño<br>[#24][F24], [#40][F40] |
 | 2 | T1 | What percentage of attendance marks conflicts between devices, by institution, connectivity and platform?<br>Find competing attendance writes. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#44][F44] |
-| 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz<br>[#22][K22] | Juan Triviño<br>[#40][F40] |
+| 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz<br>[#22][K22] | Juan Triviño<br>[#24][F24], [#40][F40] |
 | 4 | T2 | Which of this teacher's attendance marks were not applied, and what value was kept for each student?<br>Review rejected marks. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#19][F19] |
 | 5 | T2 | How many days have passed since each student's last assessment in each subject?<br>Find students who need reassessment. | Sebastián Rodríguez<br>[#78][K78] | Samuel Charry<br>Not implemented in main |
 | 6 | T2 | How many students has the teacher assessed in each subject?<br>Show assessment coverage. | Mateo Cante<br>Earlier code: Santiago Quiroz [#33][K33] | Isabela Mantilla<br>[#50][F50] |
@@ -84,7 +84,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | 10 | T3 | At which tutorial steps do teachers leave most, and which optional steps do they skip?<br>Improve tutorial steps. | Santiago Quiroz<br>[#87][K87] | Samuel Charry<br>[#44][F44]; needs backend [#24][B24] |
 | 11 | T4 | Which activity is used most?<br>Prioritize activity content. | Mateo Cante<br>Admin integration: Santiago Quiroz [#48][K48] | Isabela Mantilla<br>[#25][F25] |
 | 12 | T4 | For each grade, how many assessments does each subject have, and which is used least?<br>Support underused subjects. | Sebastián Rodríguez<br>[#74][K74] | Isabela Mantilla<br>[#33][F33] |
-| 13 | T5 | Given the subject and class size, which grouping method is the teacher most likely to choose?<br>Suggest a grouping method. | Sebastián Rodríguez<br>[#26][K26] | Juan Triviño<br>[#15][F15] |
+| 13 | T5 | Given the subject and class size, which grouping method is the teacher most likely to choose?<br>Suggest a grouping method. | Sebastián Rodríguez<br>[#26][K26] | Juan Triviño<br>[#10][F10], [#15][F15], [backend #8][B8] |
 | 14 | T5 | Which teachers may stop using the app soon, based on declining weekly opens, so the app can encourage them to return?<br>Offer a return-to-task reminder. | Sebastián Rodríguez<br>[#93][K93] | Juan Triviño<br>[#39][F39] |
 
 
@@ -153,6 +153,7 @@ flowchart LR
 | Sync: one active cycle, up to four independent sends. | Santiago Quiroz: coroutine semaphores [#48][K48]. | Samuel Charry: queue lease and per-record order [#19][F19]. |
 | Background uploads must not compete with foreground saves. | Santiago Quiroz / Sebastián Rodríguez / Mateo Cante: WorkManager jobs [#48][K48], [#26][K26], [#89][K89]. | Samuel Charry: Android worker shares the queue lease [#19][F19]. |
 | Independent startup reads should run together. | Sebastián Rodríguez: parallel GPS/catalog reads [#85][K85]. | Isabela Mantilla: parallel session reads [#32][F32], based on Juan Triviño's context work [#28][F28]. |
+| First session download should not wait for one request per student at a time. | Not applicable: Kotlin downloads by module. | Juan Triviño: six bounded workers for student records [#62][F62] (in review). |
 | Sensor callbacks should keep capture state current. | Mateo Cante: sensor flow [#65][K65]. | Isabela Mantilla: sampling/integration [#38][F38]; Samuel Charry: invalid readings and subscriptions [#57][F57]. |
 
 Four network requests are async concurrency, not four CPU threads. Web compute does not guarantee a separate CPU isolate.
@@ -185,7 +186,7 @@ Thumbnail and report caches both use LRU. Their payloads, limits and expiration 
 | Public Kanban | Santiago Quiroz, Sebastián Rodríguez, Mateo Cante: [Sprint 3 board](https://github.com/orgs/ISIS3510-202620-Team14/projects/12). | Samuel Charry, Juan Triviño, Isabela Mantilla: [Sprint 3 board](https://github.com/orgs/ISIS3510-202620-Team14/projects/13). Public access verified. |
 | Issues and milestones | [Team Sprint 3 milestone](https://github.com/ISIS3510-202620-Team14/Wiki/milestone/9) tracks shared work. | Samuel Charry: [BQ fixes](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/1), [scanner strategies](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/2), and [feature contributions](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/3) closed. Issue #41 was cancelled, not implemented. |
 | Merged work | Implementation links appear in the feature and strategy tables. | Samuel Charry: [#44][F44], [#49][F49], [#57][F57] are merged and linked to their issues. |
-| Open review | No open PR during this check. | Samuel Charry: backend [#24][B24] is open; [issue #23](https://github.com/ISIS3510-202620-Team14/firebase_backend/issues/23) stays open until merge. |
+| Open review | No open PR during this check. | Samuel Charry: backend [#24][B24] is open; [issue #23](https://github.com/ISIS3510-202620-Team14/firebase_backend/issues/23) stays open until merge. Juan Triviño: [#61][F61], [#62][F62] and backend [#26][B26] are open; after #26 merges only the `register` function is redeployed. |
 | Peer review | Mateo Cante: [review comment on #53](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53#pullrequestreview-5660938975). | Samuel Charry: a submitted teammate PR review is still needed. No teammate PR was open during this check. |
 
 Checked on 30 October 2026. Closed empty milestones do not count as completed implementation. Physical-device tests are separate from local tests and builds.
@@ -213,6 +214,7 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 [B20]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/20
 [B21]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/21
 [B24]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/24
+[B26]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/26
 [B3]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/3
 [B8]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/8
 [B9]: https://github.com/ISIS3510-202620-Team14/firebase_backend/pull/9
@@ -246,6 +248,8 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 [F49]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/49
 [F50]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/50
 [F57]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/57
+[F61]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/61
+[F62]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/62
 [F8]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/8
 [F9]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/9
 [Fdb]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/00b30a906c210a6020bfb1985ff063886579d9b7/lib/data/local/offline_database.dart
