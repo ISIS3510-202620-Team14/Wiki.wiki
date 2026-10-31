@@ -113,8 +113,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | Internet drops or response is lost: retain pending work; retry without duplicates. | Santiago Quiroz / Sebastián Rodríguez / Mateo Cante: module-specific workers [#48][K48], [#26][K26], [#89][K89]. | Samuel Charry: stable operation IDs, receipts and retry backoff [#19][F19], [backend #16][B16]. |
 | Conflicting attendance: keep the server value and show the rejected local mark. | Santiago Quiroz: client-side base comparison [#50][K50]. Atomic race check still needed. | Samuel Charry: transactional version checks and review history [#19][F19], [backend #16][B16]. |
 | Failed refresh/account change: preserve work without exposing another user's data. | Sebastián Rodríguez: user-specific saved files [#83][K83]; Santiago Quiroz: sync metadata needs account-change testing. | Samuel Charry: UID-scoped queue and complete-snapshot replacement [#19][F19]. |
-
-Android WorkManager schedules background attempts; the OS controls timing. Flutter also retries on save, reconnection and resume. One check means saved locally; two mean confirmed by Firebase. Physical checks are listed in section 8.
+| Saved-list notice: tell the teacher when the evaluation screen shows saved data, with a refresh button, and how many changes wait to be sent. | Sebastián Rodríguez: AvisoDatosGuardados on the evaluation and classification screens [#91][K91]. | Isabela Mantilla: OfflineNotice reading the shared outbox count and download state; same saved-list text as Kotlin [#64][F64]. |
 
 ## 5. Local Storage
 
@@ -126,6 +125,7 @@ Android WorkManager schedules background attempts; the OS controls timing. Flutt
 | Small counters/settings and conflict-review state. | Santiago Quiroz: attendance/guide preferences [#50][K50], [#80][K80]. Mateo Cante: capture settings/pending evaluations [#65][K65], [#89][K89]. | Juan Triviño: opens/grouping/context preferences [#24][F24], [#28][F28]. Isabela Mantilla: capture setting [#31][F31]. Samuel Charry: SQLite conflict metadata [#19][F19]. |
 | Saved responses support reads without internet. | Sebastián Rodríguez: private JSON files with timestamps [#83][K83], [#91][K91]. | Samuel Charry: downloaded snapshot and migration of old hours/drafts [#19][F19]. |
 | Temporary photos support OCR, then need cleanup. | Santiago Quiroz: scanner resources [#53][K53]. | Samuel Charry: late-capture cleanup [#49][F49]; Isabela Mantilla: camera integration [#31][F31]. |
+| Show when the saved list was downloaded, in Colombia time and with the same wording as Kotlin. | Sebastián Rodríguez: DatosGuardados timestamps for the saved lists [#91][K91]. | Isabela Mantilla: SavedData.when over the downloadedAt already stored in SQLite [#58][F58]. |
 
 **Architecture:** screens → ViewModels → repositories → local storage / Firebase. Kotlin uses Room and module-specific workers. Flutter uses the shared SQLite outbox. Samuel Charry's SQLite work was added in Sprint 3, correcting the earlier Sprint 2 diagram.
 
@@ -159,7 +159,7 @@ flowchart LR
 | Background uploads must not compete with foreground saves. | Santiago Quiroz / Sebastián Rodríguez / Mateo Cante: WorkManager jobs [#48][K48], [#26][K26], [#89][K89]. | Samuel Charry: Android worker shares the queue lease [#19][F19]. |
 | Independent startup reads should run together. | Sebastián Rodríguez: parallel GPS/catalog reads [#85][K85]. | Isabela Mantilla: parallel session reads [#32][F32], based on Juan Triviño's context work [#28][F28]. |
 | First session download should not wait for one request per student at a time. | Not applicable: Kotlin downloads by module. | Juan Triviño: six bounded workers for student records [#62][F62]. |
-| Sensor callbacks should keep capture state current. | Mateo Cante: sensor flow [#65][K65]. | Isabela Mantilla: sampling/integration [#38][F38]; Samuel Charry: invalid readings and subscriptions [#57][F57]. |
+| Sensor callbacks should keep capture state current without repainting the camera on every event. | Mateo Cante: sensor flow with conflate [#65][K65]. | Isabela Mantilla: sampling/integration [#38][F38]; keep only the latest reading and repaint when the light level or steadiness changes [#59][F59]. Samuel Charry: invalid readings and subscriptions [#57][F57]; Juan Triviño: send only changed readings [#61][F61]. |
 
 Four network requests are async concurrency, not four CPU threads. Web compute does not guarantee a separate CPU isolate.
 
@@ -174,10 +174,11 @@ Four network requests are async concurrency, not four CPU threads. Web compute d
 | Reuse shared cache in scan/review/assessment reports. | Mateo Cante: report integration [#71][K71], [#82][K82]. | Isabela Mantilla: report integration [#33][F33], [#38][F38]. |
 | Network-first with saved-response fallback; show data age. | Sebastián Rodríguez: student lists/BQ 12 files [#83][K83], [#91][K91]. | Samuel Charry: shared local-first snapshot [#19][F19]. Isabela Mantilla: BQ 12 file-fallback parity still missing. |
 | Avoid repeated context reads during one screen load. | Sebastián Rodríguez: downloaded context [#52][K52]. | Isabela Mantilla: 30-second repository reuse [#29][F29], based on Juan Triviño [#28][F28]. |
+| Student progress cache: two-minute memory cache per user, cleared when an evaluation is saved, the outbox changes or a download replaces the data. | Sebastián Rodríguez: memory cache [#49][K49]. | Isabela Mantilla: ProgressCache on the shared MemoryCache [#63][F63]. |
 
 Thumbnail and report caches both use LRU. Their payloads, limits and expiration differ; instructor confirmation is still needed before counting them as different individual strategies.
 
-## 9. Ethics
+## 8. Ethics
 
 [Ethics video](https://www.youtube.com/watch?v=YTIc_UWit-A)
 
@@ -253,8 +254,12 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 [F49]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/49
 [F50]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/50
 [F57]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/57
+[F58]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/58
+[F59]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/59
 [F61]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/61
 [F62]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/62
+[F63]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/63
+[F64]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/64
 [F8]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/8
 [F9]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/9
 [Fdb]: https://github.com/ISIS3510-202620-Team14/front_end_flutter/blob/00b30a906c210a6020bfb1985ff063886579d9b7/lib/data/local/offline_database.dart
