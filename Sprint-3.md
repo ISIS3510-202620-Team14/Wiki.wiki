@@ -57,7 +57,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | F20 | Replaced attendance marks — BQ T2 | Sent/kept values, student/date and Reviewed action. | Santiago Quiroz: [#50][K50]. | Samuel Charry: [#19][F19]. |
 | F21 | Weekly opens — BQ T2 | Teacher's personal weekly usage. | Santiago Quiroz: [#22][K22]. | Juan Triviño: [#24][F24], [#40][F40]. |
 | F22 | Subject classification progress — BQ T2 | Assessed-student counts and percentage per subject. | Mateo Cante: matrix owner; Santiago Quiroz: earlier implementation [#33][K33]. | Isabela Mantilla: parity and calculation reuse [#50][F50]. |
-| F23 | Days since last assessment — BQ T2 | Identify students needing another assessment. | Sebastián Rodríguez: [#78][K78]. Matrix owner still unconfirmed. | Samuel Charry: assigned; not implemented in main. |
+| F23 | Days since last assessment — BQ T2 | Identify students needing another assessment. | Sebastián Rodríguez: [#78][K78]. | Samuel Charry: assigned; not implemented in main. |
 | F24 | Session suggestion — Context-aware | Suggest institution/group using location and schedule; teacher confirms. | Sebastián Rodríguez: [#25][K25], [#52][K52]. | Juan Triviño: [#28][F28]; Isabela Mantilla: presence refresh [#29][F29]; Samuel Charry: stale/invalid GPS checks [#57][F57]. |
 | F25 | Suggested hours — Context-aware | Use presence and attendance, cap to planned hours, allow correction. | Sebastián Rodríguez: [#52][K52], [backend #11][B11]. | Juan Triviño: [#28][F28]; Isabela Mantilla: context fixes [#29][F29]. |
 | F26 | Next task on Today — Context-aware | Suggest a task from schedule and completed work. | Mateo Cante: [#70][K70]. | Juan Triviño: [#28][F28]; Isabela Mantilla: [#29][F29]. |
@@ -199,6 +199,8 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 | Flutter SQLite diagram ahead of code | Samuel Charry's outbox is attributed to Sprint 3 [#19][F19]. |
 | Misnamed Strategy pattern | Juan Triviño's interchangeable grouping strategies are linked [#15][F15]. |
 | Weak reviews/public board evidence | The public Flutter board and repository evidence are linked above. Samuel Charry still needs a teammate PR review. |
+| Context-aware suggestion | Kotlin suggests institutions instead of buildings and adds suggested hours [#52][K52]. |
+| Grouping recommendation | Kotlin shows it in the new group dialog, like Flutter [#95][K95]. |
 
 [Team matrix][matrix] · [Kotlin repository][krepo] · [Flutter repository][frepo] · [Backend repository][brepo]
 
