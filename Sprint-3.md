@@ -1,18 +1,15 @@
 # ENAd Móvil — Sprint 3
 
-Hello :)
-
-
 ## Contents
-
-1. [Features](#1-features)
-2. [Business Questions](#2-business-questions)
-3. [Eventual Connectivity](#3-eventual-connectivity)
-4. [Local Storage](#4-local-storage)
-5. [Concurrency](#5-concurrency)
-6. [Caching](#6-caching)
-7. [Ethics](#7-ethics)
-8. [Validation and Delivery](#8-validation-and-delivery)
+1. [Credentials](#1-credentials)
+2. [Features](#2-features)
+3. [Business Questions](#3-business-questions)
+4. [Eventual Connectivity](#4-eventual-connectivity)
+5. [Local Storage](#5-local-storage)
+6. [Concurrency](#6-concurrency)
+7. [Caching](#7-caching)
+8. [Ethics](#8-ethics)
+9. [Validation and Delivery](#9-validation-and-delivery)
 
 | Kotlin team | Flutter team |
 |---|---|
@@ -20,10 +17,19 @@ Hello :)
 | Sebastián Rodríguez — [SebasRodriT](https://github.com/SebasRodriT) | Juan Triviño — [Juanesillo](https://github.com/Juanesillo) |
 | Mateo Cante — [mateo-1046](https://github.com/mateo-1046) | Isabela Mantilla — [imantilla20](https://github.com/imantilla20) |
 
-## 1. Features
+## 1. Credentials 
+Profesor Credentials:
+User: docente@enad.test 
+Password: docente123
+
+Admin Credentials:
+User: admin@enad-movil.test
+Password: Enad-CImjrIEfKrvq
+
+## 2. Features
 
 
-### 1.1 Normal features
+### 2.1 Normal features
 
 
 | ID | Feature | Kotlin contributions | Flutter contributions |
@@ -45,7 +51,7 @@ Hello :)
 | F15 | Activity use and assessments by grade/subject | Mateo Cante: activity owner in matrix; Sebastián Rodríguez: assessment report [#74][K74]. | Isabela Mantilla: activity ranking [#12][F12], [#25][F25], and assessment report [#33][F33]. |
 | F16 | Tutorial abandonment and skipped steps | Santiago Quiroz: [#87][K87], [backend #21][B21]. | Samuel Charry: [#44][F44]; versioned report depends on open [backend #24][B24]. |
 
-### 1.2 Special features
+### 2.2 Special features
 
 F19 is an extra personal-feedback feature, not another question in the 14-BQ list.
 
@@ -66,9 +72,8 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | F29 | Brevo welcome email — External service | Backend requests email after signup; email failure does not undo account creation. | Mateo Cante: backend client/template [backend #9][B9], [commit][Bbrevo]. | Isabela Mantilla: feedback [#27][F27]; Samuel Charry: provider acceptance versus delivery [#57][F57]; Juan Triviño: retry the email once on temporary Brevo failures [backend #26][B26] (in review). |
 
 
-## 2. Business Questions
+## 3. Business Questions
 
-**14 questions: T1 = 2, T2 = 4, T3 = 4, T4 = 2, T5 = 2.** IDs follow the matrix, not old PR titles.
 
 | BQ | Type | Question / purpose | Kotlin owner and evidence | Flutter owner and evidence |
 |---|---|---|---|---|
@@ -92,7 +97,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 
 **Sprint 2 correction:** library-versus-own-activities is retired because the scope uses ENAd activities. F19 measures one teacher's tutorial use, not a percentage of all teachers. Current owners are listed above.
 
-## 3. Eventual Connectivity
+## 4. Eventual Connectivity
 
 **NF4 — Offline-first with an outbox.** Save on the phone, then upload. A local save is not a server confirmation.
 
@@ -111,7 +116,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 
 Android WorkManager schedules background attempts; the OS controls timing. Flutter also retries on save, reconnection and resume. One check means saved locally; two mean confirmed by Firebase. Physical checks are listed in section 8.
 
-## 4. Local Storage
+## 5. Local Storage
 
 **NF1 — Durable storage.** Keep records and pending work after the app closes.
 
@@ -142,7 +147,7 @@ flowchart LR
     FW --> B
 ```
 
-## 5. Concurrency
+## 6. Concurrency
 
 **NF3 — Bounded processing.** Keep expensive scanner work away from the UI and limit simultaneous jobs.
 
@@ -158,7 +163,7 @@ flowchart LR
 
 Four network requests are async concurrency, not four CPU threads. Web compute does not guarantee a separate CPU isolate.
 
-## 6. Caching
+## 7. Caching
 
 **NF2 — Thumbnail LRU cache.** Reuse small previews instead of decoding full photos repeatedly.
 
@@ -172,12 +177,12 @@ Four network requests are async concurrency, not four CPU threads. Web compute d
 
 Thumbnail and report caches both use LRU. Their payloads, limits and expiration differ; instructor confirmation is still needed before counting them as different individual strategies.
 
-## 7. Ethics
+## 9. Ethics
 
 [Ethics video](https://www.youtube.com/watch?v=YTIc_UWit-A)
 
 
-## 8. Validation and Delivery
+## 9. Validation and Delivery
 
 ### Repository tools
 
