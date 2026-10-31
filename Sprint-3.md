@@ -1,6 +1,7 @@
 # ENAd Móvil — Sprint 3
 
-Features and owners follow the [team matrix][matrix]. Names are repeated in each section so **Ctrl+F** shows each person's work. PR links show implementation evidence; open work is listed in section 8.
+Hello :)
+
 
 ## Contents
 
@@ -75,7 +76,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | 2 | T1 | What percentage of attendance marks conflicts between devices, by institution, connectivity and platform?<br>Find competing attendance writes. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#44][F44] |
 | 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz<br>[#22][K22] | Juan Triviño<br>[#40][F40] |
 | 4 | T2 | Which of this teacher's attendance marks were not applied, and what value was kept for each student?<br>Review rejected marks. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#19][F19] |
-| 5 | T2 | How many days have passed since each student was last assessed in each subject?<br>Find students needing reassessment. | Unconfirmed in matrix; implementation: Sebastián Rodríguez<br>[#78][K78] | Samuel Charry<br>Not implemented |
+| 5 | T2 |  |  |  |
 | 6 | T2 | How many students has the teacher assessed in each subject?<br>Show assessment coverage. | Mateo Cante<br>Earlier code: Santiago Quiroz [#33][K33] | Isabela Mantilla<br>[#50][F50] |
 | 7 | T3 | How long does a teacher take to classify 25 students?<br>Simplify classification. | Mateo Cante<br>[#24][K24] | Isabela Mantilla<br>[#26][F26] |
 | 8 | T3 | Do well-lit, steady photos recognize more rows and fail less? How many use auto capture?<br>Evaluate capture assistance. | Mateo Cante<br>[#71][K71] | Isabela Mantilla<br>[#38][F38] |
@@ -86,7 +87,6 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | 13 | T5 | Given the subject and class size, which grouping method is the teacher most likely to choose?<br>Suggest a grouping method. | Sebastián Rodríguez<br>[#26][K26] | Juan Triviño<br>[#15][F15] |
 | 14 | T5 | Which teachers may stop using the app soon, based on declining weekly opens, so the app can encourage them to return?<br>Offer a return-to-task reminder. | Sebastián Rodríguez<br>Not implemented | Juan Triviño<br>[#39][F39] |
 
-**Key rules:** BQ 2 uses conflicts / (confirmed + conflicts). BQ 5 counts days in Colombia time. BQ 10 counts unique tutorial runs by platform/version. BQ 13 needs at least three similar grouping events. BQ 14 compares the last full week's opens with the previous three weeks; insufficient history gives no prediction.
 
 **Changes from Sprint 1:** BQ 1 revises original #2; BQ 3 narrows #6 to the teacher; BQ 7 keeps #9; BQ 10 focuses #10 on tutorials; BQ 11–12 keep #11–12; BQ 13–14 correspond to #14–13. Current BQ 2, 4, 5, 6, 8 and 9 are revised questions without an exact original match. See the [original list][sprint1].
 
@@ -173,40 +173,10 @@ Thumbnail and report caches both use LRU. Their payloads, limits and expiration 
 
 ## 7. Ethics
 
-| Kotlin contribution | Flutter contribution |
-|---|---|
-| Santiago Quiroz: conflict notices and teacher review before import [#50][K50], [#86][K86]. | Samuel Charry: honest local/server save states and guided tasks [#19][F19], [#57][F57]. |
-| Sebastián Rodríguez: private files and no location history [#52][K52], [#83][K83]. | Juan Triviño: explain recommendations and allow dismissal/override [#15][F15], [#39][F39]. |
-| Mateo Cante: measure scan quality with counts, not student names [#71][K71], [#82][K82]. | Isabela Mantilla: aggregated reports for content support, not rankings of children [#25][F25], [#33][F33], [#38][F38]. |
+video link 
 
-Bounded processing, local OCR and caching aim to reduce unnecessary work and support older phones. Battery savings have not been measured. The ethics script exists; Isabela Mantilla coordinates the final recording. Consent, retention and shared-device policies still need foundation agreement.
 
-## 8. Validation and Delivery
-
-Evidence reviewed on **30 October 2026**. This edit changes documentation only.
-
-| Kotlin evidence | Flutter evidence |
-|---|---|
-| Santiago Quiroz: scanner/cache/duplicates merged [#53][K53], [#64][K64], [#86][K86]. | Samuel Charry: 83 local tests, clean analysis, Android debug/web builds at commit 54c0608 [#57][F57]. |
-| Sebastián Rodríguez: recency tests [#78][K78] and one reported phone-startup observation [#85][K85]. | Juan Triviño: re-engagement rule and report parity [#39][F39], [#40][F40]. |
-| Mateo Cante: offline evaluations merged [#89][K89]. | Isabela Mantilla: scan/report integration and subject progress [#38][F38], [#50][F50]. |
-
-### Delivery checks
-
-| Item | Kotlin owner / status | Flutter owner / status |
-|---|---|---|
-| BQ 5: assessment recency | Sebastián Rodríguez implemented it [#78][K78]; matrix owner still unconfirmed. | Samuel Charry: not implemented in main. |
-| BQ 14: re-engagement | Sebastián Rodríguez: equivalent not found. | Juan Triviño: merged [#39][F39]; real multi-week trial pending. |
-| Tutorial report contract | Santiago Quiroz: existing report [#87][K87]. | Samuel Charry: backend [#24][B24] needs merge/deployment for versioned Flutter steps. |
-| BQ 12: offline saved report | Sebastián Rodríguez: merged file fallback [#91][K91]. | Isabela Mantilla: file-fallback parity missing. |
-| Two phones / account changes | Santiago Quiroz: atomic conflict and account-isolation checks pending. | Samuel Charry: local tests pass; physical two-phone test pending. |
-| Physical offline tests | Santiago Quiroz: sync; Sebastián Rodríguez: groups/context; Mateo Cante: assessments. | Samuel Charry: sync; Juan Triviño: groups/context; Isabela Mantilla: assessments. |
-| Ethics video / installation links | Santiago Quiroz, Sebastián Rodríguez, Mateo Cante: final links not verified. | Samuel Charry, Juan Triviño, Isabela Mantilla: final links not verified. |
-| Peer reviews | Mateo Cante: [commented on Santiago Quiroz's scanner PR](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53#pullrequestreview-5660938975). | No submitted reviews in sampled PRs by Samuel Charry (#19, #44, #49, #57), Juan Triviño (#24, #39), Isabela Mantilla (#33, #38, #50). |
-
-Physical test: **airplane mode → save → close → reopen → reconnect**, then check retained data, true status and no duplicate upload. Also test camera/GPS/background behavior. Android/web builds do not prove this; iOS was not built in the Windows run.
-
-### Sprint 2 feedback
+### Sprint 2 feedback and changes
 
 | Feedback | Change |
 |---|---|
