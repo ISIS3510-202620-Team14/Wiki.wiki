@@ -173,7 +173,7 @@ Thumbnail and report caches both use LRU. Their payloads, limits and expiration 
 
 ## 7. Ethics
 
-video link 
+[Ethics video](https://www.youtube.com/watch?v=YTIc_UWit-A)
 
 
 ## 8. Validation and Delivery
