@@ -81,7 +81,7 @@ F19 is an extra personal-feedback feature, not another question in the 14-BQ lis
 | 2 | T1 | What percentage of attendance marks conflicts between devices, by institution, connectivity and platform?<br>Find competing attendance writes. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#44][F44] |
 | 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz<br>[#22][K22] | Juan Triviño<br>[#24][F24], [#40][F40] |
 | 4 | T2 | Which of this teacher's attendance marks were not applied, and what value was kept for each student?<br>Review rejected marks. | Santiago Quiroz<br>[#50][K50] | Samuel Charry<br>[#19][F19] |
-| 5 | T2 | How many days have passed since each student's last assessment in each subject?<br>Find students who need reassessment. | Sebastián Rodríguez<br>[#78][K78] | Samuel Charry<br>Not implemented in main |
+| 5 | T2 | How many days have passed since each student's last assessment in each subject?<br>Find students who need reassessment. | Sebastián Rodríguez<br>[#78][K78] |  |
 | 6 | T2 | How many students has the teacher assessed in each subject?<br>Show assessment coverage. | Mateo Cante<br>Earlier code: Santiago Quiroz [#33][K33] | Isabela Mantilla<br>[#50][F50] |
 | 7 | T3 | How long does a teacher take to classify 25 students?<br>Simplify classification. | Mateo Cante<br>[#24][K24] | Isabela Mantilla<br>[#26][F26] |
 | 8 | T3 | Do well-lit, steady photos recognize more rows and fail less? How many use auto capture?<br>Evaluate capture assistance. | Mateo Cante<br>[#71][K71] | Isabela Mantilla<br>[#38][F38] |
@@ -193,9 +193,9 @@ Thumbnail and report caches both use LRU. Their payloads, limits and expiration 
 | Issues and milestones | [Team Sprint 3 milestone](https://github.com/ISIS3510-202620-Team14/Wiki/milestone/9) tracks shared work. | Samuel Charry: [BQ fixes](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/1), [scanner strategies](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/2), and [feature contributions](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestone/3) closed. Issue #41 was cancelled, not implemented. Isabela Mantilla assigned issues and closed milestone |
 | Merged work | Implementation links appear in the feature and strategy tables. | Samuel Charry: [#44][F44], [#49][F49], [#57][F57] are merged and linked to their issues. Isabela Mantilla merged PR's done by Juan Triviño and Samuel Charry|
 | Open review | No open PR during this check. | Samuel Charry: backend [#24][B24] is open; [issue #23](https://github.com/ISIS3510-202620-Team14/firebase_backend/issues/23) stays open until merge. Juan Triviño: [#61][F61] and [#62][F62] are merged; backend [#26][B26] is open, and after it merges only the `register` function is redeployed. |
-| Peer review | Mateo Cante: [review comment on #53](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53#pullrequestreview-5660938975). | Samuel Charry: a submitted teammate PR review is still needed. No teammate PR was open during this check. |
+| Peer review | Mateo Cante: [review comment on #53](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/53#pullrequestreview-5660938975). |  |
 
-Checked on 30 October 2026. Closed empty milestones do not count as completed implementation. Physical-device tests are separate from local tests and builds.
+
 
 ### Sprint 2 feedback and changes
 
@@ -205,7 +205,7 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 | Wrong BQ population | Personal feedback and team-wide metrics are separated; current BQ owners are in section 2. |
 | Flutter SQLite diagram ahead of code | Samuel Charry's outbox is attributed to Sprint 3 [#19][F19]. |
 | Misnamed Strategy pattern | Juan Triviño's interchangeable grouping strategies are linked [#15][F15]. |
-| Weak reviews/public board evidence | The public Flutter board and repository evidence are linked above. Samuel Charry still needs a teammate PR review. |
+| Weak reviews/public board evidence |  |
 | Context-aware suggestion | Kotlin suggests institutions instead of buildings and adds suggested hours [#52][K52]. |
 | Grouping recommendation | Kotlin shows it in the new group dialog, like Flutter [#95][K95]. |
 
@@ -308,3 +308,5 @@ Checked on 30 October 2026. Closed empty milestones do not count as completed im
 [krepo]: https://github.com/ISIS3510-202620-Team14/front_end_kotlin
 [matrix]: https://docs.google.com/spreadsheets/d/1bxyZeCtae2iF6JwpLGHPOkujyauqUYk8vfwMW-Lyr14/edit?gid=1851914021#gid=1851914021
 [sprint1]: https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-1#6-business-questions
+
+<sub>Post-delivery edit: Removed review notes and corrected the Flutter attribution for the assessment question.</sub>
