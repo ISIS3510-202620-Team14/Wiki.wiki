@@ -34,30 +34,27 @@
 | 13 | T5 | Given the subject and class size, which grouping method is the teacher most likely to choose?<br>Suggest a grouping method. | Sebastián Rodríguez | Juan Triviño |
 | 14 | T5 | Which teachers may stop using the app soon, based on declining weekly opens, so the app can encourage them to return?<br>Offer a return-to-task reminder. | Sebastián Rodríguez | Juan Triviño |
 
-## 4. New views and individual contributions
+## 4. New Things
 
-Record the screen name, the action it supports and how it differs from the views delivered in Sprints 2 and 3. Link the same user flow in the other app to show how the two versions match.
+Samuel Charry
 
-| Contributor | App | New view and screenshot | New feature and code | New BQ and result |
-|---|---|---|---|---|
-| Santiago Quiroz | Kotlin | [View] | [Feature] | [BQ ID and evidence] |
-| Sebastián Rodríguez | Kotlin | [View] | [Feature] | [BQ ID and evidence] |
-| Mateo Cante | Kotlin | [View] | [Feature] | [BQ ID and evidence] |
-| Samuel Charry | Flutter | [View] | [Feature] | [BQ ID and evidence] |
-| Juan Triviño | Flutter | [View] | [Feature] | [BQ ID and evidence] |
-| Isabela Mantilla | Flutter | [View] | [Feature] | [BQ ID and evidence] |
+### New business question per teammate
+
+### New feature per teammate in your app
+
+#### multi-threading/concurrency
+
+#### local storage
+
+#### caching
+
+#### eventual connectivity strategy FOR EVERY FEATURE :(
+
+
 
 ## 5. Micro-optimizations and profiling
 
 
-
-| Measurement detail | Before | After |
-|---|---|---|
-|  |  |  |
-|  | |  |
-| |  |  |
-|  |  |  |
-| |  |  |
 
 
 ## 6. Implementation strategies
