@@ -1,24 +1,29 @@
 # ENAd Móvil — Sprint 4
 
+---
 
 ## Team
 
 | Kotlin team | Flutter team |
-|---|---|
+|:---:|:---:|
 | Santiago Quiroz [SantiagoKiki](https://github.com/SantiagoKiki) | Samuel Charry [SamuelCharry](https://github.com/SamuelCharry) |
 | Sebastián Rodríguez [SebasRodriT](https://github.com/SebasRodriT) | Juan Triviño  [Juanesillo](https://github.com/Juanesillo) |
 | Mateo Cante [mateo-1046](https://github.com/mateo-1046) | Isabela Mantilla [imantilla20](https://github.com/imantilla20) |
 
+---
+
 ## 1. Value proposition
 
+---
 
 ## 2. Features by sprint
 
+---
 
 ## 3. Business questions
 
 | BQ | Type | Question / purpose | Kotlin contributor | Flutter contributor |
-|---|---|---|---|---|
+|:---:|:---:|---|---|---|
 | 1 | T1 | What percentage of grouping sessions takes more than 24 hours to sync or ends in error?<br>Find delivery failures. | Sebastián Rodríguez | Juan Triviño |
 | 2 | T1 | What percentage of attendance marks conflicts between devices, by institution, connectivity and platform?<br>Find competing attendance writes. | Santiago Quiroz | Samuel Charry |
 | 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz | Juan Triviño |
@@ -34,98 +39,99 @@
 | 13 | T5 | Given the subject and class size, which grouping method is the teacher most likely to choose?<br>Suggest a grouping method. | Sebastián Rodríguez | Juan Triviño |
 | 14 | T5 | Which teachers may stop using the app soon, based on declining weekly opens, so the app can encourage them to return?<br>Offer a return-to-task reminder. | Sebastián Rodríguez | Juan Triviño |
 
+---
+
 ## 4. New Things
 
 ### New business question per teammate
 
- BQ | Type | Question / purpose | Kotlin contributor | Flutter contributor |
-|---|---|---|---|---|
+| BQ | Type | Question / purpose | Kotlin contributor | Flutter contributor |
+|:---:|:---:|---|---|---|
 | 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>how the admin at a glance where attendance is falling|-----| Samuel Charry |
 
-## New view
+### New view
+#### Samuel Charry:
+<p align="center">
+  <img width="365" height="756" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
+</p>
 
-## Samuel Charry:
-
-<img width="365" height="756" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
-
-###  **a) New feature per teammate in your app**
-
- FT |   purpose | Kotlin contributor | Flutter contributor |
-|---|---|---|---|
+### a) New feature per teammate in your app
+| FT | purpose | Kotlin contributor | Flutter contributor |
+|:---:|---|---|---|
 | -- |   the admin portal now shows, in a color grid, the attendance percentage of every institution for each day of the current week (green ≥85%, amber 70–85%, red <70%), with the lowest-attendance schools frist |-----| Samuel Charry |
 
-#### **b) multi-threading/concurrency**
+### b) multi-threading/concurrency
+#### Samuel Charry:
+I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:
 
-## Samuel Charry:
+```dart
+[
+  {name: "I.E.R. La Esperanza", thisWeek: [lista lun, lista mar, ...], lastWeek: [...]},
+  {name: "UMATEO", thisWeek: [...], lastWeek: [...]},
+  {name: "UJUANES", ...},
+]
+```
 
-I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:<br>`[`<br>&nbsp;&nbsp;`{name: "I.E.R. La Esperanza", thisWeek: [lista lun, lista mar, ...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "Demostración Samuel", thisWeek: [...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "rogelio", ...},`<br>`]`<br>and multithreading with `compute` to run the heavy calculation on another thread, so the user interface never freezes. 
+and multithreading with compute to run the heavy calculation on another thread, so the user interface never freezes.
 
-#### **c) local storage**
-
-
-#### **d) caching**
-
-#### **e) eventual connectivity strategy FOR EVERY FEATURE
-
-## Samuel Charry:
-
+### c) local storage
+### d) caching
+### e) eventual connectivity strategy FOR EVERY FEATURE
+#### Samuel Charry:
 attendance map
 
 **Strategy:** Network falling back to local storage, with automatic retry.
 
 - **With internet:** the map is downloaded and a copy is saved on the phone (`SharedPreferences`). The screen shows "Conectado".
 
-<img width="603" height="1311" alt="Screenshot 2026-11-17 at 11 11 50 AM" src="https://github.com/user-attachments/assets/9c585b8d-fc0a-4f57-ad34-88cb0646fbed" />
-
+<p align="center">
+  <img width="300" alt="Screenshot 2026-11-17 at 11 11 50 AM" src="https://github.com/user-attachments/assets/9c585b8d-fc0a-4f57-ad34-88cb0646fbed" />
+</p>
 
 - **Without internet:** the app shows the last saved copy with the notice "Sin conexión · datos guardados".
 
-<img width="603" height="1311" alt="Screenshot 2026-11-17 at 11 12 56 AM" src="https://github.com/user-attachments/assets/9bda1f4c-d2c1-48ec-9ebd-0ce590046e41" />
-
+<p align="center">
+  <img width="300" alt="Screenshot 2026-11-17 at 11 12 56 AM" src="https://github.com/user-attachments/assets/9bda1f4c-d2c1-48ec-9ebd-0ce590046e41" />
+</p>
 
 - **When the internet comes back:** the map reloads by itself and the notice changes back to "Conectado".
 
 SAME SS ON TOP OF Without internet
 
-
-
+---
 
 ## 5. Micro-optimizations and profiling
 
-
-
-##  Profiling
-
-## Samuel Charry:
-
-
+### Profiling
+#### Samuel Charry:
 I timed each step of the map load with Stopwatch (shown in the developer logs) and checked the app with Flutter DevTools.
 
 The slow part was the network, not the computation:
 
 | Step | Time |
-|---|---|
+|:---|:---:|
 | Network  | ≈ 1823 ms |
 | Computation| ≈ 3 ms |
-
 
 Developer logs: 21 requests and the time of each step.
 
 DevTools — Performance: while the map reloads, the app stays at 120 FPS, with frames of about 3 ms (under the 8.3 ms limit) and no slow frames.
 
-<img width="958" height="824" alt="Screenshot 2026-11-17 at 11 47 02 AM" src="https://github.com/user-attachments/assets/33c9311d-a8c1-4f3a-bf42-5618434c5c77" />
+<p align="center">
+  <img width="958" height="824" alt="Screenshot 2026-11-17 at 11 47 02 AM" src="https://github.com/user-attachments/assets/33c9311d-a8c1-4f3a-bf42-5618434c5c77" />
+</p>
 
-<img width="951" height="439" alt="Screenshot 2026-11-17 at 11 50 29 AM" src="https://github.com/user-attachments/assets/24c41b42-554a-4ef8-8175-b9ee8dc53207" />
+<p align="center">
+  <img width="951" height="439" alt="Screenshot 2026-11-17 at 11 50 29 AM" src="https://github.com/user-attachments/assets/24c41b42-554a-4ef8-8175-b9ee8dc53207" />
+</p>
 
-
-## Micro-optimizations
-
-## Samuel Charry:
-
+### Micro-optimizations
+#### Samuel Charry:
 1. Request both weeks at the same time.
 
 Before, for each school, last week's requests started only after this week's requests had finished. Now all days of both weeks go in a single `Future.wait`.
 
+```dart
 // Before: two waits in a row per school
 
 'thisWeek': await Future.wait([for (final day in days) _students(id, day)]),
@@ -134,13 +140,8 @@ Before, for each school, last week's requests started only after this week's req
 // After: one wait for all days
 
 final lists = await Future.wait([for (final day in asked) _students(id, day)]);
+```
 
-
-
-
+---
 
 ## 6. Ethics video
-
-
-
-
