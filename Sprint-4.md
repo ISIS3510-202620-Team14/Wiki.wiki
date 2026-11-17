@@ -48,23 +48,42 @@ Samuel Charry
 
 <img width="365" height="756" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
 
-### New feature per teammate in your app
+###  **a) New feature per teammate in your app**
 
  FT |   purpose | Kotlin contributor | Flutter contributor |
 |---|---|---|---|
 | -- |   the admin portal now shows, in a color grid, the attendance percentage of every institution for each day of the current week (green ≥85%, amber 70–85%, red <70%), with the lowest-attendance schools frist |-----| Samuel Charry |
 
-#### multi-threading/concurrency
+#### **b) multi-threading/concurrency**
 
 for the BQ 15 
 
 I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:<br>`[`<br>&nbsp;&nbsp;`{name: "I.E.R. La Esperanza", thisWeek: [lista lun, lista mar, ...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "Demostración Samuel", thisWeek: [...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "rogelio", ...},`<br>`]`<br>and multithreading with `compute` to run the heavy calculation on another thread, so the user interface never freezes. 
 
-#### local storage
+#### **c) local storage**
 
-#### caching
 
-#### eventual connectivity strategy FOR EVERY FEATURE :(
+#### **d) caching**
+
+#### **e) eventual connectivity strategy FOR EVERY FEATURE
+
+Attendance Map
+
+**Strategy:** Network falling back to local storage, with automatic retry.
+
+- **With internet:** the map is downloaded and a copy is saved on the phone (`SharedPreferences`). The screen shows "Conectado".
+
+<img width="603" height="1311" alt="Screenshot 2026-11-17 at 11 11 50 AM" src="https://github.com/user-attachments/assets/9c585b8d-fc0a-4f57-ad34-88cb0646fbed" />
+
+
+- **Without internet:** the app shows the last saved copy with the notice "Sin conexión · datos guardados".
+
+<img width="603" height="1311" alt="Screenshot 2026-11-17 at 11 12 56 AM" src="https://github.com/user-attachments/assets/9bda1f4c-d2c1-48ec-9ebd-0ce590046e41" />
+
+
+- **When the internet comes back:** the map reloads by itself (`connectivity_plus`) and the notice changes back to "Conectado".
+
+SAME SS ON TOP OF Without internet
 
 
 
@@ -73,7 +92,7 @@ I use concurrency with Future.wait to make many requests at the same time, a bun
 
 
 
-## 6. Implementation strategies
+## 6. Ethics video
 
 
 
