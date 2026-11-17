@@ -56,7 +56,7 @@ Samuel Charry
 
 #### multi-threading/concurrency
 
-for the BQ 15 and Samuels new view 
+for the BQ 15 
 
 I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:<br>`[`<br>&nbsp;&nbsp;`{name: "I.E.R. La Esperanza", thisWeek: [lista lun, lista mar, ...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "Demostración Samuel", thisWeek: [...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "rogelio", ...},`<br>`]`<br>and multithreading with `compute` to run the heavy calculation on another thread, so the user interface never freezes. 
 
