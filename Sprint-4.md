@@ -44,6 +44,10 @@
 
 ### New feature per teammate in your app
 
+ FT | Type | Question / purpose | Kotlin contributor | Flutter contributor |
+|---|---|---|---|---|
+| -- | -- | ---- |-----| Samuel Charry |
+
 #### multi-threading/concurrency
 
 #### local storage
