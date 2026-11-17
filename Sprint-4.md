@@ -81,7 +81,7 @@ Attendance Map
 <img width="603" height="1311" alt="Screenshot 2026-11-17 at 11 12 56 AM" src="https://github.com/user-attachments/assets/9bda1f4c-d2c1-48ec-9ebd-0ce590046e41" />
 
 
-- **When the internet comes back:** the map reloads by itself (`connectivity_plus`) and the notice changes back to "Conectado".
+- **When the internet comes back:** the map reloads by itself and the notice changes back to "Conectado".
 
 SAME SS ON TOP OF Without internet
 
