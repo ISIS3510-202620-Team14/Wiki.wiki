@@ -67,7 +67,9 @@ I use concurrency with Future.wait to make many requests at the same time, a bun
 
 #### **e) eventual connectivity strategy FOR EVERY FEATURE
 
-Attendance Map
+## Samuel Charry:
+
+attendance map
 
 **Strategy:** Network falling back to local storage, with automatic retry.
 
