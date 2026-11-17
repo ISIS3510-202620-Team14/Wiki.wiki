@@ -42,9 +42,9 @@
 |---|---|---|---|---|
 | 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>how the admin at a glance where attendance is falling|-----| Samuel Charry |
 
-### New view
+## New view
 
-Samuel Charry
+## Samuel Charry:
 
 <img width="365" height="756" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
 
@@ -56,7 +56,7 @@ Samuel Charry
 
 #### **b) multi-threading/concurrency**
 
-for the BQ 15 
+## Samuel Charry:
 
 I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:<br>`[`<br>&nbsp;&nbsp;`{name: "I.E.R. La Esperanza", thisWeek: [lista lun, lista mar, ...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "Demostración Samuel", thisWeek: [...], lastWeek: [...]},`<br>&nbsp;&nbsp;`{name: "rogelio", ...},`<br>`]`<br>and multithreading with `compute` to run the heavy calculation on another thread, so the user interface never freezes. 
 
@@ -87,7 +87,52 @@ SAME SS ON TOP OF Without internet
 
 
 
+
 ## 5. Micro-optimizations and profiling
+
+
+
+##  Profiling
+
+## Samuel Charry:
+
+
+I timed each step of the map load with Stopwatch (shown in the developer logs) and checked the app with Flutter DevTools.
+
+The slow part was the network, not the computation:
+
+| Step | Time |
+|---|---|
+| Network  | ≈ 1823 ms |
+| Computation| ≈ 3 ms |
+
+
+Developer logs: 21 requests and the time of each step.
+
+DevTools — Performance: while the map reloads, the app stays at 120 FPS, with frames of about 3 ms (under the 8.3 ms limit) and no slow frames.
+
+<img width="958" height="824" alt="Screenshot 2026-11-17 at 11 47 02 AM" src="https://github.com/user-attachments/assets/33c9311d-a8c1-4f3a-bf42-5618434c5c77" />
+
+<img width="951" height="439" alt="Screenshot 2026-11-17 at 11 50 29 AM" src="https://github.com/user-attachments/assets/24c41b42-554a-4ef8-8175-b9ee8dc53207" />
+
+
+## Micro-optimizations
+
+## Samuel Charry:
+
+1. Request both weeks at the same time.
+
+Before, for each school, last week's requests started only after this week's requests had finished. Now all days of both weeks go in a single `Future.wait`.
+
+// Before: two waits in a row per school
+
+'thisWeek': await Future.wait([for (final day in days) _students(id, day)]),
+'lastWeek': await Future.wait([for (final day in lastWeek) _students(id, day)]),
+
+// After: one wait for all days
+
+final lists = await Future.wait([for (final day in asked) _students(id, day)]);
+
 
 
 
