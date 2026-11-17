@@ -36,9 +36,11 @@
 
 ## 4. New Things
 
-Samuel Charry
-
 ### New business question per teammate
+
+ BQ | Type | Question / purpose | Kotlin contributor | Flutter contributor |
+|---|---|---|---|---|
+| 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>how the admin at a glance where attendance is falling|-----| Samuel Charry |
 
 ### New feature per teammate in your app
 
