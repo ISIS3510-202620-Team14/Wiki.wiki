@@ -42,11 +42,17 @@
 |---|---|---|---|---|
 | 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>how the admin at a glance where attendance is falling|-----| Samuel Charry |
 
+### New view
+
+Samuel Charry
+
+<img width="365" height="756" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
+
 ### New feature per teammate in your app
 
- FT | Type | Question / purpose | Kotlin contributor | Flutter contributor |
-|---|---|---|---|---|
-| -- | -- | ---- |-----| Samuel Charry |
+ FT |   purpose | Kotlin contributor | Flutter contributor |
+|---|---|---|---|
+| -- |   the admin portal now shows, in a color grid, the attendance percentage of every institution for each day of the current week (green ≥85%, amber 70–85%, red <70%), with the lowest-attendance schools frist |-----| Samuel Charry |
 
 #### multi-threading/concurrency
 
