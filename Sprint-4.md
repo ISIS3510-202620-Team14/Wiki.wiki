@@ -77,9 +77,4 @@ I use concurrency with Future.wait to make many requests at the same time, a bun
 
 
 
-## 7. Real-device testing and reviewer access
-
-
-
-## 8. Repository evidence
 
