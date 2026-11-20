@@ -47,7 +47,7 @@
 
 | BQ | Type | Question / purpose | Kotlin contributor | Flutter contributor |
 |:---:|:---:|---|---|---|
-| 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>how the admin at a glance where attendance is falling|-----| Samuel Charry |
+| 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>Show the admin at a glance where attendance is falling. |-----| Samuel Charry |
 
 ### New view
 #### Samuel Charry:
@@ -58,7 +58,7 @@
 ### a) New feature per teammate in your app
 | FT | purpose | Kotlin contributor | Flutter contributor |
 |:---:|---|---|---|
-| -- |   the admin portal now shows, in a color grid, the attendance percentage of every institution for each day of the current week (green ≥85%, amber 70–85%, red <70%), with the lowest-attendance schools frist |-----| Samuel Charry |
+| -- |   **Attendance Map:** a new admin view, opened from the "Weekly attendance" card in the Summary. It shows, in a color grid, the attendance percentage of every institution for each day of the current week: green ≥85%, amber 70–85%, red <70%. It shows the lowest-attendance schools first |-----| Samuel Charry |
 
 ### b) multi-threading/concurrency
 #### Samuel Charry:
@@ -75,14 +75,26 @@ I use concurrency with Future.wait to make many requests at the same time, a bun
 and multithreading with compute to run the heavy calculation on another thread, so the user interface never freezes.
 
 ### c) local storage
+#### Samuel Charry:
+**App-specific files.** The admin can save the map as a text report inside the app. The "Reportes guardados" screen lists all the reports. Each one opens without internet and can be shared or deleted.
+
 ### d) caching
+#### Samuel Charry:
+**Cache then network.** When the map opens, the last saved map shows right away with "Actualizando…". At the same time the app asks the network. When the answer arrives, the map updates by itself and shows "Conectado".
+
 ### e) eventual connectivity strategy FOR EVERY FEATURE
 #### Samuel Charry:
 attendance map
 
-**Strategy:** Network falling back to local storage, with automatic retry.
+| Field | Value |
+|---|---|
+| Event | The admin opens the attendance map without internet |
+| System response | Shows the last saved map with "Sin conexión · datos guardados"; reloads by itself when the connection comes back |
+| Caching + retrieving strategy | 5. Cache then network |
+| Storage type | 3.c Other: app-specific files + saved copy on the phone |
+| Stored data type | Text file and JSON |
 
-- **With internet:** the map is downloaded and a copy is saved on the phone (`SharedPreferences`). The screen shows "Conectado".
+- **With internet:** the map is downloaded and a copy is saved on the phone. The screen shows "Conectado".
 
 <p align="center">
   <img width="300" alt="Screenshot 2026-11-17 at 11 11 50 AM" src="https://github.com/user-attachments/assets/9c585b8d-fc0a-4f57-ad34-88cb0646fbed" />
@@ -104,7 +116,7 @@ SAME SS ON TOP OF Without internet
 
 ### Profiling
 #### Samuel Charry:
-I timed each step of the map load with Stopwatch (shown in the developer logs) and checked the app with Flutter DevTools.
+I timed each step of the map load with Stopwatch and checked the app with Flutter DevTools.
 
 The slow part was the network, not the computation:
 
@@ -115,7 +127,7 @@ The slow part was the network, not the computation:
 
 Developer logs: 21 requests and the time of each step.
 
-DevTools — Performance: while the map reloads, the app stays at 120 FPS, with frames of about 3 ms (under the 8.3 ms limit) and no slow frames.
+DevTools — Performance: while the map reloads, the app stays at 120 FPS, with frames of about 3 ms and no slow frames.
 
 <p align="center">
   <img width="958" height="824" alt="Screenshot 2026-11-17 at 11 47 02 AM" src="https://github.com/user-attachments/assets/33c9311d-a8c1-4f3a-bf42-5618434c5c77" />
@@ -129,7 +141,7 @@ DevTools — Performance: while the map reloads, the app stays at 120 FPS, with 
 #### Samuel Charry:
 1. Request both weeks at the same time.
 
-Before, for each school, last week's requests started only after this week's requests had finished. Now all days of both weeks go in a single `Future.wait`.
+Before, for each school, last week's requests started only after this week's requests had finished. Now all days of both weeks go in a single Future.wait.
 
 ```dart
 // Before: two waits in a row per school
@@ -141,6 +153,19 @@ Before, for each school, last week's requests started only after this week's req
 
 final lists = await Future.wait([for (final day in asked) _students(id, day)]);
 ```
+
+2. Skip future days.
+
+Days of this week that have not happened yet have no attendance, so they are no longer requested.
+
+**Result**
+
+| | Before | After |
+|:---|:---:|:---:|
+| Requests | 30 | 21 |
+| Network time | ≈ 1823 ms | ≈ 775 ms |
+
+The map now loads ≈57% faster.
 
 ---
 
