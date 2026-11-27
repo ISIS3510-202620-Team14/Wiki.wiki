@@ -113,7 +113,7 @@ SAME SS ON TOP OF Without internet
 ---
 
 ## 5. Micro-optimizations and profiling
-
+ 
 ### Kotlin
  
 #### Profiling
@@ -165,13 +165,13 @@ After   Semana procesada: 10 consultas a Room en 410 ms (230 filas en 5 días)
  
 The release build had `optimization { enable = false }`, so the APK carried every class and resource from every library even if the app never used them. We turned on `isMinifyEnabled` and `isShrinkResources`. R8 removed the ML Kit classes the scanner loads by reflection, so the scanner crashed in release. We fixed it with keep rules for ML Kit in `proguard-rules.pro`.
  
-Before (APK Analyzer):
+Before, APK Analyzer on the release without R8 (31.6 MB, 7 dex files):
  
-<!-- Arrastra aquí k11-antes-apk.png -->
+<img width="1917" height="1077" alt="k11-antes-apk" src="https://github.com/user-attachments/assets/5a4d6515-2004-4cc7-99f0-745165f5bda3" />
+
  
-After (APK Analyzer):
- 
-<!-- Arrastra aquí k11-despues-apk.png -->
+After, APK Analyzer with R8 (16.3 MB, 2 dex files). The Logcat below shows the 5 cold starts (`Displayed`):
+<img width="1917" height="1072" alt="k11-despues-apk-y-arranque" src="https://github.com/user-attachments/assets/e5ee2e16-3f0c-4034-8dd0-e49403f2cc3b" />
  
 | | Before | After | Change |
 |:---|:---:|:---:|:---:|
@@ -209,8 +209,19 @@ The first label takes about 7.5 ms in both versions because Java loads the local
  
 We thought the Attendance list was filtered and sorted again on every recomposition, so we wrapped it in `remember` + `derivedStateOf`. We measured it with a log that counts how many times the list is built, following the same script in both versions: open Attendance, type and delete a search, tap "Mostrar registrados" 4 times and mark 2 students.
  
-<!-- Arrastra aquí k1-antes-guion.png -->
+The script was done on the Attendance screen with 46 students:
+  
+<img width="702" height="1600" alt="k1-pantalla-asistencia" src="https://github.com/user-attachments/assets/cb7a88a8-b61f-42d1-8f14-2c98b2becf14" />
+
+Before, Logcat `AsistenciaLista` without the change (the list was built 11 times):
  
+<img width="1913" height="990" alt="k1-antes-logcat" src="https://github.com/user-attachments/assets/fabeeea7-086e-4b6f-8965-28b1d65ac901" />
+
+ 
+After, Logcat `AsistenciaLista` with `remember` + `derivedStateOf` (the list was built 14 times):
+ 
+<img width="1911" height="985" alt="k1-despues-logcat" src="https://github.com/user-attachments/assets/6ce43d9b-6673-4b2b-bccc-59d74a6ad878" />
+
 | | Before | After |
 |:---|:---:|:---:|
 | Times the list was built | 11 | 14 |
@@ -268,6 +279,5 @@ Days of this week that have not happened yet have no attendance, so they are no 
 | Network time | ≈ 1823 ms | ≈ 775 ms |
  
 The map now loads ≈57% faster.
----
-
+ 
 ## 6. Ethics video
