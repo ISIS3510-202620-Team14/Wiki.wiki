@@ -114,59 +114,160 @@ SAME SS ON TOP OF Without internet
 
 ## 5. Micro-optimizations and profiling
 
-### Profiling
+### Kotlin
+ 
+#### Profiling
+#### Santiago Quiroz:
+All measurements were taken on the same phone (Xiaomi 24049RN28L) with the same account and the same steps before and after each change. Each optimization has two commits: the first one only adds a measurement log, and the second one adds the change. This way the before and the after run exactly the same code except for the optimization.
+ 
+Tools used:
+- **Logcat timers:** debug logs that count work and time (`DescargaSemana`, `EtiquetaFecha`, `AsistenciaLista`).
+- **APK Analyzer** (Build > Analyze APK): APK size, download size and dex files.
+- **Logcat `Displayed`:** the time Android takes to show the first screen on a cold start.
+| Step | What we found |
+|:---|:---|
+| Downloading the attendance week | 260 Room queries and 2,212 ms of local work for 46 students |
+| Release APK | R8 was turned off, so the APK shipped every class of every library (31.6 MB, 7 dex files) |
+| Date label in Attendance | A new `DateTimeFormatter` was created every time the label was drawn |
+| Attendance list | We suspected the list was rebuilt on every recomposition. The measurement showed it was not (see K1) |
+ 
+#### Micro-optimizations
+#### Santiago Quiroz:
+ 
+**1. Attendance week download: one Room query per day instead of one per student (K7)**
+ 
+When Attendance downloads the week, the app asked Room, for every student and every day, whether that student had unsynced changes (`porId`) and whether that mark was still pending (`buscar`). With 46 students that was 260 queries.
+ 
+Now each day loads the pending ids once with two queries into a `HashSet`, and every student is checked in memory.
+ 
+```kotlin
+// Before: one or two queries per student per day
+if (estudiantes.porId(r.id)?.syncStatus != SyncStatus.PENDING) { ... }
+asistencias.buscar(r.id, fecha)?.syncStatus != SyncStatus.PENDING
+ 
+// After: two queries per day, then the checks are done in memory
+val estudiantesPendientes = estudiantes.idsPendientes().toHashSet()
+val marcasPendientes = asistencias.idsPendientesDelDia(fecha).toHashSet()
+```
+ 
+Logcat, tag `DescargaSemana`:
+```
+Before  Semana procesada: 260 consultas a Room en 2212 ms (230 filas en 5 días)
+After   Semana procesada: 10 consultas a Room en 410 ms (230 filas en 5 días)
+```
+ 
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| Room queries | 260 | 10 | -96% |
+| Local work | 2,212 ms | 410 ms | -81% |
+ 
+**2. Release build with R8 and resource shrinking (K11)**
+ 
+The release build had `optimization { enable = false }`, so the APK carried every class and resource from every library even if the app never used them. We turned on `isMinifyEnabled` and `isShrinkResources`. R8 removed the ML Kit classes the scanner loads by reflection, so the scanner crashed in release. We fixed it with keep rules for ML Kit in `proguard-rules.pro`.
+ 
+Before (APK Analyzer):
+ 
+<!-- Arrastra aquí k11-antes-apk.png -->
+ 
+After (APK Analyzer):
+ 
+<!-- Arrastra aquí k11-despues-apk.png -->
+ 
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| APK size | 31.6 MB | 16.3 MB | -48% |
+| Download size | 24.1 MB | 9.2 MB | -62% |
+| Dex files | 7 | 2 | -71% |
+| Cold start (average of 5) | 799 ms | 699 ms | -13% |
+ 
+Cold starts (Logcat `Displayed`), before: 871, 803, 687, 812, 821 ms. After: 688, 689, 757, 684, 678 ms.
+ 
+**3. Reuse the date formatter in Attendance (K12)**
+ 
+The date label ("Lun 23/11/2026") created a new `DateTimeFormatter.ofPattern(...)` each time it was drawn. `DateTimeFormatter` is immutable and thread safe, so now it is a constant created once.
+ 
+```kotlin
+// Before: a new formatter on every label
+return "$dia ${fecha.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))}"
+ 
+// After: one formatter created once and reused
+private val FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+val etiqueta = "$dia ${fecha.format(FORMATO_FECHA)}"
+```
+ 
+Logcat, tag `EtiquetaFecha`, same 8 labels:
+ 
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| Formatters created | 8 | 1 | -88% |
+| Time for 8 labels | 10,641 µs | 9,651 µs | -9% |
+| Time per label after the first | 390 µs | 320 µs | -18% |
+ 
+The first label takes about 7.5 ms in both versions because Java loads the locale data the first time. The gain comes from not building the formatter again.
+ 
+**4. Discarded: remember the filtered attendance list (K1)**
+ 
+We thought the Attendance list was filtered and sorted again on every recomposition, so we wrapped it in `remember` + `derivedStateOf`. We measured it with a log that counts how many times the list is built, following the same script in both versions: open Attendance, type and delete a search, tap "Mostrar registrados" 4 times and mark 2 students.
+ 
+<!-- Arrastra aquí k1-antes-guion.png -->
+ 
+| | Before | After |
+|:---|:---:|:---:|
+| Times the list was built | 11 | 14 |
+| Time per build | ≈ 1.5 ms | ≈ 1.5 ms |
+ 
+It did not improve, so we did not merge it. Compose already runs again only the part of the screen that reads the state that changed. The list was only rebuilt when the search or the marks changed, which is exactly when it has to be rebuilt. There was no extra work to save. We kept it here because the measurement is what told us to drop it.
+ 
+### Flutter
+ 
+#### Profiling
 #### Samuel Charry:
 I timed each step of the map load with Stopwatch and checked the app with Flutter DevTools.
-
+ 
 The slow part was the network, not the computation:
-
+ 
 | Step | Time |
 |:---|:---:|
 | Network  | ≈ 1823 ms |
 | Computation| ≈ 3 ms |
-
+ 
 Developer logs: 21 requests and the time of each step.
-
+ 
 DevTools — Performance: while the map reloads, the app stays at 120 FPS, with frames of about 3 ms and no slow frames.
-
+ 
 <p align="center">
-  <img width="958" height="824" alt="Screenshot 2026-11-17 at 11 47 02 AM" src="https://github.com/user-attachments/assets/33c9311d-a8c1-4f3a-bf42-5618434c5c77" />
+  <img width="958" height="824" alt="Screenshot 2026-11-17 at 11 47 02 AM" src="https://github.com/user-attachments/assets/33c9311d-a8c1-4f3a-bf42-5618434c5c77" />
 </p>
-
 <p align="center">
-  <img width="951" height="439" alt="Screenshot 2026-11-17 at 11 50 29 AM" src="https://github.com/user-attachments/assets/24c41b42-554a-4ef8-8175-b9ee8dc53207" />
+  <img width="951" height="439" alt="Screenshot 2026-11-17 at 11 50 29 AM" src="https://github.com/user-attachments/assets/24c41b42-554a-4ef8-8175-b9ee8dc53207" />
 </p>
-
-### Micro-optimizations
+#### Micro-optimizations
 #### Samuel Charry:
 1. Request both weeks at the same time.
-
 Before, for each school, last week's requests started only after this week's requests had finished. Now all days of both weeks go in a single Future.wait.
-
+ 
 ```dart
 // Before: two waits in a row per school
-
+ 
 'thisWeek': await Future.wait([for (final day in days) _students(id, day)]),
 'lastWeek': await Future.wait([for (final day in lastWeek) _students(id, day)]),
-
+ 
 // After: one wait for all days
-
+ 
 final lists = await Future.wait([for (final day in asked) _students(id, day)]);
 ```
-
+ 
 2. Skip future days.
-
 Days of this week that have not happened yet have no attendance, so they are no longer requested.
-
+ 
 **Result**
-
+ 
 | | Before | After |
 |:---|:---:|:---:|
 | Requests | 30 | 21 |
 | Network time | ≈ 1823 ms | ≈ 775 ms |
-
+ 
 The map now loads ≈57% faster.
-
 ---
 
 ## 6. Ethics video
