@@ -63,6 +63,14 @@ The backend module `crashes` (`GET /crashes/report`) groups the last 8 weeks and
   <img width="300" height="621" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
 </p>
 
+#### Sebastián Rodríguez (Kotlin):
+**Hours CSV preview.** In Reportes > Horas, "Exportar" now opens a full-screen preview before sharing. It reads the exported file on an IO thread, so it shows exactly what will be shared: the file name, where it was saved, how many weeks and columns it has, a **Tabla** tab and a **Texto** tab with the raw CSV. "Compartir" opens the share sheet and "Cerrar" goes back.
+
+<p align="center">
+  <img width="300" alt="vista-previa-tabla" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-vista-previa-tabla.png" />
+  <img width="300" alt="vista-previa-texto" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-vista-previa-texto.png" />
+</p>
+
 ### a) New feature per teammate in your app
 | FT | Purpose | Kotlin contributor | Flutter contributor |
 |:---:|---|---|---|
@@ -90,6 +98,25 @@ Tiempos: primera institución en pantalla a los 1711 ms, mapa completo a los 198
 |:---|:---:|:---:|
 | First school on screen | same time as the full map | 125 to 275 ms before the full map |
 
+#### Sebastián Rodríguez (Kotlin):
+**Fire-and-forget with `launch`.** The lists that keep an offline copy (institutions, students and the evaluations BQ) used to write the JSON file before returning the data, so the screen waited for a disk write it did not need. Now the copy is written with `launch` in an app-level scope, on one IO thread, and the screen gets the data right away:
+
+```kotlin
+private val ESCRITURA = Dispatchers.IO.limitedParallelism(1)
+private val ESCRITOR = CoroutineScope(
+    SupervisorJob() + ESCRITURA +
+        CoroutineExceptionHandler { _, e -> Log.w("ArchivoRespuestas", "No se pudo guardar la copia", e) }
+)
+
+fun guardarEnSegundoPlano(uid: String, nombre: String, json: String) {
+    ESCRITOR.launch { escribir(uid, nombre, json) }
+}
+```
+
+- **Why here:** the copy is only needed the next time there is no internet, so nobody has to wait for it.
+- `viewModelScope` is not used because it would cancel the write when the teacher leaves the screen. One thread keeps the writes in order, so "Cerrar sesión" (`borrarTodo`) runs after any pending write and never leaves a file behind.
+- A failed write is only logged; the screen already has its data.
+
 #### Samuel Charry (Flutter):
 I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:
 
@@ -107,6 +134,13 @@ and multithreading with compute to run the heavy calculation on another thread, 
 #### Santiago Quiroz (Kotlin):
 **App-specific files.** The attendance map keeps a JSON copy on the phone (`ArchivoRespuestas`, in `filesDir`). The admin can also save the map as a text report (`ReportesAsistencia`, in `filesDir/reportes_asistencia`). The saved reports panel lists them, and each one opens without internet and can be shared or deleted. The crash report also keeps a JSON copy on the phone.
 
+#### Sebastián Rodríguez (Kotlin):
+**Hours report as a CSV file (internal + external app storage).** Every time the admin "Horas" report loads, it is saved as a CSV in the app's internal storage (`filesDir/reporte_horas/`), one file per admin that is replaced on each update. It is written to a temp file and renamed, so it is never left half written. "Exportar" checks that external storage is mounted and copies the CSV to the app's external Documents folder (`getExternalFilesDir(DIRECTORY_DOCUMENTS)`); if it is not available, it uses the internal file. The file is shared through a `FileProvider`.
+
+- **Why files:** the data is structured and meant to be shared (CSV opens in Excel or Sheets), it is small and it must persist.
+- **Why internal first:** the report must be exportable at any time, even without internet.
+- **Why external for the export:** it is the only part of the app that uses it, and other apps cannot read it on Android 10+.
+
 #### Samuel Charry (Flutter):
 **App-specific files.** The admin can save the map as a text report inside the app. The "Reportes guardados" screen lists all the reports. Each one opens without internet and can be shared or deleted.
 
@@ -118,6 +152,32 @@ and multithreading with compute to run the heavy calculation on another thread, 
 |:---|:---:|:---:|
 | Downloads when the map is opened twice while loading | 2 | 1 |
 | Requests (30 per download) | 60 | 30 |
+
+#### Sebastián Rodríguez (Kotlin):
+**`SparseArray` cache for the grouping recommendation (BQ 13).** Every time "Crear grupo" opened, the app downloaded all the grouping events of the subject (`GET /grouping-events`) and read Room again to recommend a method, even for the same class size. Now each subject keeps a `SparseArrayCompat<Recomendacion>` keyed by class size:
+
+```kotlin
+private val porMateria = HashMap<String, SparseArrayCompat<Recomendacion>>(2)
+
+fun obtener(materia: String, tamano: Int): Recomendacion? = porMateria[materia]?.get(tamano)
+```
+
+- **Why `SparseArray`:** the key is an `Int` and there are few class sizes. It keeps the keys as primitives (no autoboxing), so it uses less memory than a `HashMap` for under a thousand entries.
+- Only a recommendation computed with the backend events is cached, so a partial offline result never sticks. The subject is invalidated when a group is created, and the cache is cleared on sign-in and sign-out.
+- Without internet, a cached recommendation is still shown.
+
+Logcat, tag `CacheRecomendaciones`:
+```
+FALLO matematicas tamaño 8 (aciertos 0, fallos 1, 0 tamaños guardados)
+ACIERTO matematicas tamaño 8 (aciertos 1, fallos 1, 1 tamaños guardados)
+FALLO lectura tamaño 8 (aciertos 1, fallos 2, 0 tamaños guardados)
+ACIERTO lectura tamaño 8 (aciertos 2, fallos 2, 1 tamaños guardados)
+ACIERTO lectura tamaño 8 (aciertos 3, fallos 2, 1 tamaños guardados)   <- airplane mode
+```
+
+| | Before | After |
+|:---|:---:|:---:|
+| Backend requests when "Crear grupo" opens again | 1 | 0 |
 
 #### Samuel Charry (Flutter):
 **Cache then network.** When the map opens, the last saved map shows right away with "Actualizando…". At the same time the app asks the network. When the answer arrives, the map updates by itself and shows "Conectado".
@@ -200,6 +260,20 @@ Tools used:
 | Release APK | R8 was turned off, so the APK shipped every class of every library (31.6 MB, 7 dex files) |
 | Date label in Attendance | A new `DateTimeFormatter` was created every time the label was drawn |
 | Attendance list | We suspected the list was rebuilt on every recomposition. The measurement showed it was not (see K1) |
+
+#### Sebastián Rodríguez:
+Measured on the same phone (OPPO CPH2625, debug build), with the same account and steps before and after each change. As in Santiago's, each optimization has a log commit first and the change after, so both versions run the same code except for the optimization.
+
+Tools used:
+- **Android Studio Memory Profiler** (Track Memory Consumption, Java/Kotlin allocations): objects created during the action, filtered by class.
+- **Logcat counters:** debug logs that count the repeated work and the time (`DescartarCambios`, `ImportarEscaneo`, `LecturaPagina`).
+- **JVM benchmark tests:** the same fixed data in both versions, 50 warm-up runs and 300 measured runs.
+
+| Step | What we found |
+|:---|:---|
+| Discard the day's attendance (K8) | One Room query and one preferences write per mark: 47 queries for 46 students |
+| Match scanned rows to known students (K5) | Every row normalized every known name again and compiled two `Regex` each time |
+| Read a scanned page (K6) | The OCR parser compiled a new `Regex` for every row and name |
 
 #### Micro-optimizations
 #### Santiago Quiroz:
@@ -307,6 +381,116 @@ After, Logcat `AsistenciaLista` with `remember` + `derivedStateOf` (the list was
 | Time per build | ≈ 1.5 ms | ≈ 1.5 ms |
 
 It did not improve, so we did not merge it. Compose already runs again only the part of the screen that reads the state that changed. The list was only rebuilt when the search or the marks changed, which is exactly when it has to be rebuilt. There was no extra work to save. We kept it here because the measurement is what told us to drop it.
+
+#### Sebastián Rodríguez:
+
+**1. Discard the day's changes in Attendance with one query and one write (K8)**
+
+"Descartar cambios" looked up each student in a `List` and, for every mark, asked Room again (`buscar`) and wrote its base to SharedPreferences with its own `edit().apply()`. Now it reuses the rows it already read, looks up ids in a `Set` and saves every base in one `edit()`.
+
+```kotlin
+// Before: one query and one write per mark
+.filter { it.estudianteId in ids && … }
+for (m in conMarca) { if (recordarBase(m.estudianteId, m.fecha)) escrituras++ }
+
+// After: the day's rows once, a Set and one edit for every base
+val seleccionados = ids.toSet()
+.filter { it.estudianteId in seleccionados && … }
+ControlSincronizacion.recordarBases(appContext, bases, conectividad)
+```
+
+Logcat, tag `DescartarCambios` (46 students):
+```
+Before  Día descartado: 46 marcas de 46 estudiantes, 47 consultas a Room, 46 escrituras a preferencias en 419 ms
+After   Día descartado: 46 marcas de 46 estudiantes, 1 consultas a Room, 1 escrituras a preferencias (46 bases) en 79 ms
+```
+
+Memory Profiler, `SQLiteCursor` (one per Room query) in the whole recording. The recording also counts the queries of the screen redrawing and the sync, so the exact number comes from Logcat:
+
+<p align="center">
+  <img width="800" alt="k8-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-k8-antes.png" />
+</p>
+<p align="center">
+  <img width="800" alt="k8-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-k8-despues.png" />
+</p>
+
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| Room queries | 47 | 1 | -98% |
+| Preferences writes | 46 | 1 | -98% |
+| Time (average of 3) | 401 ms | 96 ms | -76% |
+| `SQLiteCursor` in the recording | 215 | 162 | -25% |
+
+**2. Normalize the known students once when importing a scanned list (K5)**
+
+For every scanned row, the matching normalized the names of all the known students again, and every normalization compiled two new `Regex`. Now the two `Regex` are constants and the known names are normalized once per import (`Padron`).
+
+```kotlin
+// Before: two Regex per normalization, and every known name again for every row
+.replace(Regex("\\p{M}+"), "").replace(Regex("\\s+"), " ")
+conocidos.firstOrNull { normalizar(it.nombre) == nombre … }
+
+// After: constants, and the known names normalized once
+private val MARCAS = Regex("\\p{M}+")
+private val ESPACIOS = Regex("\\s+")
+class Padron(conocidos: List<EstudianteConocido>) {
+    private val entradas = conocidos.map { it to normalizar(it.nombre) }.toMutableList()
+}
+```
+
+Logcat, tag `ImportarEscaneo` (no student was created: every row already existed):
+```
+Before  Lista importada: 6 filas contra 57 conocidos (6 ya existían, 0 nuevos), 103 normalizaciones, 206 Regex creados, búsqueda en 99.1 ms
+After   Lista importada: 11 filas contra 57 conocidos (11 ya existían, 0 nuevos), 68 normalizaciones, 0 Regex creados, búsqueda en 47.9 ms
+```
+
+Memory Profiler, `Pattern` (one per `Regex`) while importing:
+
+<p align="center">
+  <img width="800" alt="k5-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-k5-antes.png" />
+</p>
+<p align="center">
+  <img width="800" alt="k5-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-k5-despues.png" />
+</p>
+
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| `Pattern` allocated (phone) | 208 | 2 | -99% |
+| Normalizations per import (JVM, 30 rows vs 46 known) | 1,150 | 76 | -93% |
+| `Regex` per import (JVM) | 2,300 | 0 | -100% |
+| Time per import (JVM, average of 300) | 3.01 ms | 0.94 ms | -69% |
+
+**3. Compile the OCR parsing `Regex` once (K6)**
+
+`ListaAsistenciaParser` and `FusionFilas` created a new `Regex` every time they split a row or normalized a name. Now they are constants.
+
+```kotlin
+// Before
+.replace(Regex("\\p{M}+"), "").replace(Regex("\\s+"), " ")
+val tokens = texto.split(Regex("\\s+"))
+
+// After
+private val MARCAS = Regex("\\p{M}+")
+private val ESPACIOS = Regex("\\s+")
+val tokens = texto.split(ESPACIOS)
+```
+
+Memory Profiler, `Pattern` while reading one page (6 rows before, 13 rows after):
+
+<p align="center">
+  <img width="800" alt="k6-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-k6-antes.png" />
+</p>
+<p align="center">
+  <img width="800" alt="k6-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-k6-despues.png" />
+</p>
+
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| `Pattern` allocated (phone) | 119 | 14 | -88% |
+| `Regex` per page (JVM, 125 OCR pieces) | 122 | 0 | -100% |
+| Time per page (JVM, average of 300) | 0.48 ms | 0.37 ms | -23% |
+
+The time gain is small because the OCR itself takes hundreds of ms per page; what disappears is the repeated work. After the change the page with 13 rows still allocates far fewer `Pattern` than the one with 6 rows before.
 
 ### Flutter
 
