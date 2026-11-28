@@ -90,6 +90,12 @@ This is the full list of what the app delivers and the sprint where each feature
 
 With developer mode on, the sheet shows how many pages the worker has read and the thumbnail cache hits and misses.
 
+#### Juan Triviño (Flutter) [#71](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/71) [#72](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/72)
+
+**Screens that showed nothing or the wrong thing.** The feedback was about states that were not clear. The opens card showed 0/2 before reading the phone, "Cambiar" in the day context card could leave an empty list with no way out, the new group dialog showed its errors under the name field and Actividades said there were no plans while it was still loading. Each one now has a loading state, a way out and a message for each case.
+
+**Admin reports without internet.** Uso semanal and Sincronización only said "No pudimos cargar el reporte". They now show the last saved copy with "No se pudo actualizar · datos guardados el …" and reload by themselves when the connection comes back.
+
 ---
 
 ## 3. Business questions
@@ -170,12 +176,20 @@ You open it from Reportes > Niveles or from the "Niveles por institución" card 
 
 **Levels by institution (BQ 17).** [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issues [#129](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/129) [#131](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/131)
 
+#### Juan Triviño (Flutter):
+<p align="center">
+  <img width="300" alt="Teachers at risk" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/juan-en-riesgo-conectado.jpg" />
+</p>
+
+**Teachers at risk (BQ 14).** You open it from Reportes > En riesgo in the admin portal. It lists the teachers who opened the app half as much or less last week than in the three weeks before, with how many times they opened it and how many times they usually do, with the biggest drop first. It tells the admin which teachers to contact before they stop using the app. [#70](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/70)
+
 ### a) New feature per teammate in your app
 | FT | Purpose | Kotlin contributor | Flutter contributor |
 |:---:|---|---|---|
 | 1 | **Attendance Map:** a new admin view, opened from the "Weekly attendance" card in the Summary. It shows, in a color grid, the attendance percentage of every institution for each day of the current week: green ≥85%, amber 70–85%, red <70%. It shows the lowest-attendance schools first. | Santiago Quiroz | Samuel Charry |
 | 2 | **Crash report:** a new admin report (Reportes > Fallos) that answers BQ 16. It shows the crash-free sessions, the crashes per week and where they concentrate. | Santiago Quiroz | Samuel Charry |
 | 3 | **Levels by institution:** a new admin view (Reportes > Niveles and a card in Resumen) that answers BQ 17. It shows the % of assessed students still at Beginner, the institution that needs most support and a bar with the 6 levels per institution, filtered by subject and grade. It works offline. | Mateo Cante | Isabela Mantilla |
+| 4 | **Teachers at risk:** a new admin view (Reportes > En riesgo) that answers BQ 14. It lists the teachers whose opens last week were half or less of their usual weekly opens, with the biggest drop first. It works offline with the last saved list. | Sebastián Rodríguez | Juan Triviño |
 
 ### b) multi-threading/concurrency
 #### Santiago Quiroz (Kotlin):
@@ -268,6 +282,26 @@ The logs panel (developer mode) shows both steps. With 3 schools and 10 days:
 22:30:01  compute() terminó en 3 ms
 ```
 
+#### Juan Triviño (Flutter):
+I used two different things, one in the report and one in the screens that were waiting for work they did not need.
+
+1. **`Future.wait` and `compute` in the teachers at risk report.** The rule needs the opens of the last four complete weeks, so the four requests start at the same time and `Future.wait` waits for all of them. Then `TeacherAtRisk.findAtRisk` applies the risk rule in another isolate with `compute()`, so the screen keeps responding. [#70](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/70)
+2. **Fire and forget in the opens card, the new group dialog and the report copy.** The card waited for the network send (up to 20 seconds without signal) before showing the count, the dialog waited for the grouping session to be sent and the report waited to write its saved copy. Now the data is saved on the phone first, the screen shows the result and the rest goes on in the background with `unawaited`. A failure is written to the log and a send that fails stays pending. It is Dart async in the same isolate, not another thread. [#86](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/86)
+
+```dart
+// Four weeks at the same time, then the rule in another isolate
+final answers = await Future.wait([
+  for (final String week in weeks)
+    _api.request('GET', 'appOpens/teachers', query: {'week': week}),
+]);
+final teachers = await compute(TeacherAtRisk.findAtRisk, answers);
+
+// Opens card: save, show the count and send in the background
+await repository.recordOpen();
+await _refresh();
+unawaited(_sendInBackground());
+```
+
 ### c) local storage
 #### Santiago Quiroz (Kotlin):
 **App-specific files.** The attendance map keeps a JSON copy on the phone (`ArchivoRespuestas`, in `filesDir`). The admin can also save the map as a text report (`ReportesAsistencia`, in `filesDir/reportes_asistencia`). The saved reports panel lists them, and each one opens without internet and can be shared or deleted. The crash report also keeps a JSON copy on the phone.
@@ -316,6 +350,11 @@ The attendance map uses two kinds of local storage:
 The crash report (BQ 16) also writes each crash to a JSON file before uploading it.
 
 I used key-value for the map because it's small and it's always read as a whole, and files for the reports because they're documents meant to be shared.
+
+#### Juan Triviño (Flutter):
+**SharedPreferences (key-value).** The last answer of each admin report is saved as JSON together with the time it was saved, one copy per account and report (`enad_saved_report_v1_<uid>_<report>`). It is the copy shown when there is no internet: teachers at risk, weekly opens and grouping sync. A damaged copy is ignored instead of failing. The opens of the teacher are also kept on the phone until the server confirms them.
+
+I used key-value because each copy is small, it is always read as a whole and it has to be separated by account.
 
 ### d) caching
 #### Santiago Quiroz (Kotlin):
@@ -386,6 +425,17 @@ TOTAL: <N> instituciones en <ms> ms · peticiones=0 · desde caché=<N> · ...
 **Cache then network.** When the map opens, the last saved map shows right away with "Actualizando…". At the same time the app asks the network. When the answer arrives, the map updates by itself and shows "Conectado".
 
 There are two layers: first it looks for the map in memory (`ReportsRepository.cache`), and if the app was closed, it uses the copy saved on the phone. `load()` is a Stream, so it can send the saved map first (`cache`) and then the fresh one (`red`) without making the screen wait. When the memory copy is used, the logs panel shows `Caché en memoria (RAM): ACIERTO`.
+
+#### Juan Triviño (Flutter):
+**Cache then network.** When the report opens, the saved copy shows right away with "Actualizando…". When the answer arrives it replaces the list and the notice changes to "Conectado". If the request fails, the saved copy stays with "No se pudo actualizar · datos guardados el …".
+
+There are two layers: the copy saved on the phone and, on the network call, `MemoryCache` (`ReportsRepository.cache`), which keeps each answer for 5 minutes so changing report chips does not ask again. The refresh button skips it.
+
+<p align="center">
+  <img width="300" alt="Teachers at risk while updating" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/juan-en-riesgo-actualizando.jpg" />
+</p>
+
+The list is already on screen while it updates.
 
 ### e) eventual connectivity strategy FOR EVERY FEATURE
 #### Santiago Quiroz (Kotlin):
@@ -486,6 +536,39 @@ crash telemetry
 | Caching + retrieving strategy | Local first, upload later |
 | Storage type | 3.c Other: app-specific files |
 | Stored data type | JSON |
+
+#### Juan Triviño (Flutter):
+teachers at risk
+
+| Field | Value |
+|---|---|
+| Event | The admin opens Reportes > En riesgo without internet |
+| System response | Shows the last saved list with "No se pudo actualizar · datos guardados el …"; reloads by itself when the connection comes back. Without a saved copy it shows an error message that says why |
+| Caching + retrieving strategy | 5. Cache then network |
+| Storage type | SharedPreferences (key-value) |
+| Stored data type | JSON |
+
+weekly opens report and grouping sync report (same behavior)
+
+| Field | Value |
+|---|---|
+| Event | The admin opens Uso semanal or Sincronización without internet |
+| System response | Shows the last saved report with the same notice, and keeps the content while it refreshes. It reloads by itself when the connection comes back |
+| Caching + retrieving strategy | 5. Cache then network |
+| Storage type | SharedPreferences (key-value) |
+| Stored data type | JSON |
+
+opens card on Hoy
+
+| Field | Value |
+|---|---|
+| Event | The teacher opens the app without internet |
+| System response | The open is saved on the phone and the card shows the count right away. It says how many opens are waiting and has an "Enviar ahora" button; they are sent when the connection comes back |
+| Caching + retrieving strategy | Local first, send later |
+| Storage type | SharedPreferences (key-value) |
+| Stored data type | JSON |
+
+<!-- JUAN: add here the airplane-mode screenshot of Reportes > En riesgo (images/sprint4/) -->
 
 ---
 
@@ -822,6 +905,27 @@ DevTools — Performance: while the map reloads, the app stays at 120 FPS, with 
   <img width="951" height="439" alt="Screenshot 2026-11-17 at 11 50 29 AM" src="https://github.com/user-attachments/assets/24c41b42-554a-4ef8-8175-b9ee8dc53207" />
 </p>
 
+#### Juan Triviño:
+I measured with a Stopwatch in a local benchmark that gives the same input before and after each change (median of several runs, Dart VM on my computer). For the opens card I also counted how many times the saved list is read and decoded on each refresh.
+
+Before:
+```
+[BENCH pick] students=200 median=4259 us (15 runs)
+[BENCH pick] students=1000 median=30658 us (15 runs)
+[BENCH pick] students=5000 median=203529 us (15 runs)
+[BENCH opens] reads per refresh=6 median=2559 us (30 runs, 100 stored opens)
+```
+
+After:
+```
+[BENCH pick] students=200 median=1324 us (15 runs)
+[BENCH pick] students=1000 median=3699 us (15 runs)
+[BENCH pick] students=5000 median=11839 us (15 runs)
+[BENCH opens] reads per refresh=1 median=953 us (30 runs, 100 stored opens)
+```
+
+<!-- JUAN: add here the DevTools screenshots before and after (iPhone, profile mode) -->
+
 #### Micro-optimizations
 #### Samuel Charry:
 1. Request both weeks at the same time.
@@ -857,6 +961,55 @@ Days of this week that have not happened yet have no attendance, so they are no 
 | Network time | ≈ 1823 ms | ≈ 775 ms |
 
 The map now loads ≈57% faster.
+
+#### Juan Triviño: [#81](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/81)
+1. Automatic grouping: work out the level and the grade once per student.
+
+When the teacher creates a group with the Automática method, the students are sorted by level, grade and name. Before, each comparison of the sort worked out both levels again and compiled a `RegExp` to read the grade. With 200 students that is about 1,500 comparisons.
+
+```dart
+// Before: the level and the regex are rebuilt in every comparison
+int grade(Student s) => int.tryParse(s.grade.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+free.sort((a, b) {
+  final int byLevel = rank(a).compareTo(rank(b)); // rank() calls levelOrder()
+  ...
+});
+
+// After: the regex is a constant and each student is worked out once
+static final RegExp _nonDigits = RegExp(r'[^0-9]');
+final keyed = [
+  for (final Student s in free)
+    (student: s, rank: _rank(s, subject), grade: _grade(s)),
+];
+keyed.sort((a, b) { ... }); // compares keyed values, nothing is recalculated
+```
+
+| Students | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| 200 | 4.3 ms | 1.3 ms | -69% |
+| 1000 | 30.7 ms | 3.7 ms | -88% |
+| 5000 | 203.5 ms | 11.8 ms | -94% |
+
+2. Weekly opens card: read the saved list once.
+
+Each refresh asked for this week's opens, the pending ones and the four weeks before as three separate questions, and every question read and decoded the whole saved list again.
+
+```dart
+// Before: three questions, six reads
+count = await repository.weeklyCount();
+pending = await repository.pendingCount();
+risk = EngagementRisk.fromWeeklyOpens(await repository.completedWeeksOpens(4));
+
+// After: one read, everything is counted in memory
+final summary = await repository.weekSummary(4);
+```
+
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| Reads of the saved list | 6 | 1 | -83% |
+| Time per refresh (100 saved opens) | 2.6 ms | 1.0 ms | -63% |
+
+I checked that nothing changes: the new order matches the old algorithm on random students and `weekSummary` gives the same numbers as the three separate questions. These times were measured on the Dart VM, not on the iPhone; a normal class has about 200 students, so on the phone the clear change is the number of repeated calls and reads.
 
 ---
 
