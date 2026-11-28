@@ -40,7 +40,7 @@ This is the full list of what the app delivers and the sprint where each feature
 | F31 | **Crash report (BQ 16):** crash-free sessions, crashes per week and where they happen | Santiago Quiroz | Samuel Charry [#102](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/102) |
 | F32 | **Levels by institution:** how many students are at each level, per institution | Mateo Cante | Isabela Mantilla [#94](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/94) |
 | F33 | **Teachers at risk (BQ 14):** teachers whose weekly opens dropped | Sebastián Rodríguez | Juan Triviño [#70](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/70) |
-| F34 | **Hours CSV:** the hours report saved as a CSV, with a preview before sharing it | Sebastián Rodríguez | To confirm |
+| F34 | **Hours CSV:** the hours report saved as a CSV, with a preview before sharing it | Sebastián Rodríguez |  |
 
 ### Sprint 3
 
@@ -100,7 +100,7 @@ With developer mode on, the sheet shows how many pages the worker has read and t
 | 2 | T1 | What percentage of attendance marks conflicts between devices, by institution, connectivity and platform?<br>Find competing attendance writes. | Santiago Quiroz | Samuel Charry |
 | 3 | T2 | How many times has this teacher opened the app this week?<br>Show personal usage. | Santiago Quiroz | Juan Triviño |
 | 4 | T2 | Which of this teacher's attendance marks were not applied, and what value was kept for each student?<br>Review rejected marks. | Santiago Quiroz | Samuel Charry |
-| 5 | T2 | How many days have passed since each student's last assessment in each subject?<br>Find students who need reassessment. | Sebastián Rodríguez | To confirm |
+| 5 | T2 | How many days have passed since each student's last assessment in each subject?<br>Find students who need reassessment. | Sebastián Rodríguez |  |
 | 6 | T2 | How many students has the teacher assessed in each subject?<br>Show assessment coverage. | Mateo Cante<br>Earlier code: Santiago Quiroz | Isabela Mantilla |
 | 7 | T3 | How long does a teacher take to classify 25 students?<br>Simplify classification. | Mateo Cante | Isabela Mantilla |
 | 8 | T3 | Do well-lit, steady photos recognize more rows and fail less? How many use auto capture?<br>Evaluate capture assistance. | Mateo Cante | Isabela Mantilla |
