@@ -906,9 +906,9 @@ DevTools — Performance: while the map reloads, the app stays at 120 FPS, with 
 </p>
 
 #### Juan Triviño:
-I measured with a Stopwatch in a local benchmark that gives the same input before and after each change (median of several runs, Dart VM on my computer). For the opens card I also counted how many times the saved list is read and decoded on each refresh.
+I used two tools, both on the Dart VM on my computer: a Stopwatch in a benchmark that gives the same input before and after each change (median of several runs), and the CPU profiler of the VM, which gives the same samples as the CPU Profiler tab of DevTools (one sample every 100 µs). For the opens card I also counted how many times the saved list is read and decoded on each refresh.
 
-Before:
+Stopwatch, before:
 ```
 [BENCH pick] students=200 median=4259 us (15 runs)
 [BENCH pick] students=1000 median=30658 us (15 runs)
@@ -916,7 +916,7 @@ Before:
 [BENCH opens] reads per refresh=6 median=2559 us (30 runs, 100 stored opens)
 ```
 
-After:
+Stopwatch, after:
 ```
 [BENCH pick] students=200 median=1324 us (15 runs)
 [BENCH pick] students=1000 median=3699 us (15 runs)
@@ -924,16 +924,17 @@ After:
 [BENCH opens] reads per refresh=1 median=953 us (30 runs, 100 stored opens)
 ```
 
-What I measured before changing anything, with Stopwatch in the benchmark:
+CPU profiler, sort of the automatic grouping with 5000 students (15 runs):
 
-| Case | Input | Time | What was repeated |
-|:---|:---:|:---:|---|
-| Sort of the automatic grouping | 200 students | 4.3 ms | The level and the `RegExp` of the grade were rebuilt in every comparison |
-| Sort of the automatic grouping | 1000 students | 30.7 ms | Same |
-| Sort of the automatic grouping | 5000 students | 203.5 ms | Same |
-| Refresh of the weekly opens card | 100 saved opens | 2.6 ms | The saved list was read and decoded 6 times |
+| | Before | After |
+|:---|:---:|:---:|
+| Samples | 19,968 | 1,133 |
+| Compiling the `RegExp` | 1,478 (7.4%) | 0 |
+| `replaceAll` (matching the regex) | 15,249 (76.4%) | 647 (57.1%) |
+| `levelOrder` | 2,520 (12.6%) | 107 (9.4%) |
+| Time of the 15 runs | 3,272 ms | 185 ms |
 
-The time of the sort grows faster than the number of students because the repeated work happens in every comparison, so these two were the ones I changed.
+Before, most of the time went into `replaceAll` and into compiling the `RegExp`, both repeated in every comparison of the sort. After the change the regex is compiled once and runs once per student; `replaceAll` is still the largest part, but it now runs 5,000 times per run instead of in every comparison.
 
 #### Micro-optimizations
 #### Samuel Charry:
@@ -999,6 +1000,8 @@ keyed.sort((a, b) { ... }); // compares keyed values, nothing is recalculated
 | 1000 | 30.7 ms | 3.7 ms | -88% |
 | 5000 | 203.5 ms | 11.8 ms | -94% |
 
+CPU profiler with 5000 students: 19,968 samples before and 1,133 after (-94%).
+
 2. Weekly opens card: read the saved list once.
 
 Each refresh asked for this week's opens, the pending ones and the four weeks before as three separate questions, and every question read and decoded the whole saved list again.
@@ -1018,7 +1021,7 @@ final summary = await repository.weekSummary(4);
 | Reads of the saved list | 6 | 1 | -83% |
 | Time per refresh (100 saved opens) | 2.6 ms | 1.0 ms | -63% |
 
-I checked that nothing changes: the new order matches the old algorithm on random students and `weekSummary` gives the same numbers as the three separate questions. These times were measured on the Dart VM, not on the iPhone; a normal class has about 200 students, so on the phone the clear change is the number of repeated calls and reads.
+I checked that nothing changes: the new order matches the old algorithm on random students and `weekSummary` gives the same numbers as the three separate questions. A normal class has about 200 students, so the clear change in practice is the number of repeated calls and reads.
 
 ---
 
