@@ -58,6 +58,7 @@ With developer mode on, the sheet shows how many pages the worker has read and t
 |:---:|:---:|---|---|---|
 | 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>Show the admin at a glance where attendance is falling. | Santiago Quiroz | Samuel Charry |
 | 16 | T1 | Each week, what percentage of app sessions end in a crash, and in which screen, app version, Android version and phone model do the crashes concentrate?<br>Find where the app fails so the team can fix it first. | Santiago Quiroz | Samuel Charry |
+| 17 | T4 | For each institution, what percentage of assessed students is still at the Beginner level in Reading and Math, and which institution needs the most support?<br>Show the foundation where to send support. | Mateo Cante | Isabela Mantilla |
 
 #### BQ 16 (Santiago Quiroz)
 **How it is answered:** every time the app opens it records an `app_session` event in Firestore. If the app closes because of an error, `RegistroFallos` saves the crash in a file on the phone, and on the next start it uploads it as an `app_crash` event with the screen, app version, Android version and phone model. Saving it first on the phone means no crash is lost, even if there was no internet when the app failed.
@@ -76,6 +77,14 @@ A few things work a bit differently in Flutter:
 
 The crash is written to a file first and uploaded when someone is signed in, so it isn't lost if there's no internet. You can see it in Reportes > Fallos, with the same view as in Kotlin.
 
+<!-- MATEO-SECCIONES-SPRINT4 -->
+#### BQ 17 (Mateo Cante)
+<!-- MATEO: explica con tus palabras cómo se responde la BQ (qué datos usa, dónde se calcula, por qué es tipo 4) -->
+
+**Where to see it:** admin portal > Reportes > Niveles, or the "Niveles por institución" card in Resumen.
+
+**Code:** local storage [#120](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/120) · multi-threading [#124](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/124) · caching [#128](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/128) · view and eventual connectivity [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132)
+
 ### New view
 #### Samuel Charry:
 <p align="center">
@@ -92,11 +101,18 @@ The crash is written to a file first and uploaded when someone is signed in, so 
   <img width="300" alt="vista-previa-texto" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/sebastian-vista-previa-texto.png" />
 </p>
 
+#### Mateo Cante (Kotlin):
+<!-- MATEO: agrega aquí la captura de la vista "Niveles por institución" (súbela al wiki en images/sprint4/) -->
+<!-- MATEO: describe la vista: dónde se abre, qué muestra y qué filtros tiene -->
+
+**Levels by institution (BQ 17).** [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issues [#129](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/129) [#131](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/131)
+
 ### a) New feature per teammate in your app
 | FT | Purpose | Kotlin contributor | Flutter contributor |
 |:---:|---|---|---|
 | 1 | **Attendance Map:** a new admin view, opened from the "Weekly attendance" card in the Summary. It shows, in a color grid, the attendance percentage of every institution for each day of the current week: green ≥85%, amber 70–85%, red <70%. It shows the lowest-attendance schools first. | Santiago Quiroz | Samuel Charry |
 | 2 | **Crash report:** a new admin report (Reportes > Fallos) that answers BQ 16. It shows the crash-free sessions, the crashes per week and where they concentrate. | Santiago Quiroz | Samuel Charry |
+| 3 | **Levels by institution:** a new admin view (Reportes > Niveles and a card in Resumen) that answers BQ 17. It shows the % of assessed students still at Beginner, the institution that needs most support and a bar with the 6 levels per institution, filtered by subject and grade. It works offline. | Mateo Cante | Isabela Mantilla |
 
 ### b) multi-threading/concurrency
 #### Santiago Quiroz (Kotlin):
@@ -137,6 +153,25 @@ fun guardarEnSegundoPlano(uid: String, nombre: String, json: String) {
 - **Why here:** the copy is only needed the next time there is no internet, so nobody has to wait for it.
 - `viewModelScope` is not used because it would cancel the write when the teacher leaves the screen. One thread keeps the writes in order, so "Cerrar sesión" (`borrarTodo`) runs after any pending write and never leaves a file behind.
 - A failed write is only logged; the screen already has its data.
+
+#### Mateo Cante (Kotlin):
+<!-- MATEO: explica por qué contar los niveles es trabajo de CPU y por qué va en Dispatchers.Default y no en el hilo principal -->
+
+**Count each institution on `Dispatchers.Default`** [#124](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/124) · Issues [#121](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/121) [#122](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/122) [#123](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/123)
+
+`app/src/main/java/com/enad/enadmovil/data/niveles/ContarNiveles.kt`
+```kotlin
+suspend fun contarEnSegundoPlano(
+    estudiantesJson: String,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    contar: (String) -> IntArray = ::contarNiveles
+): IntArray = withContext(dispatcher) { contar(estudiantesJson) }
+```
+
+Logcat, tag `niveles` (one line per institution):
+```
+Dispatchers.Default: <institución> contada en <N> µs (<KB> KB de JSON)
+```
 
 #### Samuel Charry (Flutter):
 In the attendance map I use two things, and each one does a different job:
@@ -180,6 +215,34 @@ The logs panel (developer mode) shows both steps. With 3 schools and 10 days:
 - **Why files:** the data is structured and meant to be shared (CSV opens in Excel or Sheets), it is small and it must persist.
 - **Why internal first:** the report must be exportable at any time, even without internet.
 - **Why external for the export:** it is the only part of the app that uses it, and other apps cannot read it on Android 10+.
+
+#### Mateo Cante (Kotlin):
+<!-- MATEO: explica por qué SQLite (relacional) para los conteos y por qué SharedPreferences para el filtro -->
+
+**Relational database (Room/SQLite) + SharedPreferences** [#120](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/120) [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issues [#117](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/117) [#118](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/118) [#119](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/119) [#131](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/131)
+
+- Database: `enad_niveles_v1.db` (`NivelesDatabase`), separate from `AppDatabase`.
+- Table `conteos_nivel`: one row per institution, subject, grade and level, with an index for the filters.
+- SharedPreferences `enad_niveles`: last subject and grade per admin (`niveles_materia_<uid>`, `niveles_grado_<uid>`).
+
+`data/local/niveles/NivelesDao.kt`
+```kotlin
+@Query(
+    "SELECT schoolId, nombreInstitucion, nivel, SUM(estudiantes) AS estudiantes, MIN(guardadoEn) AS guardadoEn " +
+        "FROM conteos_nivel " +
+        "WHERE docenteUid = :uid AND materia = :materia AND (:grado = 0 OR grado = :grado) " +
+        "GROUP BY schoolId, nombreInstitucion, nivel"
+)
+abstract suspend fun sumasPorNivel(uid: String, materia: String, grado: Int): List<SumaNivel>
+
+@Transaction
+open suspend fun guardarInstitucion(uid: String, schoolId: String, nombre: String, conteos: IntArray, guardadoEn: Long)
+```
+
+`screens/admin/NivelesViewModel.kt`
+```kotlin
+prefs.edit().putString(claveMateria(), estado.materia).putInt(claveGrado(), estado.grado).apply()
+```
 
 #### Samuel Charry (Flutter):
 The attendance map uses two kinds of local storage:
@@ -226,6 +289,36 @@ ACIERTO lectura tamaño 8 (aciertos 3, fallos 2, 1 tamaños guardados)   <- airp
 |:---|:---:|:---:|
 | Backend requests when "Crear grupo" opens again | 1 | 0 |
 
+#### Mateo Cante (Kotlin):
+<!-- MATEO: explica la estrategia (cache, falling back to network), por qué 30 minutos y por qué una institución tras otra -->
+
+**Files in the app's cache folder, cache falling back to network** [#128](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/128) · Issues [#125](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/125) [#126](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/126) [#127](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/127)
+
+| Rule | Value |
+|:---|:---:|
+| Valid for | 30 min |
+| Deleted when not refreshed for | 7 days |
+| Files at most | 60 |
+| Folder | `cacheDir/enad_niveles_cache` |
+
+`data/repository/NivelesRepository.kt`
+```kotlin
+suspend fun cacheORed(clave: String, etiqueta: String, pedir: suspend () -> String): String {
+    if (!forzar) {
+        cache.fresco(clave)?.let { desdeCache++; return it }
+    }
+    peticiones++
+    val cuerpo = pedir()
+    cache.guardar(clave, cuerpo)
+    return cuerpo
+}
+```
+
+Logcat, tag `niveles`, second opening within 30 minutes:
+```
+TOTAL: <N> instituciones en <ms> ms · peticiones=0 · desde caché=<N> · ...
+```
+
 #### Samuel Charry (Flutter):
 **Cache then network.** When the map opens, the last saved map shows right away with "Actualizando…". At the same time the app asks the network. When the answer arrives, the map updates by itself and shows "Conectado".
 
@@ -262,6 +355,29 @@ crash telemetry
 | Caching + retrieving strategy | Local first, upload later |
 | Storage type | 3.c Other: app-specific files |
 | Stored data type | Text file |
+
+#### Mateo Cante (Kotlin):
+<!-- MATEO: explica las estrategias que usa la vista de niveles y qué anti-patrones evita -->
+
+**Levels view** [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issue [#130](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/130)
+
+| Situation | What the view shows |
+|:---|:---|
+| Downloading | "Actualizando… N de M instituciones" |
+| No internet, saved levels | "Sin conexión. Niveles guardados hoy a las …" |
+| No internet, nothing saved | "Aún no hay niveles guardados en este celular. Conéctate a internet y toca Actualizar…" |
+| Some institutions failed | "N sin actualizar · se muestran sus datos guardados" |
+| Internet comes back | "Volvió la conexión. Toca Actualizar para traer los niveles nuevos." |
+
+`screens/admin/NivelesViewModel.kt`
+```kotlin
+mostrar() // what is saved in SQLite first
+if (enLinea()) actualizar() else _uiState.update { it.copy(estado = estadoSinConexion(it.filas.isNotEmpty())) }
+
+override fun onAvailable(network: Network) { // the internet came back
+    if (estado == EstadoNiveles.SIN_CONEXION || estado == EstadoNiveles.VACIO) _uiState.update { it.copy(volvioConexion = true) }
+}
+```
 
 #### Samuel Charry (Flutter):
 attendance map
@@ -343,6 +459,15 @@ Tools used:
 | Discard the day's attendance (K8) | One Room query and one preferences write per mark: 47 queries for 46 students |
 | Match scanned rows to known students (K5) | Every row normalized every known name again and compiled two `Regex` each time |
 | Read a scanned page (K6) | The OCR parser compiled a new `Regex` for every row and name |
+
+#### Mateo Cante:
+<!-- MATEO: describe dónde y cómo mediste (dispositivo, datos, pasos) -->
+
+Tools used:
+- **On-device benchmark** (`app/src/androidTest/java/com/enad/enadmovil/ConteoNivelesBenchmark.kt`): 20 institutions of 400 students (136 KB of JSON each), 3 warm-up rounds and 5 measured rounds, on an Android emulator (API 37). It also checks that the result does not change.
+- **ART runtime stats** (`Debug.getRuntimeStat`): `art.gc.bytes-allocated` and `art.gc.gc-count`, read with `adb logcat -s niveles-bench`.
+- **Logcat timer** (tag `niveles`): counting time per institution in µs.
+<!-- MATEO: si sacas capturas del Memory Profiler (Java/Kotlin allocations), agrégalas aquí -->
 
 #### Micro-optimizations
 #### Santiago Quiroz:
@@ -560,6 +685,40 @@ Memory Profiler, `Pattern` while reading one page (6 rows before, 13 rows after)
 | Time per page (JVM, average of 300) | 0.48 ms | 0.37 ms | -23% |
 
 The time gain is small because the OCR itself takes hundreds of ms per page; what disappears is the repeated work. After the change the page with 13 rows still allocates far fewer `Pattern` than the one with 6 rows before.
+
+#### Mateo Cante:
+
+**1. Count the levels with a streaming JSON reader, without per-student objects (K9)** [#137](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/137) · Issue [#136](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/136)
+<!-- MATEO: explica qué hacía el código antes, qué cambiaste, qué estrategia del curso es y por qué mejora -->
+
+`app/src/main/java/com/enad/enadmovil/data/niveles/ContarNiveles.kt`
+```kotlin
+// Before (LectorEstudiantes.kt, now removed): JSONObject builds every field, then one EstudianteNivel + HashMap per student
+fun contarNiveles(estudiantesJson: String): IntArray = contarEstudiantes(leerEstudiantes(estudiantesJson))
+val ordenes = HashMap<String, Int?>(NivelesInstitucion.MATERIAS.size)
+estudiantes += EstudianteNivel(grado = o.optInt("grade", 0), retirado = o.optBoolean("retired", false), ordenPorMateria = ordenes)
+
+// After: one streaming pass, only grade, retired and orden, straight into the IntArray
+JsonReader(StringReader(estudiantesJson)).use { r ->
+    ...
+    while (r.hasNext()) sumarDelJson(r, conteos)
+}
+sumarEstudiante(conteos, grado, retirado, lectura, matematicas) // primitives, no object per student
+```
+
+Logcat, tag `niveles-bench` (20 institutions × 400 students):
+```
+Before  tiempo por institución: mediana=23515 µs · min=22120 µs · max=26249 µs
+Before  memoria asignada por institución=955 KB · GC durante la medición=32
+After   tiempo por institución: mediana=13518 µs · min=9377 µs · max=18281 µs
+After   memoria asignada por institución=86 KB · GC durante la medición=3
+```
+
+| | Before | After | Change |
+|:---|:---:|:---:|:---:|
+| Memory allocated per institution | 953–955 KB | 86–87 KB | -91% |
+| GC during the measurement | 29–32 | 3 | -90% |
+| Time per institution (median) | 23.5–36 ms | 13.5–23.7 ms | lower (emulator noise) |
 
 ### Flutter
 
