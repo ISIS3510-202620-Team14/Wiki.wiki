@@ -171,7 +171,10 @@ The crash is written to a file first and uploaded when someone is signed in, so 
 </p>
 
 #### Mateo Cante (Kotlin):
-<!-- MATEO: agrega aquí la captura de la vista "Niveles por institución" (súbela al wiki en images/sprint4/) -->
+<p align="center">
+  <img width="300" alt="mateo-niveles-vista" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/mateo-niveles-vista.png" />
+</p>
+
 You open it from Reportes > Niveles or from the "Niveles por institución" card in the admin Summary. At the top it shows what percentage of the assessed students is still at Beginner and which institution needs the most support. Below, each institution has a bar with its 6 levels and its Beginner share, in red when it is 50% or more. You can filter by subject (Lectura or Matemáticas) and grade (Todos, 3°, 4°, 5°), and the last filter is kept after closing the app.
 
 **Levels by institution (BQ 17).** [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issues [#129](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/129) [#131](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/131)
