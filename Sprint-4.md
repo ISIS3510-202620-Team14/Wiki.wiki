@@ -1202,7 +1202,7 @@ final summary = await repository.weekSummary(4);
  
 I checked that nothing changes: the new order matches the old algorithm on random students and `weekSummary` gives the same numbers as the three separate questions. A normal class has about 200 students, so the clear change in practice is the number of repeated calls and reads.
  
-#### 5.2.2.3 Isabela Mantilla Mora [#__](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/__)
+#### 5.2.2.3 Isabela Mantilla Mora [#104](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/104)
  
 ##### 1. Classification: group the students once, with an indexed loop
  
