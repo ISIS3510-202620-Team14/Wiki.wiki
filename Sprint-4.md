@@ -777,6 +777,20 @@ After   tiempo por institución: mediana=13518 µs · min=9377 µs · max=18281 
 After   memoria asignada por institución=86 KB · GC durante la medición=3
 ```
 
+Benchmark output on the device (`adb logcat -s niveles-bench`), 3 runs before and 3 runs after:
+
+<p align="center">
+  <img width="900" alt="k9-logcat" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/mateo-k9-logcat.png" />
+</p>
+
+Before and after, from the same benchmark runs:
+
+<p align="center">
+  <img width="300" alt="k9-memoria" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/mateo-k9-memoria.png" />
+  <img width="300" alt="k9-gc" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/mateo-k9-gc.png" />
+  <img width="300" alt="k9-tiempo" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/mateo-k9-tiempo.png" />
+</p>
+
 | | Before | After | Change |
 |:---|:---:|:---:|:---:|
 | Memory allocated per institution | 953–955 KB | 86–87 KB | -91% |
