@@ -79,7 +79,7 @@ The crash is written to a file first and uploaded when someone is signed in, so 
 
 <!-- MATEO-SECCIONES-SPRINT4 -->
 #### BQ 17 (Mateo Cante)
-<!-- MATEO: explica con tus palabras cómo se responde la BQ (qué datos usa, dónde se calcula, por qué es tipo 4) -->
+**How it is answered:** the app downloads the students of every institution from the backend (`GET /students?schoolId=`), counts how many students are at each ENAd level in Reading and Math, by grade, and keeps those counts in SQLite on the phone. From the counts it calculates the share of assessed students still at Beginner in each institution, and sorts the institutions so the one that needs the most support comes first. It is a type 4 question because its answer is for the ENAd foundation, which decides where to send support, not for the teacher who uses the app.
 
 **Where to see it:** admin portal > Reportes > Niveles, or the "Niveles por institución" card in Resumen.
 
@@ -103,7 +103,7 @@ The crash is written to a file first and uploaded when someone is signed in, so 
 
 #### Mateo Cante (Kotlin):
 <!-- MATEO: agrega aquí la captura de la vista "Niveles por institución" (súbela al wiki en images/sprint4/) -->
-<!-- MATEO: describe la vista: dónde se abre, qué muestra y qué filtros tiene -->
+You open it from Reportes > Niveles or from the "Niveles por institución" card in the admin Summary. At the top it shows what percentage of the assessed students is still at Beginner and which institution needs the most support. Below, each institution has a bar with its 6 levels and its Beginner share, in red when it is 50% or more. You can filter by subject (Lectura or Matemáticas) and grade (Todos, 3°, 4°, 5°), and the last filter is kept after closing the app.
 
 **Levels by institution (BQ 17).** [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issues [#129](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/129) [#131](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/131)
 
@@ -155,7 +155,7 @@ fun guardarEnSegundoPlano(uid: String, nombre: String, json: String) {
 - A failed write is only logged; the screen already has its data.
 
 #### Mateo Cante (Kotlin):
-<!-- MATEO: explica por qué contar los niveles es trabajo de CPU y por qué va en Dispatchers.Default y no en el hilo principal -->
+Counting the levels means decoding the JSON of hundreds of students for every institution, which is CPU work. On the main thread the screen would freeze while the admin waits, so each institution is counted with `withContext(Dispatchers.Default)`, the thread pool for CPU work, and the UI keeps drawing and showing the progress. The function only receives the JSON text and returns a new `IntArray`, so it does not share state with other threads. It is the Kotlin version of `Isolate.run` in Flutter.
 
 **Count each institution on `Dispatchers.Default`** [#124](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/124) · Issues [#121](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/121) [#122](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/122) [#123](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/123)
 
@@ -217,7 +217,7 @@ The logs panel (developer mode) shows both steps. With 3 schools and 10 days:
 - **Why external for the export:** it is the only part of the app that uses it, and other apps cannot read it on Android 10+.
 
 #### Mateo Cante (Kotlin):
-<!-- MATEO: explica por qué SQLite (relacional) para los conteos y por qué SharedPreferences para el filtro -->
+The counts are structured (institution, subject, grade and level) and the view filters them by subject and grade, so a relational database fits: each filter is one `GROUP BY` query, also without internet. I used a separate Room database so `AppDatabase` did not need a migration. Each institution is saved in one transaction, so it is never left half written, and the data is separated by teacher uid. The last subject and grade the admin chose are small key-value data, so they go in SharedPreferences, and the view opens with the same filter after closing the app.
 
 **Relational database (Room/SQLite) + SharedPreferences** [#120](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/120) [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issues [#117](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/117) [#118](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/118) [#119](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/119) [#131](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/131)
 
@@ -290,7 +290,7 @@ ACIERTO lectura tamaño 8 (aciertos 3, fallos 2, 1 tamaños guardados)   <- airp
 | Backend requests when "Crear grupo" opens again | 1 | 0 |
 
 #### Mateo Cante (Kotlin):
-<!-- MATEO: explica la estrategia (cache, falling back to network), por qué 30 minutos y por qué una institución tras otra -->
+Each backend answer is kept as a file in the app's cache folder. The view first looks for a valid file and goes to the network only when there is none or it expired (cache, falling back to network). Levels only change when a teacher assesses students, so an admin report can be 30 minutes old: reopening the view within that time downloads nothing and saves mobile data. Institutions are downloaded one after another, not all at once, so a weak rural connection is not saturated, and if one fails the next one goes on. The cache is temporary on purpose, because the persistent copy is in SQLite. The refresh button skips the cache.
 
 **Files in the app's cache folder, cache falling back to network** [#128](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/128) · Issues [#125](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/125) [#126](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/126) [#127](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/127)
 
@@ -357,7 +357,7 @@ crash telemetry
 | Stored data type | Text file |
 
 #### Mateo Cante (Kotlin):
-<!-- MATEO: explica las estrategias que usa la vista de niveles y qué anti-patrones evita -->
+The view never needs the network to show something: it always shows what is saved in SQLite first and uses the network only when the cache expired or the admin taps refresh (cache, falling back to network). It checks the connection before asking, so the progress never gets stuck. Institutions that fail keep their saved data and are marked "sin actualizar", so no content is lost. With nothing saved and no internet, it explains what to do instead of showing a blank screen (generic fallback). When the internet comes back, it offers "Actualizar", so the admin decides when to spend mobile data.
 
 **Levels view** [#132](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/132) · Issue [#130](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/130)
 
@@ -461,7 +461,7 @@ Tools used:
 | Read a scanned page (K6) | The OCR parser compiled a new `Regex` for every row and name |
 
 #### Mateo Cante:
-<!-- MATEO: describe dónde y cómo mediste (dispositivo, datos, pasos) -->
+I measured the level counting on an Android emulator (API 37) with an on-device benchmark, so the before and the after use exactly the same data. As in Santiago's and Sebastián's, the first commits only add the measurement (the µs log and the benchmark) and the last one adds the change, so both versions run the same code except for the optimization. Each version was run several times.
 
 Tools used:
 - **On-device benchmark** (`app/src/androidTest/java/com/enad/enadmovil/ConteoNivelesBenchmark.kt`): 20 institutions of 400 students (136 KB of JSON each), 3 warm-up rounds and 5 measured rounds, on an Android emulator (API 37). It also checks that the result does not change.
@@ -689,7 +689,7 @@ The time gain is small because the OCR itself takes hundreds of ms per page; wha
 #### Mateo Cante:
 
 **1. Count the levels with a streaming JSON reader, without per-student objects (K9)** [#137](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/pull/137) · Issue [#136](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/issues/136)
-<!-- MATEO: explica qué hacía el código antes, qué cambiaste, qué estrategia del curso es y por qué mejora -->
+Before, counting one institution parsed the whole `GET /students` JSON with `JSONObject`, which creates an object for every field of every student (name, campus, age…), even though only four values are needed. Then each student was copied into an `EstudianteNivel` with a `HashMap`, and that list was walked again to count. Now `JsonReader` reads the JSON in streaming, in one pass, takes only `grade`, `retired` and `orden`, and adds each student straight into the `IntArray` with a function that receives primitives. These are two strategies from the class: avoid creating unnecessary objects and use primitives instead of wrappers. With fewer objects the garbage collector works much less while the admin downloads the levels: the memory allocated per institution went down 91% and the GC ran 3 times instead of about 30. The benchmark also checks that the 42 counts are exactly the same as before.
 
 `app/src/main/java/com/enad/enadmovil/data/niveles/ContarNiveles.kt`
 ```kotlin
