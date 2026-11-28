@@ -568,7 +568,7 @@ opens card on Hoy
 | Storage type | SharedPreferences (key-value) |
 | Stored data type | JSON |
 
-<!-- JUAN: add here the airplane-mode screenshot of Reportes > En riesgo (images/sprint4/) -->
+To check it: open Reportes > En riesgo once with internet so the copy is saved, then turn on airplane mode and open it again. The list is still there with the notice, and it reloads by itself when the connection comes back.
 
 ---
 
@@ -924,7 +924,16 @@ After:
 [BENCH opens] reads per refresh=1 median=953 us (30 runs, 100 stored opens)
 ```
 
-<!-- JUAN: add here the DevTools screenshots before and after (iPhone, profile mode) -->
+What I measured before changing anything, with Stopwatch in the benchmark:
+
+| Case | Input | Time | What was repeated |
+|:---|:---:|:---:|---|
+| Sort of the automatic grouping | 200 students | 4.3 ms | The level and the `RegExp` of the grade were rebuilt in every comparison |
+| Sort of the automatic grouping | 1000 students | 30.7 ms | Same |
+| Sort of the automatic grouping | 5000 students | 203.5 ms | Same |
+| Refresh of the weekly opens card | 100 saved opens | 2.6 ms | The saved list was read and decoded 6 times |
+
+The time of the sort grows faster than the number of students because the repeated work happens in every comparison, so these two were the ones I changed.
 
 #### Micro-optimizations
 #### Samuel Charry:
