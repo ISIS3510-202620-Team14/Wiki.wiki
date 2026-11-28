@@ -1,5 +1,3 @@
-ENAd Sprint4 wiki v9
- · MD
 # ENAd Móvil — Sprint 4
  
 **Contents**
@@ -226,7 +224,7 @@ A few things work differently in Flutter:
  
 ### 4.2.5 Isabela Mantilla Mora (Flutter)
  
-<p align="center"><img width="300" alt="isabela-niveles-en-linea" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-niveles-en-linea.png" /></p>
+<p align="center"><img width="300" alt="isabela-niveles-en-linea" src="https://github.com/user-attachments/assets/535e905d-f515-4ef7-807b-4a259eb83ecd" /></p>
 **Levels by institution (BQ 17).** You open it from the "Niveles por institución" card in the admin Resumen. At the top it shows the percentage of assessed students still at Beginner, the institution that needs the most support, a bar with the 6 levels of all the institutions together and how many students are in each level. Below, under "Instituciones", each institution has its position (the first one in red), a bar with its 6 levels and its Beginner share, in red when it is 50% or more. You can filter by subject (Lectura or Matemáticas) and grade (Todos, 3°, 4°, 5°), and the last filter is kept for each admin. [#94](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/94) · [#97](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/97) · Issue [#84](https://github.com/ISIS3510-202620-Team14/front_end_flutter/issues/84)
  
 ## 4.3 a) New feature per teammate in your app
@@ -378,7 +376,7 @@ Isolate.run: I.E.R. La Esperanza contada en 50 ms
 Isolate.run: rogelio contada en 43 ms
 ```
  
-<p align="center"><img width="800" alt="isabela-isolate-logs" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-isolate-logs.png" /></p>
+<p align="center"><img width="800" alt="isabela-isolate-logs" src="https://github.com/user-attachments/assets/73ab6cd4-496b-4f74-8ebc-4b5a72f4b931" /></p>
 **Futures with `then` / `catchError` in my admin reports (Sprint 3 fix).** Saving the copy of a report does not make the screen wait, and when the admin portal opens the five reports are prefetched one after another, so they are ready without internet. [#95](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/95)
  
 `lib/data/repository/report_loader.dart`
@@ -589,7 +587,7 @@ Caché: Demostración Samuel — no es una institución real (archivo válido, n
 Caché: I.E.R. La Esperanza (archivo válido, no se pide a la red)
 ```
  
-<p align="center"><img width="300" alt="isabela-niveles-como-se-cargo" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-niveles-como-se-cargo.png" /></p>
+<p align="center"><img width="300" alt="isabela-niveles-como-se-cargo" src="https://github.com/user-attachments/assets/2479c43c-72ea-4282-b4c8-23082cfa5f00" /></p>
 **ArrayMap for the student progress (Sprint 3 fix).** `ProgressCache` keeps each student's progress for 2 minutes in a sorted array of hashes and an array with the keys and values, searched with binary search, 64 entries at most. [#91](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/91)
  
 ## 4.7 e) Eventual connectivity strategy FOR EVERY FEATURE
@@ -751,7 +749,7 @@ if (await _online()) {
 }
 ```
  
-<p align="center"><img width="300" alt="isabela-niveles-sin-conexion" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-niveles-sin-conexion.png" /></p>
+<p align="center"><img width="300" alt="isabela-niveles-sin-conexion" src="https://github.com/user-attachments/assets/83a7d658-e7a9-4ef3-a416-8fb2eea9da75" /></p>
 To check it: open Niveles por institución once with internet, turn on airplane mode and open it again. The levels are still there with the notice.
  
 #### 4.7.5.2 Admin reports (Clasificación, Escaneo, Revisión, Actividades, Evaluaciones)
@@ -764,7 +762,7 @@ To check it: open Niveles por institución once with internet, turn on airplane 
 | Storage type | 3.c Other: app-specific files |
 | Stored data type | JSON |
  
-<p align="center"><img width="300" alt="isabela-reporte-sin-conexion" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-reporte-sin-conexion.png" /> <img width="300" alt="isabela-reporte-sin-copia" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-reporte-sin-copia.png" /> <img width="300" alt="isabela-reporte-volvio-conexion" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-reporte-volvio-conexion.png" /></p>
+<p align="center"><img width="300" alt="isabela-reporte-sin-conexion" src="https://github.com/user-attachments/assets/b0a47447-e016-40d0-a7bf-a8d3df66bb01" /> <img width="300" alt="isabela-reporte-sin-copia" src="https://github.com/user-attachments/assets/4a221dfd-7a09-4d6d-bee4-cc088fb36a2c" /> <img width="300" alt="isabela-reporte-volvio-conexion" src="https://github.com/user-attachments/assets/2c772ec0-5589-4ad9-b10d-0420a5c1ae57" /></p>
 To check it: open Clasificación once with internet, turn on airplane mode and open it again. The saved copy is shown with the notice, and it updates by itself when the internet comes back.
  
 ---
@@ -1100,8 +1098,8 @@ I measured on a physical phone (Samsung Galaxy A33, Android 16) with `flutter ru
  
 The phone used, and one commit per optimization:
  
-<p align="center"><img width="800" alt="isabela-celular-profile" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-celular-profile.png" /></p>
-<p align="center"><img width="800" alt="isabela-commits-mo" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-commits-mo.png" /></p>
+<p align="center"><img width="800" alt="isabela-celular-profile" src="https://github.com/user-attachments/assets/2834db74-2c01-48cc-8eae-6509bf9fe669" /></p>
+<p align="center"><img width="800" alt="isabela-commits-mo" src="https://github.com/user-attachments/assets/bfeec99d-5cd9-4193-9ebe-868c7ead06ec" /></p>
 Tools used:
  
 - **Flutter DevTools — Performance:** UI time of each frame (with its build, layout and paint phases) and the average FPS.
@@ -1225,10 +1223,10 @@ for (int i = 0; i < all.length; i++) {
  
 Before (DevTools):
  
-<p align="center"><img width="800" alt="isabela-mo1-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo1-antes.png" /></p>
+<p align="center"><img width="800" alt="isabela-mo1-antes" src="https://github.com/user-attachments/assets/3d0b40fb-551c-4605-9dbb-d831b3e1b644" /></p>
 After (DevTools):
  
-<p align="center"><img width="800" alt="isabela-mo1-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo1-despues.png" /></p>
+<p align="center"><img width="800" alt="isabela-mo1-despues" src="https://github.com/user-attachments/assets/a5e637cc-c0e1-4fc9-81e0-8d4d6fae6f85" /></p>
 | | Before | After | Change |
 |:---|:---:|:---:|:---:|
 | Heaviest UI frame (opening cards and changing the course) | 11.1 ms (build 8.3 ms) | 7.0 ms (no build phase) | -37% |
@@ -1263,8 +1261,8 @@ Before  SQLite=35.6 ms · SQLite=27.5 ms · SQLite=39.4 ms
 After   SQLite=15.3 ms · SQLite=13.0 ms · SQLite=16.6 ms
 ```
  
-<p align="center"><img width="800" alt="isabela-mo2-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo2-antes.png" /></p>
-<p align="center"><img width="800" alt="isabela-mo2-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo2-despues.png" /></p>
+<p align="center"><img width="800" alt="isabela-mo2-antes" src="https://github.com/user-attachments/assets/42e5c86d-051e-4e80-ad5c-dfcc59fd32c5" /></p>
+<p align="center"><img width="800" alt="isabela-mo2-despues" src="https://github.com/user-attachments/assets/c2095d16-811f-4907-81bf-0d748f18d7d8" /></p>
 | | Before | After | Change |
 |:---|:---:|:---:|:---:|
 | Time saving 3 institutions (average of 3 refreshes) | 34.2 ms | 15.0 ms | -56% |
@@ -1288,8 +1286,8 @@ static const BorderRadius _barRadius = BorderRadius.all(Radius.circular(6));
 static const Widget _emptyBar = ColoredBox(color: AppTheme.line);
 ```
  
-<p align="center"><img width="800" alt="isabela-mo3-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo3-antes.png" /></p>
-<p align="center"><img width="800" alt="isabela-mo3-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo3-despues.png" /></p>
+<p align="center"><img width="800" alt="isabela-mo3-antes" src="https://github.com/user-attachments/assets/d98e87c7-44a3-444c-88ea-2e970ae17b1c" /></p>
+<p align="center"><img width="800" alt="isabela-mo3-despues" src="https://github.com/user-attachments/assets/4f42d846-5f55-4080-bade-532ca32d25bf" /></p>
 | | Before | After | Change |
 |:---|:---:|:---:|:---:|
 | Heaviest UI frame scrolling the list | 6.2 ms (build 3.5 ms) | 4.5 ms (build 1.8 ms) | -27% (build -49%) |
@@ -1298,12 +1296,14 @@ static const Widget _emptyBar = ColoredBox(color: AppTheme.line);
  
 `flutter analyze` with the rule on, before and after:
  
-<p align="center"><img width="800" alt="isabela-mo3-linter-antes" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo3-linter-antes.png" /></p>
-<p align="center"><img width="800" alt="isabela-mo3-linter-despues" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/isabela-mo3-linter-despues.png" /></p>
+<p align="center"><img width="800" alt="isabela-mo3-linter-antes" src="https://github.com/user-attachments/assets/c3d24d8d-b998-403b-aa94-726b76e34e19" /></p>
+<p align="center"><img width="800" alt="isabela-mo3-linter-despues" src="https://github.com/user-attachments/assets/ebcc2248-b9b1-49d1-8638-3609c762bf6a" /></p>
 One run per case on the same phone; frame times can change a few ms between runs. With 3 institutions and one course the gains in the frames are small; what disappears is the repeated work.
  
 ---
  
 # 6. Ethics video
+ 
 https://youtu.be/pknty_U9ICM?si=aQZMBoDnWW_2Xqwv
+ 
  
