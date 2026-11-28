@@ -22,6 +22,7 @@
   - [5.1 Kotlin](#51-kotlin)
   - [5.2 Flutter](#52-flutter)
 - [6. Ethics video](#6-ethics-video)
+- [7. Additional links](#7-additional-links)
 ---
  
 # Team
@@ -1306,4 +1307,19 @@ One run per case on the same phone; frame times can change a few ms between runs
  
 https://youtu.be/pknty_U9ICM?si=aQZMBoDnWW_2Xqwv
  
+---
+ 
+# 7. Additional links
+ 
+**Releases and repositories**
+ 
+- Kotlin release: [v.3.0.0](https://github.com/ISIS3510-202620-Team14/front_end_kotlin/releases/tag/v.3.0.0)
+- Kotlin repository: [github.com/ISIS3510-202620-Team14/front_end_kotlin](https://github.com/ISIS3510-202620-Team14/front_end_kotlin)
+- Flutter release: [v4.0](https://github.com/ISIS3510-202620-Team14/front_end_flutter/releases/tag/v4.0)
+- Flutter repository: [github.com/ISIS3510-202620-Team14/front_end_flutter](https://github.com/ISIS3510-202620-Team14/front_end_flutter)
+**Project and milestones**
+ 
+- Sprint 4 Sub-Group 14 Flutter project: [github.com/orgs/ISIS3510-202620-Team14/projects/15](https://github.com/orgs/ISIS3510-202620-Team14/projects/15)
+- Sprint 4 milestone (Wiki): [github.com/ISIS3510-202620-Team14/Wiki/milestone/13](https://github.com/ISIS3510-202620-Team14/Wiki/milestone/13)
+- Sprint 4 milestones (Flutter front end): [github.com/ISIS3510-202620-Team14/front_end_flutter/milestones](https://github.com/ISIS3510-202620-Team14/front_end_flutter/milestones)
  
