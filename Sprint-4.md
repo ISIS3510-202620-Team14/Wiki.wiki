@@ -18,6 +18,23 @@
 
 ## 2. Features by sprint
 
+### Changes after the Sprint 3 oral exam
+#### Samuel Charry (Flutter) — [#101](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/101)
+In the oral exam the professor pointed out two things in the scanner, so I fixed them:
+
+**Thumbnails stay when you close the scanner.** Before, if you closed the "Escanear lista de estudiantes" sheet and opened it again, the pages and their thumbnails were gone. Now the scan stays in memory (`ScanSession`) until you import the list or tap "Descartar páginas". When you open it again the same pages are there, and the thumbnails come straight from the cache instead of decoding the photo again.
+
+**A different multi-threading strategy.** In Sprint 3 every page was parsed with `compute()`, which creates a new isolate for each page and kills it when it's done. Now there is one worker isolate (`ParserWorker`) that is created with `Isolate.spawn` the first time, and every page is sent to it as a message (`SendPort` / `ReceivePort`). The next pages reuse the same isolate.
+
+```
+Main isolate                          Worker isolate (created once)
+parse(page 1) ── (words, reply) ──►   parseLines()
+              ◄── rows ───────────
+parse(page 2) ── (words, reply) ──►   parseLines()   (same isolate)
+```
+
+With developer mode on, the sheet shows how many pages the worker has read and the thumbnail cache hits and misses.
+
 ---
 
 ## 3. Business questions
@@ -48,7 +65,7 @@
 | BQ | Type | Question / purpose | Kotlin contributor | Flutter contributor |
 |:---:|:---:|---|---|---|
 | 15 | T2 | What attendance percentage did each institution have each day this week, and which one dropped the most compared to last week?<br>Show the admin at a glance where attendance is falling. | Santiago Quiroz | Samuel Charry |
-| 16 | T1 | Each week, what percentage of app sessions end in a crash, and in which screen, app version, Android version and phone model do the crashes concentrate?<br>Find where the app fails so the team can fix it first. | Santiago Quiroz | To confirm |
+| 16 | T1 | Each week, what percentage of app sessions end in a crash, and in which screen, app version, Android version and phone model do the crashes concentrate?<br>Find where the app fails so the team can fix it first. | Santiago Quiroz | Samuel Charry |
 
 #### BQ 16 (Santiago Quiroz)
 **How it is answered:** every time the app opens it records an `app_session` event in Firestore. If the app closes because of an error, `RegistroFallos` saves the crash in a file on the phone, and on the next start it uploads it as an `app_crash` event with the screen, app version, Android version and phone model. Saving it first on the phone means no crash is lost, even if there was no internet when the app failed.
@@ -57,11 +74,23 @@ The backend module `crashes` (`GET /crashes/report`) groups the last 8 weeks and
 
 **Where to see it:** admin portal > Reportes > Fallos. It shows the percentage of crash-free sessions, the number of crashes, a line with the crash rate per week and bars per screen, version, model and Android version.
 
+#### BQ 16 (Samuel Charry, Flutter) — [#102](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/102)
+I did the same as Santiago so both apps send the same data. Every time the app opens it saves an `app_session` event, and when there's an error nobody catches it saves an `app_crash` with the screen, app version, phone model and system version. Both go to the same `events` collection as Kotlin, so the backend report counts both apps together.
+
+A few things work a bit differently in Flutter:
+- An error in Flutter doesn't always close the app, so I count any error that nobody catches as a crash (layout overflow warnings don't count). Only the first one in each session counts, since the report counts sessions.
+- Flutter doesn't name its screens the way Kotlin's navigation does, so the screen comes from the file where the error happened (for example `attendance_map_view`).
+- On iPhone the system version is sent as "iOS 26.5".
+
+The crash is written to a file first and uploaded when someone is signed in, so it isn't lost if there's no internet. You can see it in Reportes > Fallos, with the same view as in Kotlin.
+
 ### New view
 #### Samuel Charry:
 <p align="center">
   <img width="300" height="621" alt="Screenshot 2026-11-17 at 9 41 09 AM" src="https://github.com/user-attachments/assets/5e79f7ea-f55a-493e-a91c-e6fd17f18e21" />
 </p>
+
+**Attendance map (BQ 15).** You open it from the "Asistencia de la semana" card in the admin Summary. It's a color grid with each school's attendance for every day of this week (green ≥85%, amber 70–85%, red <70%), with the lowest schools at the top, and it tells you which school dropped the most compared to last week. You can also save the map as a text report, open it later without internet, share it or delete it.
 
 #### Sebastián Rodríguez (Kotlin):
 **Hours CSV preview.** In Reportes > Horas, "Exportar" now opens a full-screen preview before sharing. It reads the exported file on an IO thread, so it shows exactly what will be shared: the file name, where it was saved, how many weeks and columns it has, a **Tabla** tab and a **Texto** tab with the raw CSV. "Compartir" opens the share sheet and "Cerrar" goes back.
@@ -75,7 +104,7 @@ The backend module `crashes` (`GET /crashes/report`) groups the last 8 weeks and
 | FT | Purpose | Kotlin contributor | Flutter contributor |
 |:---:|---|---|---|
 | 1 | **Attendance Map:** a new admin view, opened from the "Weekly attendance" card in the Summary. It shows, in a color grid, the attendance percentage of every institution for each day of the current week: green ≥85%, amber 70–85%, red <70%. It shows the lowest-attendance schools first. | Santiago Quiroz | Samuel Charry |
-| 2 | **Crash report:** a new admin report (Reportes > Fallos) that answers BQ 16. It shows the crash-free sessions, the crashes per week and where they concentrate. | Santiago Quiroz | To confirm |
+| 2 | **Crash report:** a new admin report (Reportes > Fallos) that answers BQ 16. It shows the crash-free sessions, the crashes per week and where they concentrate. | Santiago Quiroz | Samuel Charry |
 
 ### b) multi-threading/concurrency
 #### Santiago Quiroz (Kotlin):
@@ -118,17 +147,36 @@ fun guardarEnSegundoPlano(uid: String, nombre: String, json: String) {
 - A failed write is only logged; the screen already has its data.
 
 #### Samuel Charry (Flutter):
-I use concurrency with Future.wait to make many requests at the same time, a bunch of GETS:
+In the attendance map I use two things, and each one does a different job:
+
+1. **Concurrency with `Future.wait`.** To build the map I need the students of every school for every day (last week plus this week up to today). Instead of asking one by one, I start all the requests at once and `Future.wait` waits for all of them. This stays on the main isolate, because the app is only waiting for the network, and one isolate can wait for many requests at the same time.
+2. **Multi-threading with `compute`.** Once the answers arrive, `buildAttendanceMap` calculates the percentages in another isolate with `compute()`, so the screen keeps responding while it calculates.
 
 ```dart
-[
-  {name: "I.E.R. La Esperanza", thisWeek: [lista lun, lista mar, ...], lastWeek: [...]},
-  {name: "UMATEO", thisWeek: [...], lastWeek: [...]},
-  {name: "UJUANES", ...},
-]
+// Start one request per school and per day, all at the same time
+for (final school in schools) {
+  for (final String day in asked) {
+    requests.add(_api.request('GET', 'students',
+        query: {'schoolId': school['id'], 'date': day}));
+  }
+}
+final responses = await Future.wait(requests);
+
+// Calculate the percentages in another isolate
+final AttendanceMap map = await compute(buildAttendanceMap, {
+  'days': thisWeek,
+  'schools': schools,
+});
 ```
 
-and multithreading with compute to run the heavy calculation on another thread, so the user interface never freezes.
+The logs panel (developer mode) shows both steps. With 3 schools and 10 days:
+```
+22:30:00  GET schools → 3 instituciones
+22:30:00  Future.wait: 30 peticiones en paralelo
+22:30:01  Future.wait terminó en 1060 ms
+22:30:01  compute(): calculando en otro isolate
+22:30:01  compute() terminó en 3 ms
+```
 
 ### c) local storage
 #### Santiago Quiroz (Kotlin):
@@ -142,7 +190,14 @@ and multithreading with compute to run the heavy calculation on another thread, 
 - **Why external for the export:** it is the only part of the app that uses it, and other apps cannot read it on Android 10+.
 
 #### Samuel Charry (Flutter):
-**App-specific files.** The admin can save the map as a text report inside the app. The "Reportes guardados" screen lists all the reports. Each one opens without internet and can be shared or deleted.
+The attendance map uses two kinds of local storage:
+
+1. **SharedPreferences (key-value).** Every time the map is calculated I save it as JSON, one copy per user. That's the copy the map shows when there's no internet.
+2. **App files.** The admin can save the map as a text report (`attendance_reports/<uid>/reporte_asistencia_<date>.txt`). "Reportes guardados" lists them, and each one can be opened without internet, shared or deleted.
+
+The crash report (BQ 16) also writes each crash to a JSON file before uploading it.
+
+I used key-value for the map because it's small and it's always read as a whole, and files for the reports because they're documents meant to be shared.
 
 ### d) caching
 #### Santiago Quiroz (Kotlin):
@@ -181,6 +236,8 @@ ACIERTO lectura tamaño 8 (aciertos 3, fallos 2, 1 tamaños guardados)   <- airp
 
 #### Samuel Charry (Flutter):
 **Cache then network.** When the map opens, the last saved map shows right away with "Actualizando…". At the same time the app asks the network. When the answer arrives, the map updates by itself and shows "Conectado".
+
+There are two layers: first it looks for the map in memory (`ReportsRepository.cache`), and if the app was closed, it uses the copy saved on the phone. `load()` is a Stream, so it can send the saved map first (`cache`) and then the fresh one (`red`) without making the screen wait. When the memory copy is used, the logs panel shows `Caché en memoria (RAM): ACIERTO`.
 
 ### e) eventual connectivity strategy FOR EVERY FEATURE
 #### Santiago Quiroz (Kotlin):
@@ -238,6 +295,26 @@ attendance map
 </p>
 
 - **When the internet comes back:** the map reloads by itself and the notice changes back to "Conectado".
+
+crash report
+
+| Field | Value |
+|---|---|
+| Event | The admin opens Reportes > Fallos without internet |
+| System response | Shows the last saved report with "Sin conexión. Datos guardados" and the date. It reloads by itself when the connection comes back |
+| Caching + retrieving strategy | Network first, falling back to the saved copy |
+| Storage type | 3.c Other: app-specific files |
+| Stored data type | JSON |
+
+crash telemetry
+
+| Field | Value |
+|---|---|
+| Event | The app has an error without internet |
+| System response | The crash is saved in a file and uploaded when someone is signed in. Firestore keeps the event on the phone until there's internet |
+| Caching + retrieving strategy | Local first, upload later |
+| Storage type | 3.c Other: app-specific files |
+| Stored data type | JSON |
 
 ---
 
@@ -529,9 +606,15 @@ Before, for each school, last week's requests started only after this week's req
 'thisWeek': await Future.wait([for (final day in days) _students(id, day)]),
 'lastWeek': await Future.wait([for (final day in lastWeek) _students(id, day)]),
 
-// After: one wait for all days
+// After: one wait for every school and every day
 
-final lists = await Future.wait([for (final day in asked) _students(id, day)]);
+for (final school in schools) {
+  for (final String day in asked) {
+    requests.add(_api.request('GET', 'students',
+        query: {'schoolId': school['id'], 'date': day}));
+  }
+}
+final responses = await Future.wait(requests);
 ```
 
 2. Skip future days.
@@ -546,6 +629,8 @@ Days of this week that have not happened yet have no attendance, so they are no 
 | Network time | ≈ 1823 ms | ≈ 775 ms |
 
 The map now loads ≈57% faster.
+
+The number of requests depends on the day of the week: schools × (5 days of last week + the days of this week that already happened). I measured on a Tuesday, so it was 3 × 7 = 21. On a Friday it's 3 × 10 = 30, which is why the logs in the multi-threading section show 30.
 
 ---
 
