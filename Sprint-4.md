@@ -19,19 +19,11 @@
 ## 2. Features by sprint
 
 ### Changes after the Sprint 3 oral exam
-#### Samuel Charry (Flutter) — [#101](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/101)
-In the oral exam the professor pointed out two things in the scanner, so I fixed them:
+#### Samuel Charry (Flutter) [#101](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/101)
 
-**Thumbnails stay when you close the scanner.** Before, if you closed the "Escanear lista de estudiantes" sheet and opened it again, the pages and their thumbnails were gone. Now the scan stays in memory (`ScanSession`) until you import the list or tap "Descartar páginas". When you open it again the same pages are there, and the thumbnails come straight from the cache instead of decoding the photo again.
+**Thumbnails stay when you close the scanner.** 
 
-**A different multi-threading strategy.** In Sprint 3 every page was parsed with `compute()`, which creates a new isolate for each page and kills it when it's done. Now there is one worker isolate (`ParserWorker`) that is created with `Isolate.spawn` the first time, and every page is sent to it as a message (`SendPort` / `ReceivePort`). The next pages reuse the same isolate.
-
-```
-Main isolate                          Worker isolate (created once)
-parse(page 1) ── (words, reply) ──►   parseLines()
-              ◄── rows ───────────
-parse(page 2) ── (words, reply) ──►   parseLines()   (same isolate)
-```
+**A different multi-threading strategy.** 
 
 With developer mode on, the sheet shows how many pages the worker has read and the thumbnail cache hits and misses.
 
@@ -74,7 +66,7 @@ The backend module `crashes` (`GET /crashes/report`) groups the last 8 weeks and
 
 **Where to see it:** admin portal > Reportes > Fallos. It shows the percentage of crash-free sessions, the number of crashes, a line with the crash rate per week and bars per screen, version, model and Android version.
 
-#### BQ 16 (Samuel Charry, Flutter) — [#102](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/102)
+#### BQ 16 (Samuel Charry, Flutter)[#102](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/102)
 I did the same as Santiago so both apps send the same data. Every time the app opens it saves an `app_session` event, and when there's an error nobody catches it saves an `app_crash` with the screen, app version, phone model and system version. Both go to the same `events` collection as Kotlin, so the backend report counts both apps together.
 
 A few things work a bit differently in Flutter:
@@ -629,8 +621,6 @@ Days of this week that have not happened yet have no attendance, so they are no 
 | Network time | ≈ 1823 ms | ≈ 775 ms |
 
 The map now loads ≈57% faster.
-
-The number of requests depends on the day of the week: schools × (5 days of last week + the days of this week that already happened). I measured on a Tuesday, so it was 3 × 7 = 21. On a Friday it's 3 × 10 = 30, which is why the logs in the multi-threading section show 30.
 
 ---
 
