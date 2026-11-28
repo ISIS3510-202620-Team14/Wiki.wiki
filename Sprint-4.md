@@ -18,18 +18,13 @@
   <img width="900" alt="value-proposition" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/value-proposition.png" />
 </p>
 
-**Are we delivering it?** For the most part, yes. The proposal says the app has to replace paper without depending on internet, keep one ID per student, keep math and reading apart, and not lose a student's progress when they change group. This is how the app does it now:
+We think the app delivers most of what we promised. Teachers can work without internet: attendance, hours, assessments and groups are saved on the phone and sync later, and the scanner reads paper class lists offline. Each student has one code, and the import checks for duplicates. Math and reading have their own assessments, levels and groups, and a student's history stays when they change group.
 
-- **Paper without a constant connection:** attendance, hours, assessments and groups are saved on the phone first and synced when there's internet. The scanner reads paper class lists on the phone itself, so it works offline too (F02, F03, F04, F17).
-- **One ID per student:** every student has a code, and the scanner and the import check for duplicates before saving (F01, F17).
-- **Math and reading apart:** each subject has its own assessments, level scale and groups (F04, F05, F06).
-- **Progress that isn't lost:** every assessment is saved with the student, the date and the level, so the history stays when a student moves to another group (F04, F07).
+The BQs help us check it: BQ 7 (time to classify 25 students), BQ 14 (teachers about to stop using the app), BQ 15 (where attendance is dropping) and BQ 16 (where the app crashes).
 
-The business questions show whether it's working: BQ 7 measures how long it takes to classify 25 students, BQ 14 finds teachers who are about to stop using the app, BQ 15 shows where attendance is dropping and BQ 16 shows where the app fails so we fix it first.
+The app is funded by donations from foundations, companies and public programs (Sprint 1). They want results they can see, and the admin reports are what the foundation shows them.
 
-**Revenue model.** As we said in Sprint 1, the app is paid for with donations from foundations, companies and public programs that support education. Those donors pay for results they can measure, so the admin reports (attendance map, levels by institution, assessments by grade, teachers at risk) are what the foundation can show them. The data we collect is what makes the app fundable.
-
-**Compared to what we described at first.** The core is the same: an offline-first app for rural teachers and mentors that covers assessment, grouping and tracking. What changed is that the admin side grew a lot more than we planned, because the foundation needs evidence for its donors, and we added the scanner because typing class lists by hand was too slow. What's still limited is the same thing the proposal marks as hard: we still reach teachers only through the foundation, and remote support in areas with no signal has to wait until the phone syncs.
+Compared to our first idea, the core didn't change. The admin side grew more than we planned, and we added the scanner because typing class lists took too long. What's still hard is what the proposal already marked as hard: we only reach teachers through the foundation, and areas without signal have to wait for the phone to sync.
 
 ---
 
