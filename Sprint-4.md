@@ -14,9 +14,77 @@
 
 ## 1. Value proposition
 
+<p align="center">
+  <img width="900" alt="value-proposition" src="https://github.com/ISIS3510-202620-Team14/Wiki/wiki/images/sprint4/value-proposition.png" />
+</p>
+
+**Are we delivering it?** For the most part, yes. The proposal says the app has to replace paper without depending on internet, keep one ID per student, keep math and reading apart, and not lose a student's progress when they change group. This is how the app does it now:
+
+- **Paper without a constant connection:** attendance, hours, assessments and groups are saved on the phone first and synced when there's internet. The scanner reads paper class lists on the phone itself, so it works offline too (F02, F03, F04, F17).
+- **One ID per student:** every student has a code, and the scanner and the import check for duplicates before saving (F01, F17).
+- **Math and reading apart:** each subject has its own assessments, level scale and groups (F04, F05, F06).
+- **Progress that isn't lost:** every assessment is saved with the student, the date and the level, so the history stays when a student moves to another group (F04, F07).
+
+The business questions show whether it's working: BQ 7 measures how long it takes to classify 25 students, BQ 14 finds teachers who are about to stop using the app, BQ 15 shows where attendance is dropping and BQ 16 shows where the app fails so we fix it first.
+
+**Revenue model.** As we said in Sprint 1, the app is paid for with donations from foundations, companies and public programs that support education. Those donors pay for results they can measure, so the admin reports (attendance map, levels by institution, assessments by grade, teachers at risk) are what the foundation can show them. The data we collect is what makes the app fundable.
+
+**Compared to what we described at first.** The core is the same: an offline-first app for rural teachers and mentors that covers assessment, grouping and tracking. What changed is that the admin side grew a lot more than we planned, because the foundation needs evidence for its donors, and we added the scanner because typing class lists by hand was too slow. What's still limited is the same thing the proposal marks as hard: we still reach teachers only through the foundation, and remote support in areas with no signal has to wait until the phone syncs.
+
 ---
 
 ## 2. Features by sprint
+
+This is the full list of what the app delivers and the sprint where each feature first came in. The PRs and the contributions of each teammate for F01 to F29 are in [Sprint 3, section 2](https://github.com/ISIS3510-202620-Team14/Wiki/wiki/Sprint-3#2-features).
+
+### Sprint 4 (new)
+
+| ID | Feature | Kotlin | Flutter |
+|:---:|---|---|---|
+| F30 | **Attendance map (BQ 15):** attendance of every institution for each day of the week and the one that dropped the most | Santiago Quiroz | Samuel Charry [#100](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/100) |
+| F31 | **Crash report (BQ 16):** crash-free sessions, crashes per week and where they happen | Santiago Quiroz | Samuel Charry [#102](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/102) |
+| F32 | **Levels by institution:** how many students are at each level, per institution | Mateo Cante | Isabela Mantilla [#94](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/94) |
+| F33 | **Teachers at risk (BQ 14):** teachers whose weekly opens dropped | Sebastián Rodríguez | Juan Triviño [#70](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/70) |
+| F34 | **Hours CSV:** the hours report saved as a CSV, with a preview before sharing it | Sebastián Rodríguez | To confirm |
+
+### Sprint 3
+
+| ID | Feature |
+|:---:|---|
+| F01 | Student management and profiles |
+| F02 | Session attendance |
+| F03 | Planned and worked hours |
+| F07 | Rule-based automatic grouping |
+| F09 | Teacher profile |
+| F10 | Submission history, pending work and retries |
+| F11 | Guided teacher tasks |
+| F14 | Scan quality and correction reports |
+| F16 | Tutorial abandonment and skipped steps |
+| F17 | Multi-page camera/OCR import |
+| F18 | Light/motion assisted capture |
+| F19 | Personal tutorial summary |
+| F20 | Replaced attendance marks |
+| F22 | Subject classification progress |
+| F23 | Days since last assessment |
+| F24 | Session suggestion (context-aware) |
+| F25 | Suggested hours (context-aware) |
+| F26 | Next task on Today (context-aware) |
+| F29 | Brevo welcome email |
+
+### Sprint 2
+
+| ID | Feature |
+|:---:|---|
+| F04 | Reading and mathematics assessments |
+| F05 | Classification by level |
+| F06 | Groups and members |
+| F08 | ENAd activity catalog and planning |
+| F12 | Grouping sync report |
+| F13 | Classification-time report |
+| F15 | Most-used activities and assessments by grade/subject |
+| F21 | Weekly opens |
+| F27 | Grouping-method recommendation |
+| F28 | Registration and login |
 
 ### Changes after the Sprint 3 oral exam
 #### Samuel Charry (Flutter) [#101](https://github.com/ISIS3510-202620-Team14/front_end_flutter/pull/101)
